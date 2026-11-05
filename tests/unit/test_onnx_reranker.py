@@ -36,3 +36,20 @@ def test_export_does_not_swap_masks_with_segment_ids(tmp_path):
                               config=SimpleNamespace(to_json_string=lambda: '{}'))
     model = OnnxReranker(encoder, tmp_path)
     np.testing.assert_allclose(model.predict([["q", "doc"]]), [18.0])
+
+
+def test_length_batches_remove_only_padding_and_restore_candidate_order():
+    model = OnnxReranker.__new__(OnnxReranker)
+    model.max_length = 512
+    model.activation = torch.nn.Identity()
+    lengths = np.array([8, 2, 6, 3, 1, 4])
+    ids = np.arange(48).reshape(6, 8)
+    mask = np.arange(8)[None, :] < lengths[:, None]
+    model.tokenizer = lambda *args, **kwargs: {"input_ids": ids, "attention_mask": mask}
+    widths = []
+    def run(outputs, batch):
+        widths.append(batch["input_ids"].shape[1])
+        return [np.sum(batch["input_ids"] * batch["attention_mask"], axis=1, keepdims=True).astype(np.float32)]
+    model.session = SimpleNamespace(get_inputs=lambda: [SimpleNamespace(name=n) for n in ("input_ids", "attention_mask")], run=run)
+    np.testing.assert_allclose(model.predict([["q", "d"]] * 6), np.sum(ids * mask, axis=1))
+    assert widths == [4, 8]

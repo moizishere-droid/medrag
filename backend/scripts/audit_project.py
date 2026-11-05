@@ -1,7 +1,11 @@
-"""Offline inventory and artifact integrity audit. Never calls external APIs."""
+"""Inventory and artifact integrity audit; no paid model or ingestion calls.
+
+First-time tokenizer setup may download its static vocabulary file.
+"""
 import ast
 import hashlib
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -9,19 +13,37 @@ import numpy as np
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[2]
-EXCLUDED = {".git", "venv", ".venv", "__pycache__", ".pytest_cache", "neo4j_data", "postgres_data", ".ipynb_checkpoints", "medrag.egg-info"}
+EXCLUDED = {".git", "venv", ".venv", ".modal-venv", ".audit-venv", ".cache", ".medrag_cache", "__pycache__", ".pytest_cache", "neo4j_data", "postgres_data", ".ipynb_checkpoints", "medrag.egg-info", "ci-reports"}
+
+
+def project_files(root):
+    """Prune generated directories before descent, including virtualenvs."""
+    for directory, folders, filenames in os.walk(root):
+        folders[:] = sorted(name for name in folders if name not in EXCLUDED
+                            and not (Path(directory) / name / "pyvenv.cfg").is_file()
+                            and Path(directory) / name != root / "docs" / "audit")
+        for name in sorted(filenames):
+            if not name.startswith(".coverage"):
+                yield Path(directory) / name
+
+
+def is_credential_file(path):
+    name = path.name.lower()
+    return (name == ".env" or name.endswith(".env")
+            or name.startswith(".env.") and not name.endswith(".example")
+            or name.startswith("neo4j-") and "-created-" in name and name.endswith(".txt"))
 
 
 def audit():
     files, issues, notebooks = [], [], []
     chunks = {}
     image_files = set()
-    for path in sorted(ROOT.rglob("*")):
+    for path in project_files(ROOT):
         rel = path.relative_to(ROOT)
         if any(part in EXCLUDED for part in rel.parts) or rel.as_posix().startswith("docs/audit/") or path.name.startswith(".coverage") or not path.is_file():
             continue
         # Do not read credentials or include their contents/hashes in the report.
-        if path.name == ".env":
+        if is_credential_file(path):
             files.append({"path": str(rel), "review": "credential file excluded"})
             continue
         raw = path.read_bytes()
@@ -30,7 +52,7 @@ def audit():
         try:
             if path.suffix == ".py":
                 ast.parse(raw.decode("utf-8-sig"), filename=str(rel))
-                entry["review"] = "syntax parsed; semantic review recorded in Phase 21 report"
+                entry["review"] = "syntax parsed; semantic correctness requires separate review"
             elif path.suffix == ".ipynb":
                 nb = json.loads(raw)
                 code = []
@@ -76,7 +98,21 @@ def audit():
                         image_files.add(row["filename"])
                         if not img.is_file():
                             issues.append({"path": str(rel), "error": "missing image", "image": row["filename"]})
+                if rel.as_posix() == "data/images/who/verified_figures.jsonl":
+                    for row in records:
+                        img = ROOT / "data/images/who" / row["filename"]
+                        if img.parent.resolve() != (ROOT / "data/images/who").resolve() or not img.is_file():
+                            issues.append({"path": str(rel), "error": "missing or unsafe verified figure"})
+                        elif hashlib.sha256(img.read_bytes()).hexdigest() != row["sha256"]:
+                            issues.append({"path": str(rel), "error": "verified figure hash mismatch"})
+                        else:
+                            image_files.add(row["filename"])
                 entry["review"] = "all records parsed"
+            elif rel.as_posix() == "data/processed/graph/openfda_relationships.json.gz":
+                from medrag.knowledge_graph.prepared_graph import load_prepared_graph
+                rows = load_prepared_graph(path, ROOT / "data/processed/chunks/openfda")
+                entry["records"] = len(rows)
+                entry["review"] = "graph fingerprint, relationship types and evidence references validated"
             elif path.suffix == ".npy":
                 vecs = np.load(path, allow_pickle=False)
                 entry["shape"] = list(vecs.shape)

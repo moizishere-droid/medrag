@@ -3,7 +3,7 @@ RAGAS-based evaluation of the retrieval + generation pipeline against a
 hand-verified test set (data/eval/ragas_test_set.json).
 
 Deliberately separates two model roles that must never be confused:
-  - The PRODUCTION generation model (gpt-4.1-nano, Phase 14) generates
+  - The PRODUCTION generation model (DEFAULT_GENERATION_MODEL) generates
     every answer being evaluated - this module never changes what the
     system itself uses to answer questions.
   - The JUDGE model (configurable here, defaults to a stronger/pricier
@@ -56,6 +56,7 @@ import sys
 import types
 from pathlib import Path
 from typing import List, Optional
+from medrag.generation.generation import DEFAULT_GENERATION_MODEL
 
 logger = logging.getLogger("medrag.evaluation")
 
@@ -105,7 +106,7 @@ def run_pipeline_on_test_set(
     qdrant_client,
     openai_client,
     neo4j_driver=None,
-    generation_model: str = "gpt-4.1-nano",
+    generation_model: str = DEFAULT_GENERATION_MODEL,
     candidate_pool_size: int = DEFAULT_CANDIDATE_POOL_SIZE,
     top_n: int = DEFAULT_TOP_N,
     *,
@@ -114,8 +115,8 @@ def run_pipeline_on_test_set(
     """Run every test question through the real, production retrieval +
     generation pipeline (Phases 10/11/14), collecting what RAGAS needs:
     the question, the generated answer, the retrieved context texts, and
-    the reference ground truth. generation_model defaults to the actual
-    production model (gpt-4.1-nano) - this function evaluates the real
+    the reference ground truth. generation_model defaults to the shared
+    application generation model - this function evaluates the real
     system, not a hypothetical stronger one. Retrieval is curated-only unless
     full_corpus_evaluation=True explicitly includes all users' published uploads
     for trusted internal evaluation."""

@@ -56,7 +56,7 @@ It checks health, authentication enforcement, reverse-proxy docs and frontend ro
 
 ## Updates, backups and rollback
 
-Commit the final changes and wait for their own green GitHub CI run. The latest earlier main run does not verify uncommitted changes. The release workflow publishes tested GHCR images; it does not deploy this host. Set `BACKEND_IMAGE` and `FRONTEND_IMAGE` to immutable release tags/digests and use `docker compose ... pull` followed by `docker compose ... up -d --no-build` for image-based updates.
+Commit the final changes and wait for their own green GitHub CI run. The latest earlier main run does not verify uncommitted changes. This checkout includes test/build automation; registry publication is not configured. For locally built updates, rebuild the application images and recreate the API/UI services. If you separately publish images, set `BACKEND_IMAGE` and `FRONTEND_IMAGE` to their immutable release tags/digests, then pull and recreate services without rebuilding. Modal uses its separate deployment guide.
 
 Before updating, back up PostgreSQL with `pg_dump`, Qdrant with its snapshot API, and Neo4j with its supported backup/dump procedure. Keep backups private and test restoration into separate disposable databases. Retain the previous image digests for rollback; database changes may need a matching restored backup. Never run `down -v` on the live stack: it removes persistent data. Stop with `down` without `-v` when required. Do not erase the project's existing local database folders.
 

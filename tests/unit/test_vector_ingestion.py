@@ -47,6 +47,21 @@ def test_sparse_count_mismatch_never_writes(monkeypatch, chunk):
     client.upsert.assert_not_called()
 
 
+@pytest.mark.parametrize("row", [
+    {"chunk_id": "missing"},
+    {"chunk_id": "curated_test", "point_id": "wrong"},
+    {"chunk_id": "curated_test", "source": "openfda"},
+])
+def test_stale_embedding_identity_fails_before_models_or_writes(monkeypatch, chunk, row):
+    encoder = Mock(side_effect=AssertionError("Invalid artifacts must fail before model loading"))
+    monkeypatch.setattr(ingestion, "get_sparse_model", encoder)
+    client = Mock()
+    with pytest.raises(ValueError):
+        ingestion.upload_source_chunks(client, "who", {chunk.chunk_id: chunk}, np.zeros((1, 1536)), [row])
+    encoder.assert_not_called()
+    client.upsert.assert_not_called()
+
+
 def test_embedding_storage_round_trips_and_rejects_corrupted_index(tmp_path, chunk):
     vector = np.ones((1, 1536), dtype=np.float32)
     _, index = storage.save_embeddings([chunk], vector, "who", str(tmp_path))

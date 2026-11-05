@@ -346,3 +346,39 @@ def test_non_english_first_question_is_translated_for_english_retrieval(pg_conn,
     assert "Always return the standalone question in English" in client.calls[0][0]["content"]
     assert client.calls[-1][-1]["content"]==query
     assert "Respond exclusively in Urdu" in client.calls[-1][0]["content"]
+
+
+@pytest.mark.parametrize("outcome", ["stop", "length", "cancel"])
+def test_streamed_messages_are_saved_only_after_successful_completion(pg_conn, retrieval, outcome):
+    from medrag.api.streaming import StreamCancelled
+    from medrag.generation.language import AnswerLanguageError
+    sid = cm.create_session(pg_conn)
+    closed, events = [], []
+    class ProviderStream:
+        def __iter__(self):
+            yield SimpleNamespace(choices=[SimpleNamespace(delta=SimpleNamespace(content="Metformin is a biguanide [1]."), finish_reason=None)])
+            yield SimpleNamespace(choices=[SimpleNamespace(delta=SimpleNamespace(content=None), finish_reason="length" if outcome == "length" else "stop")])
+        def close(self):
+            closed.append(True)
+    def create(**kwargs):
+        assert kwargs["stream"] is True
+        return ProviderStream()
+    client = SimpleNamespace(chat=SimpleNamespace(completions=SimpleNamespace(create=create)))
+    def emit(event):
+        events.append(event)
+        if event["type"] == "delta":
+            assert cm.get_session_history(pg_conn, sid) == []
+            if outcome == "cancel":
+                raise StreamCancelled()
+    def generate():
+        return cm.generate_answer_with_memory("What is metformin?", sid, pg_conn, object(), client,
+                                              user_id=sid, on_event=emit)
+    if outcome == "stop":
+        answer, _, _ = generate()
+        assert cm.get_session_history(pg_conn, sid)[-1]["content"] == answer
+        assert len(cm.get_session_history(pg_conn, sid)) == 2
+    else:
+        with pytest.raises(StreamCancelled if outcome == "cancel" else AnswerLanguageError):
+            generate()
+        assert cm.get_session_history(pg_conn, sid) == []
+    assert closed == [True] and any(event["type"] == "delta" for event in events)

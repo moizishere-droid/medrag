@@ -203,21 +203,28 @@ def upload_source_chunks(
     calling the BM25 encoder once per batch of chunk texts is far more
     efficient than once per individual chunk.
 
-    Rows whose chunk_id has no matching entry in chunk_lookup are skipped
-    and counted, rather than raising - this can legitimately happen if
-    embeddings and chunk files have drifted out of sync, and should be
-    visible, not silent."""
+    Validate every index row before any write. Missing chunks, duplicate
+    identities or conflicting source metadata indicate stale artifacts;
+    refusing the import prevents a partially provisioned demo."""
     validate_alignment(embeddings, index_rows, source_name)
     if batch_size <= 0:
         raise ValueError("batch_size must be positive")
+    seen = set()
+    for row in index_rows:
+        chunk = chunk_lookup.get(row["chunk_id"])
+        if chunk is None:
+            raise ValueError(f"{source_name}: embedding index references a missing chunk")
+        if chunk.chunk_id in seen:
+            raise ValueError(f"{source_name}: duplicate chunk in embedding index")
+        seen.add(chunk.chunk_id)
+        if chunk.source != source_name or any(
+            key in row and row[key] != getattr(chunk, key)
+            for key in ("point_id", "source", "source_id", "chunk_type", "topics")
+        ):
+            raise ValueError(f"{source_name}: embedding index metadata does not match chunk")
     sparse_model = get_sparse_model()
-
-    rows = [
-        (row, vector) for row, vector in zip(index_rows, embeddings)
-        if row["chunk_id"] in chunk_lookup
-    ]
-    skipped = len(index_rows) - len(rows)
-    logger.info(f"{source_name}: {len(rows)} points to upload ({skipped} skipped, missing chunk)")
+    rows = list(zip(index_rows, embeddings))
+    logger.info(f"{source_name}: {len(rows)} validated points to upload")
 
     total_uploaded = 0
     for i in range(0, len(rows), batch_size):

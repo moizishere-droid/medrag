@@ -59,5 +59,21 @@ class OnnxReranker:
                                 truncation=True, max_length=self.max_length, return_tensors="np")
         inputs = {item.name: np.asarray(tokens[item.name], dtype=np.int64)
                   for item in self.session.get_inputs()}
-        logits = self.session.run(["logits"], inputs)[0]
-        return self.activation(torch.from_numpy(logits)).numpy().reshape(-1)
+        mask = inputs.get("attention_mask")
+        if mask is None or len(pairs) <= 4:
+            logits = self.session.run(["logits"], inputs)[0]
+            return self.activation(torch.from_numpy(logits)).numpy().reshape(-1)
+        # Group similar lengths to avoid running every candidate at the
+        # longest candidate's padded length. Token IDs, truncation and masks
+        # are unchanged; restore the original candidate order before scoring.
+        lengths = mask.sum(axis=1)
+        order = np.argsort(lengths, kind="stable")
+        scores = np.empty(len(pairs), dtype=np.float32)
+        for start in range(0, len(order), 4):
+            indices = order[start:start + 4]
+            positions = np.arange(mask.shape[1])[None, :] + 1
+            width = max(1, int(np.where(mask[indices], positions, 0).max()))
+            batch = {name: np.ascontiguousarray(value[indices, :width]) for name, value in inputs.items()}
+            logits = self.session.run(["logits"], batch)[0]
+            scores[indices] = self.activation(torch.from_numpy(logits)).numpy().reshape(-1)
+        return scores

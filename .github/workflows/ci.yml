@@ -1,0 +1,60 @@
+name: MedRAG CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: medrag-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    name: Tests and container checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      COMPOSE_PROJECT_NAME: medrag-ci-${{ github.run_id }}-${{ github.run_attempt }}
+      MEDRAG_CI_REPORTS: ${{ github.workspace }}/ci-reports
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Browser authentication bridge tests
+        run: node --test tests/frontend/auth_bridge.test.cjs
+      - name: Prepare disposable reports directory
+        run: mkdir -p "$MEDRAG_CI_REPORTS" && chmod 777 "$MEDRAG_CI_REPORTS"
+      - name: Build test environment
+        run: docker build --target test -f deploy/Dockerfile -t medrag-test:ci .
+      - name: Unit, API and interface tests
+        run: docker compose -f deploy/compose.ci.yml run --rm -T tests python -m pytest -q --cov=medrag --cov-report= --junitxml=/reports/unit.xml
+      - name: Start isolated databases
+        run: docker compose -f deploy/compose.ci.yml up -d vector-ci graph-ci postgres-ci
+      - name: Prepare synthetic integration data
+        run: docker compose -f deploy/compose.ci.yml run --rm -T tests python deploy/prepare_ci_services.py
+      - name: Integration tests
+        run: docker compose -f deploy/compose.ci.yml run --rm -T tests python -m pytest -q -m 'integration and not live' --cov=medrag --cov-append --cov-report=term-missing --cov-report=xml:/reports/coverage.xml --cov-fail-under=85 --junitxml=/reports/integration.xml
+      - name: Build serving images
+        run: |
+          docker build --target backend -f deploy/Dockerfile -t medrag-backend:ci .
+          docker build --target frontend -f deploy/Dockerfile -t medrag-frontend:ci .
+      - name: Verify packaged application
+        run: |
+          docker compose -f deploy/compose.ci.yml up -d api-ci ui-ci
+          docker compose -f deploy/compose.ci.yml run --rm -T tests python deploy/smoke_runtime.py
+      - name: Capture service logs
+        if: always()
+        run: docker compose -f deploy/compose.ci.yml logs --no-color > "$MEDRAG_CI_REPORTS/services.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: verification-results
+          path: ci-reports/
+      - name: Remove disposable stack
+        if: always()
+        run: docker compose -f deploy/compose.ci.yml down -v --remove-orphans

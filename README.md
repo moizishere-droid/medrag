@@ -18,6 +18,7 @@ Medical information is spread across papers, drug labels and guideline PDFs. Med
 
 - **36 curated medical topics**, including diabetes, hypertension, asthma and dengue; coverage varies.
 - Dense embedding search and BM25 sparse search, followed by cross-encoder reranking.
+- Progressive streamed answers with source-search progress and final citations.
 - Drug–disease knowledge graph enrichment and conversation history.
 - Multilingual answers following the question's language, without a fixed six-language limit.
 - Citations and available WHO source tables and figures, alongside generated comparison tables. Original source excerpts keep their original language.
@@ -113,9 +114,13 @@ Reports preserve historical snapshots. Current evidence: [deployment preparation
 
 ## Testing and deployment status
 
-GitHub Actions runs tests, coverage checks, container builds and packaged startup checks. A separate release workflow supports publishing tested images to GitHub Container Registry; it does not deploy a host.
+The included GitHub Actions workflow runs tests, coverage checks, container builds and packaged startup checks. Modal deployment is a separate, manual action using the commands in its deployment guide. This checkout does not include a registry publication workflow.
 
-Earlier Docker verification recorded **404 Python tests and 5 browser-script tests**, plus route and authentication/persistence checks. Subsequent fixes received targeted regression tests. These are historical verification results, not a fresh full-suite run; use the latest GitHub Actions run to assess the committed revision. Software tests do not prove medical accuracy, and live review found remaining wording and grounding limitations.
+The 5 November 2026 review passed **401 unit/API/interface tests, 57 isolated integration tests and 5 browser-script tests**, with **90.22% combined Python statement coverage**. Backend/frontend builds and local proxy/authentication checks passed. These are local checks of this checkout; GitHub CI must verify the revision after it is pushed. Software tests do not establish clinical accuracy.
+
+Current review: [findings and your verification checklist](docs/project_review.md) · [hosted user-flow review](docs/hosted_review.md) · [streaming behavior](docs/streaming.md). Warm direct-pipeline samples took **3.80-5.38 seconds**; a universal four-second response limit has not been demonstrated. See the [performance review](docs/performance_report.md) for measurement boundaries.
+
+Hosted streaming was verified on 6 November 2026: progressive text arrived before completion, final citations were saved, and refresh restored the conversation. One live sample delivered first text at 7.99 seconds and completed at 9.52 seconds; streaming does not remove retrieval latency.
 
 **Deployment:** the application is deployed on [Modal](https://moizishere-droid--medrag.modal.run/). Qdrant Cloud stores searchable evidence, Neo4j Aura stores graph relationships, and Neon PostgreSQL stores accounts and conversations. Docker remains available for local and portable setup; the Modal target uses its own image build.
 

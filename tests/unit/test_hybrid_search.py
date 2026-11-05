@@ -123,3 +123,27 @@ def test_k_is_forwarded_to_fusion(fake_embeddings, make_points):
     client = FakeQdrant(make_points("a"), make_points("a"))
     assert hs.hybrid_search(client, "q", k=1)[0]["fused_score"] == pytest.approx(1.0)
     assert hs.hybrid_search(client, "q")[0]["fused_score"] == pytest.approx(2 / 61)
+
+
+def test_signals_overlap_but_fusion_ties_keep_dense_first(fake_embeddings, make_points):
+    from threading import Barrier
+    barrier = Barrier(2, timeout=5)
+
+    class ConcurrentQdrant(FakeQdrant):
+        def query_points(self, **kwargs):
+            barrier.wait()  # sequential execution cannot complete this rendezvous
+            return super().query_points(**kwargs)
+
+    client = ConcurrentQdrant(make_points("dense"), make_points("sparse"))
+    assert [r["chunk_id"] for r in hs.hybrid_search(client, "q")] == ["dense", "sparse"]
+
+
+def test_failed_signal_never_returns_partial_evidence(fake_embeddings, make_points):
+    class FailingQdrant(FakeQdrant):
+        def query_points(self, **kwargs):
+            if kwargs["using"] == SPARSE_VECTOR_NAME:
+                raise RuntimeError("sparse unavailable")
+            return super().query_points(**kwargs)
+
+    with pytest.raises(RuntimeError, match="sparse unavailable"):
+        hs.hybrid_search(FailingQdrant(make_points("dense"), []), "q")

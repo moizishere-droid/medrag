@@ -22,6 +22,7 @@ _ENV_FILE = _PROJECT_ROOT / ".env"
 
 
 class Settings(BaseSettings):
+    generation_reasoning_effort: str = Field(default="low", pattern="^(none|low|medium|high|xhigh|max)$", alias="GENERATION_REASONING_EFFORT")
     rerank_backend: str = Field(default="onnx", pattern="^(onnx|torch)$", alias="RERANK_BACKEND")
     rerank_threads: int = Field(default=4, ge=1, le=32, alias="RERANK_THREADS")
     auth_cookie_secure: bool = Field(default=False, alias="AUTH_COOKIE_SECURE")

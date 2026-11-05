@@ -37,3 +37,14 @@ def test_qdrant_key_is_passed_without_being_logged(monkeypatch):
     monkeypatch.setattr(qdrant_client, "QdrantClient", lambda **kwargs: calls.append(kwargs))
     qdrant_client.get_qdrant_client("https://example.qdrant.io")
     assert calls == [{"url": "https://example.qdrant.io", "api_key": "synthetic-cloud-key"}]
+
+
+def test_qdrant_uses_dotenv_settings_when_key_is_not_exported(monkeypatch):
+    from config.settings import settings
+    from medrag.embeddings import qdrant_client
+    monkeypatch.delenv("QDRANT_API_KEY", raising=False)
+    monkeypatch.setattr(settings, "qdrant_api_key", "synthetic-dotenv-key")
+    calls = []
+    monkeypatch.setattr(qdrant_client, "QdrantClient", lambda **kwargs: calls.append(kwargs))
+    qdrant_client.get_qdrant_client("https://example.qdrant.io")
+    assert calls[0]["api_key"] == "synthetic-dotenv-key"

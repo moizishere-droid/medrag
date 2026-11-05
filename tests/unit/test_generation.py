@@ -257,10 +257,10 @@ def test_generate_answer_forwards_custom_pool_size_top_n_and_model(retrieval):
     assert openai_client.calls[0]["model"] == "gpt-5.2"
 
 
-def test_default_model_is_gpt_4_1_nano(retrieval):
+def test_generation_uses_the_shared_default_model(retrieval):
     openai_client = FakeOpenAIChat()
     gen.generate_answer("q", object(), openai_client)
-    assert openai_client.calls[0]["model"] == "gpt-4.1-nano"
+    assert openai_client.calls[0]["model"] == gen.DEFAULT_GENERATION_MODEL
 
 
 def test_prompt_has_system_context_then_the_raw_user_query(retrieval):

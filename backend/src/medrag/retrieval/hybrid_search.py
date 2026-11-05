@@ -32,6 +32,9 @@ key when the application promises chat-scoped uploads.
 
 import logging
 from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor
+from threading import Lock
+from time import perf_counter
 from typing import List, Dict, Optional, Tuple
 
 import openai
@@ -51,20 +54,24 @@ DEFAULT_RRF_K = 60
 
 _openai_client = None
 _sparse_model_cache = None
+_client_lock = Lock()
+_sparse_lock = Lock()
 
 
 def get_openai_client() -> openai.OpenAI:
     global _openai_client
-    if _openai_client is None:
-        _openai_client = openai.OpenAI(api_key=settings.openai_api_key, timeout=EMBEDDING_TIMEOUT_SECONDS, max_retries=0)
+    with _client_lock:
+        if _openai_client is None:
+            _openai_client = openai.OpenAI(api_key=settings.openai_api_key, timeout=EMBEDDING_TIMEOUT_SECONDS, max_retries=0)
     return _openai_client
 
 
 def get_sparse_model() -> SparseTextEmbedding:
     global _sparse_model_cache
-    if _sparse_model_cache is None:
-        logger.info(f"Loading sparse model '{SPARSE_MODEL_NAME}'...")
-        _sparse_model_cache = SparseTextEmbedding(model_name=SPARSE_MODEL_NAME)
+    with _sparse_lock:
+        if _sparse_model_cache is None:
+            logger.info(f"Loading sparse model '{SPARSE_MODEL_NAME}'...")
+            _sparse_model_cache = SparseTextEmbedding(model_name=SPARSE_MODEL_NAME)
     return _sparse_model_cache
 
 
@@ -144,28 +151,46 @@ def hybrid_search(
     and cannot be combined with user_id. Both signals always share the filter.
     """
     query_filter = build_user_filter(user_id, full_corpus_evaluation=full_corpus_evaluation)
-    dense_vec = embed_query_dense(query_text)
-    sparse_vec = embed_query_sparse(query_text)
 
-    dense_results = client.query_points(
-        collection_name=TEXT_COLLECTION,
-        query=dense_vec,
-        using=DENSE_VECTOR_NAME,
-        query_filter=query_filter,
-        limit=per_signal_limit,
-    ).points
+    def dense_search():
+        started = perf_counter()
+        dense_vec = embed_query_dense(query_text)
+        embedded = perf_counter()
+        points = client.query_points(
+            collection_name=TEXT_COLLECTION,
+            query=dense_vec,
+            using=DENSE_VECTOR_NAME,
+            query_filter=query_filter,
+            limit=per_signal_limit,
+        ).points
+        logger.info("Dense retrieval seconds: embedding=%.3f search=%.3f", embedded - started, perf_counter() - embedded)
+        return points
 
-    sparse_results = client.query_points(
-        collection_name=TEXT_COLLECTION,
-        query=qmodels.SparseVector(
-            indices=sparse_vec.indices.tolist(),
-            values=sparse_vec.values.tolist(),
-        ),
-        using=SPARSE_VECTOR_NAME,
-        query_filter=query_filter,
-        limit=per_signal_limit,
-    ).points
+    def sparse_search():
+        started = perf_counter()
+        sparse_vec = embed_query_sparse(query_text)
+        embedded = perf_counter()
+        points = client.query_points(
+            collection_name=TEXT_COLLECTION,
+            query=qmodels.SparseVector(
+                indices=sparse_vec.indices.tolist(),
+                values=sparse_vec.values.tolist(),
+            ),
+            using=SPARSE_VECTOR_NAME,
+            query_filter=query_filter,
+            limit=per_signal_limit,
+        ).points
+        logger.info("Sparse retrieval seconds: embedding=%.3f search=%.3f", embedded - started, perf_counter() - embedded)
+        return points
 
+    # Independent signals overlap network I/O. Resolve in dense/sparse order
+    # so fusion tie-breaking stays identical to the sequential implementation.
+    # A local executor bounds workers to two per request and joins on failure.
+    with ThreadPoolExecutor(max_workers=2, thread_name_prefix="medrag-search") as executor:
+        dense_future = executor.submit(dense_search)
+        sparse_future = executor.submit(sparse_search)
+        dense_results = dense_future.result()
+        sparse_results = sparse_future.result()
     ranked, payloads = reciprocal_rank_fusion([dense_results, sparse_results], k=k)
 
     return [

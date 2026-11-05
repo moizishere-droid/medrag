@@ -25,6 +25,7 @@ import re
 from typing import List, Optional
 from threading import Lock
 from pathlib import Path
+from time import perf_counter
 from config.settings import settings
 
 from sentence_transformers import CrossEncoder
@@ -59,8 +60,10 @@ def get_cross_encoder():
 def warmup_retrieval():
     """Load local encoders and run one pass before accepting user requests."""
     from medrag.retrieval.hybrid_search import embed_query_sparse
+    from medrag.citations.visuals import get_visual_catalog
     embed_query_sparse("medical information")
     rerank("medical information", [{"payload": {"raw_text": "Medical information."}}], top_n=1)
+    get_visual_catalog(Path(__file__).resolve().parents[4] / "data")
 
 
 def rerank(query_text: str, candidates: List[dict], top_n: int = DEFAULT_TOP_N) -> List[dict]:
@@ -69,7 +72,9 @@ def rerank(query_text: str, candidates: List[dict], top_n: int = DEFAULT_TOP_N) 
         return []
     model = get_cross_encoder()
     pairs = [(query_text, c["payload"]["raw_text"]) for c in candidates]
+    started = perf_counter()
     scores = model.predict(pairs)
+    logger.info("Reranking seconds: scoring=%.3f candidates=%d", perf_counter() - started, len(pairs))
 
     for c, score in zip(candidates, scores):
         c["cross_score"] = float(score)

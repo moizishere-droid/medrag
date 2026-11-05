@@ -64,6 +64,7 @@ from psycopg2.pool import PoolError
 from fastapi import FastAPI, HTTPException, Request, Response, UploadFile, File, Depends
 from psycopg2.errors import UniqueViolation
 from medrag.api import auth
+from medrag.api.streaming import chat_stream_response
 from fastapi.middleware.cors import CORSMiddleware
 from neo4j import GraphDatabase
 from starlette.concurrency import run_in_threadpool
@@ -237,9 +238,13 @@ def get_identity(request: Request):
                 raise HTTPException(status_code=403, detail="Untrusted browser origin.")
             authorization = f"Bearer {request.cookies[auth.SESSION_COOKIE]}"
         identity = auth.token_owner(conn, authorization)
-        upload_write = request.method == "POST" and request.url.path.endswith("/documents")
-        budget = 10 if request.url.path == "/chat" else 5 if upload_write else 120
-        group = "chat" if request.url.path == "/chat" else "upload" if upload_write else "read"
+        path = request.url.path
+        root = request.scope.get("root_path", "").rstrip("/")
+        if root and path.startswith(root + "/"):
+            path = path[len(root):]
+        upload_write = request.method == "POST" and path.endswith("/documents")
+        budget = 10 if path == "/chat" else 5 if upload_write else 120
+        group = "chat" if path == "/chat" else "upload" if upload_write else "read"
         auth.rate_limit(conn, f"{group}:{identity}", budget)
         return identity
 
@@ -420,7 +425,7 @@ def list_sessions_endpoint(request: Request, identity=Depends(get_identity)):
     return SessionListResponse(sessions=sessions)
 
 
-@app.post("/chat", response_model=ChatResponse)
+@app.post("/chat", response_model=ChatResponse, responses={200: {"content": {"text/event-stream": {}}}})
 def chat_endpoint(payload: ChatRequest, request: Request, identity=Depends(get_identity)):
     """The main endpoint: runs the full history-aware pipeline (query
     reformulation -> hybrid retrieval + reranking -> knowledge graph
@@ -440,6 +445,28 @@ def chat_endpoint(payload: ChatRequest, request: Request, identity=Depends(get_i
     message inserts, etc.) that all need to see a single consistent
     connection, not one newly checked-out connection per internal
     call."""
+    if "text/event-stream" in request.headers.get("accept", ""):
+        # Reject unauthorized/missing sessions before sending HTTP 200 headers.
+        with get_conn(request.app) as conn:
+            check_owned_session(conn, payload.session_id, identity)
+        return chat_stream_response(
+            request, lambda emit: run_chat(payload, request, identity, on_event=emit), stream_error_message)
+    return run_chat(payload, request, identity)
+
+
+def stream_error_message(exc):
+    logger.warning("Chat stream failed: type=%s", type(exc).__name__)
+    if isinstance(exc, AnswerLanguageError):
+        return str(exc)
+    if isinstance(exc, HTTPException) and isinstance(exc.detail, str):
+        return exc.detail
+    if isinstance(exc, openai.APITimeoutError):
+        return "The answer service timed out. Please try again."
+    return "The answer could not be completed. Check chat history before retrying."
+
+
+def run_chat(payload, request, identity, *, on_event=None):
+    """One atomic chat pipeline shared by JSON and streaming transports."""
     state = request.app.state
     started = perf_counter()
 
@@ -459,11 +486,15 @@ def chat_endpoint(payload: ChatRequest, request: Request, identity=Depends(get_i
             openai_client=state.openai_client,
             neo4j_driver=state.neo4j_driver,
             user_id=payload.session_id,  # session_id IS the isolation key now
+            **({"on_event": on_event} if on_event is not None else {}),
         )
 
         citations = build_citations(answer, results, state.who_source_urls)
         citations = attach_source_visuals(citations, results, get_visual_catalog(PROJECT_ROOT / "data"))
         update_message_citations(conn, assistant_message_id, citations)
+        if on_event is not None:
+            # A disconnected stream must abort before the transaction commits.
+            on_event({"type": "status", "message": "Finishing your answer…"})
 
     logger.info("Chat request completed in %.3f seconds", perf_counter() - started)
     return ChatResponse(answer=answer, citations=citations)

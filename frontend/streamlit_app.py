@@ -11,6 +11,7 @@ from medrag.citations.citations import group_citations_by_source
 from medrag.memory.session_titles import title_from_query
 sys.path.insert(0, str(Path(__file__).parent))
 from interface import apply_theme, navbar, landing, account_form, topics, navigate, show_auth_feedback
+from chat_stream import read_chat_response, ChatStreamError
 
 # Direct IPv4 avoids intermittent localhost resolution/disconnects on Windows.
 # Browser auth keeps the UI hostname so its HttpOnly cookie reaches Streamlit.
@@ -120,6 +121,7 @@ if auth_required and not st.session_state.get("access_token"):
 
 def api_request(method, url, *, retry_reads=True, **kwargs):
     headers = {"Authorization": f"Bearer {st.session_state.access_token}"} if st.session_state.get("access_token") else {}
+    headers.update(kwargs.pop("headers", {}))
     # Interrupted reads can be retried safely. Never replay chat/upload/create
     # writes: the server may already have committed them before disconnecting.
     attempts = 3 if method == "GET" and retry_reads else 1
@@ -434,7 +436,22 @@ with st.container(key="research_chat"):
         st.session_state.messages.append(
             {"role": "user", "content": prompt, "citations": None}
         )
-        with assistant_output, st.spinner("Researching your question…"):
+        with assistant_output:
+            progress = st.empty()
+            answer_view = st.empty()
+            progress.caption("Searching your sources…")
+            partial = []
+            def show_stream_event(event):
+                if event["type"] == "delta":
+                    partial.append(event["text"])
+                    answer_view.markdown("".join(partial) + " ▌")
+                elif event["type"] == "reset":
+                    partial.clear()
+                    answer_view.empty()
+                    progress.caption(event["message"])
+                elif event["type"] == "status":
+                    progress.caption(event["message"])
+            resp = None
             try:
                 resp = api_post(
                     f"{API_URL}/chat",
@@ -443,9 +460,12 @@ with st.container(key="research_chat"):
                         "message": prompt,
                     },
                     timeout=90,
+                    headers={"Accept": "text/event-stream"},
+                    stream=True,
                 )
                 resp.raise_for_status()
-                data = resp.json()
+                data = read_chat_response(resp, show_stream_event)
+                answer_view.markdown(data["answer"])
                 st.session_state.messages.append(
                     {
                         "role": "assistant",
@@ -453,16 +473,22 @@ with st.container(key="research_chat"):
                         "citations": data.get("citations", []),
                     }
                 )
-            except requests.exceptions.RequestException as e:
+            except (requests.exceptions.RequestException, ChatStreamError) as e:
+                answer_view.empty()
                 st.session_state.messages.append(
                     {
                         "role": "assistant",
-                        "content": ("The answer service timed out. Your question is still visible. Check chat history before retrying; the request may have completed."
+                        "content": (str(e) if isinstance(e, ChatStreamError) else
+                                    "The answer service timed out. Your question is still visible. Check chat history before retrying; the request may have completed."
                                     if isinstance(e, requests.exceptions.Timeout) else
                                     "The answer service is temporarily unavailable. Your question is still visible. Please try again later."),
                         "citations": None,
                     }
                 )
+            finally:
+                progress.empty()
+                if resp is not None:
+                    getattr(resp, "close", lambda: None)()
         st.rerun()
 
 show_auth_feedback()

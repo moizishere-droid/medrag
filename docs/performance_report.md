@@ -1,64 +1,57 @@
-# Response-time improvements — 7 October 2026
+# Current performance review
 
-CPU cross-encoder reranking was the largest measured local delay. The optimized
-path runs the same model in FP32 ONNX Runtime. Tokenization, truncation, activation,
-candidate count (20), final result count (5), source filters and citation numbering
-are preserved. No quantization, shorter text limits, smaller candidate pool or
-shared query/evidence cache was adopted. The quantization trial offered little
-speed improvement and changed one top-five set, so it was rejected.
+Measured 5 November 2026. These are warm, direct Python pipeline samples, not
+browser response times or a hosted service guarantee.
 
-| Live question | Original pipeline | Optimized pipeline | Reduction |
+| Question | Seconds | Retrieval | Answer generation |
 |---|---:|---:|---:|
-| What is type 2 diabetes? | 15.968 s | 5.343 s | 66.5% |
-| What is hypertension? | 13.492 s | 5.820 s | 56.9% |
-| What is metformin used for? | 9.105 s | 4.571 s | 49.8% |
+| What is type 2 diabetes? | 5.384 | 3.413 | 1.959 |
+| What is hypertension? | 4.819 | 2.491 | 2.322 |
+| What is metformin used for? | 3.801 | 2.091 | 1.696 |
 
-All three comparisons returned exactly the same ordered top-five chunk IDs.
-The earlier same-input reranking microbenchmark measured 6.7–9.8 seconds with
-PyTorch versus 1.9–4.0 seconds with ONNX, with maximum score difference below
-0.000007. This comparison is evidence of numerical agreement on the tested
-samples; it is not a new clinical-quality evaluation.
+The three-to-four-second target is **not met for every sample**. The maximum
+was 5.384 seconds before HTTP, authentication, proxy and browser overhead.
+Three questions cannot establish a latency percentile or maximum under load.
+Cold starts, database pauses, follow-up rewriting, longer answers and language
+repair can take longer.
 
-The live benchmark includes query embedding, hybrid search, reranking, graph
-lookup, live answer generation, language validation and PostgreSQL message
-storage. Startup/export, browser rendering, HTTP route overhead and citation
-resolution are excluded. Both modes were warmed first. Questions were neutral
-test prompts, with newly created sessions in `medrag_chat_test`, deleted after
-the run. Qdrant and Neo4j were read-only. Answers were not saved in the benchmark
-artifact, only lengths, timings and retrieved chunk IDs. Raw measurements are
-in `performance_benchmark.json`. Model answer lengths differ between runs; these
-are paired samples, not a statistically controlled response-time guarantee.
+## Implemented changes
 
-The final export wiring was checked with an explicit regression test after the
-full-pipeline comparison caught a mask/segment input-order error. The corrected
-cache format is v2. The initial rejected comparison was replaced by the valid
-measurements above. `benchmark_chat_latency.py --live` explicitly opts into paid
-embedding/generation calls and checks evidence equality before saving results.
+- Dense and sparse embedding/search paths overlap. Both retain the same privacy
+  filter; fusion still resolves dense results first so ties remain stable.
+- FP32 ONNX reranking groups candidates into batches of four by effective length,
+  removing only trailing padding and restoring original candidate order. It keeps
+  all candidates, the same tokenizer, the same 512-token model limit and the same
+  model weights. No quantization or candidate reduction was adopted.
+- Source table/figure catalogs load during retrieval warmup instead of the first
+  question. This transfers work to startup rather than removing readiness checks.
+- Luna answer reasoning is explicitly low, configurable with
+  GENERATION_REASONING_EFFORT. Query rewriting uses none. The official
+  [model documentation](https://developers.openai.com/api/docs/models/gpt-5.6-luna)
+  lists medium as the provider default. This budget change needs answer-quality
+  review; a speed improvement does not prove unchanged clinical accuracy.
+- Logs separate dense embedding, dense search, sparse embedding, sparse search,
+  reranking and the overall chat stages without logging question text.
 
-Clearly standalone English definition questions naming a configured topic now
-skip the unnecessary history-rewrite model request, while still including
-history in answer generation. Questions containing contextual references, such
-as "What are its contraindications?", retain rewriting. Ambiguous and other
-queries conservatively retain the existing behavior.
+In the final samples, reranking took 1.645, 1.943 and 1.575 seconds. Before
+length grouping, corresponding samples took 3.810, 3.599 and 2.044 seconds.
+The same ordered top-five chunk IDs were returned for all three questions.
+Network and generated answer variability prevent treating the overall before/
+after measurements as a controlled experiment.
 
-Verification: 300 unit/API/frontend tests passed; the full 50-test integration
-suite passed before the final export correction. The corrected export passed
-its real ONNX regression test and live score/evidence comparison; affected real
-startup, PostgreSQL and Qdrant checks were subsequently rerun: all 28 passed. Existing retrieval
-privacy filters and upload-isolation tests are unchanged.
+## Measurement boundaries
 
-## Activation and practical limits
+The run read the existing curated corpus through local Docker Qdrant and wrote
+short-lived chats only to the disposable medrag_chat_test database. Neo4j used
+the synthetic integration fixture, so these timings do not establish the cost
+of a populated cloud graph. The test chats were removed afterward. Startup,
+HTTP/authentication, browser rendering and final API citation persistence were
+excluded. The benchmark saves timings, answer lengths and evidence IDs, not
+answer contents or API credentials.
 
-Install the updated requirements and restart the backend once. The default CPU
-runtime is `RERANK_BACKEND=onnx` with `RERANK_THREADS=4`. Set the backend to
-`torch` to revert. The initial ONNX export takes additional startup time and uses
-about 91 MB of disk; `.medrag_cache/` is ignored by Git. File locking and atomic
-replacement protect exports when workers start together, and weights/configuration
-identify the cached model. Model export files contain weights, not user data.
-GPU installations retain the existing PyTorch path.
-
-The reported 32–45 seconds was not reproduced by these neutral warmed prompts.
-Long answers, network/provider retries, language correction retries, startup and
-concurrent load can still add latency. The measured improvement is real, but five
-seconds is not promised for every query. Benchmark the deployment hardware and
-concurrent requests before setting a response-time target.
+The current samples are in performance_benchmark.json. The benchmark script
+requires --live before paid API calls. Hosted checks of English, Urdu, follow-ups, missing evidence and uploads are
+recorded in hosted_review.md. The 6 November streaming sample delivered first
+text at 7.992 seconds and completed at 9.523 seconds. This is progressive delivery,
+not a four-second latency result; broader load and cold-start timing remain
+separate checks.

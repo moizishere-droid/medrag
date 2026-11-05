@@ -10,8 +10,8 @@ Run from the backend/ folder:
 Model roles (do not confuse these - see evaluation.py's module
 docstring for the full reasoning):
     --generation-model : the model whose ANSWERS are being evaluated.
-                          Defaults to gpt-4.1-nano, the real production
-                          model (Phase 14) - this script evaluates the
+                          Defaults to DEFAULT_GENERATION_MODEL, shared
+                          with the application - this script evaluates the
                           actual system, not a hypothetical one.
     --judge-model       : the model used only to SCORE those answers.
                           Defaults to gpt-5.2. A stronger/pricier judge
@@ -51,6 +51,7 @@ PROJECT_ROOT = find_project_root()
 sys.path.insert(0, str(PROJECT_ROOT / "backend"))
 
 from config.settings import settings
+from medrag.generation.generation import DEFAULT_GENERATION_MODEL
 from medrag.embeddings.qdrant_client import get_qdrant_client
 from medrag.evaluation.evaluation import (
     load_test_set,
@@ -71,7 +72,7 @@ EVAL_DIR = PROJECT_ROOT / "data" / "eval"
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--generation-model", default="gpt-4.1-nano")
+    parser.add_argument("--generation-model", default=DEFAULT_GENERATION_MODEL)
     parser.add_argument("--judge-model", default="gpt-5.2")
     parser.add_argument("--include-unreliable-metrics", action="store_true")
     parser.add_argument("--full-corpus-evaluation", action="store_true",

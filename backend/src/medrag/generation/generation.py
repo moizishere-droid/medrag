@@ -4,16 +4,10 @@ LLM answer generation: takes a reranked set of retrieved chunks (Phase
 knowledge graph (Phase 13), and generates a grounded, cited answer in
 the same language as the query.
 
-Model: gpt-4.1-nano by default - chosen for cost (this is a student
-portfolio project, not a funded production deployment) over the
-originally-planned gpt-4-turbo, which was fully retired from the
-OpenAI API in 2026 well after the project's initial scoping. Newer
-flagship families (GPT-5.6, GPT-6) were tested and found to not be
-available on this project's OpenAI account/usage tier; gpt-4.1-nano
-was confirmed available and is OpenAI's purpose-built low-cost tier.
-A stronger model (e.g. gpt-5.2, confirmed available on this account)
-is a documented, tested fallback if generation quality on a given
-query proves inadequate - swap via the `model` parameter.
+Model selection is centralized in DEFAULT_GENERATION_MODEL below. Both
+interactive generation and offline evaluation use that default; callers
+can explicitly override it for controlled comparisons. Historical phase
+reports describe earlier models and do not identify today's runtime.
 
 Core design principle: the model must be grounded and honest about
 what it doesn't know, not fluent regardless of whether the retrieved

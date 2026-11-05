@@ -50,7 +50,7 @@ from medrag.generation.generation import (
 from medrag.retrieval.reranking import search_with_reranking
 from medrag.memory.db import transaction
 from medrag.memory.session_titles import title_from_query
-from medrag.generation.language import language_instruction, complete_in_query_language, detect_query_language
+from medrag.generation.language import language_instruction, complete_in_query_language, detect_query_language, reasoning_options
 from medrag.generation.limits import MAX_REWRITE_TOKENS, REWRITE_TIMEOUT_SECONDS
 from medrag.topics import TOPICS
 
@@ -218,6 +218,7 @@ def reformulate_query(
         model=model,
         messages=[{"role": "user", "content": REFORMULATION_PROMPT.format(history=history_text, query=query)}],
         max_completion_tokens=MAX_REWRITE_TOKENS, timeout=REWRITE_TIMEOUT_SECONDS,
+        **reasoning_options(model, rewrite=True),
     )
     return response.choices[0].message.content.strip()
 
@@ -232,6 +233,7 @@ def generate_answer_with_memory(
     model: str = DEFAULT_GENERATION_MODEL,
     bounded_turns: int = DEFAULT_BOUNDED_TURNS,
     user_id: Optional[str] = None,
+    on_event=None,
 ):
     """Full history-aware pipeline: reformulate the query for retrieval
     purposes -> hybrid retrieval + reranking + optional knowledge graph
@@ -241,6 +243,8 @@ def generate_answer_with_memory(
 
     Returns (answer, results, assistant_message_id)."""
     started = perf_counter()
+    if on_event is not None:
+        on_event({"type": "status", "message": "Searching your sources…"})
     retrieval_query = reformulate_query(conn, openai_client, session_id, query, model=model)
     reformulated = perf_counter()
 
@@ -269,7 +273,10 @@ def generate_answer_with_memory(
     )
     prepared = perf_counter()
 
-    answer = complete_in_query_language(openai_client, model, messages, query)
+    if on_event is not None:
+        on_event({"type": "status", "message": "Writing your answer…"})
+    answer = complete_in_query_language(openai_client, model, messages, query,
+                                       **({"on_event": on_event} if on_event is not None else {}))
     generated = perf_counter()
     logger.info(
         "Chat pipeline seconds: reformulation=%.3f retrieval=%.3f graph_history=%.3f generation=%.3f",
@@ -277,6 +284,8 @@ def generate_answer_with_memory(
         prepared - retrieved, generated - prepared,
     )
 
+    if on_event is not None:
+        on_event({"type": "status", "message": "Checking citations and saving…"})
     with transaction(conn):
         add_message(conn, session_id, "user", query)
         assistant_message_id = add_message(conn, session_id, "assistant", answer)

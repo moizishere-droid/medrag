@@ -45,3 +45,4 @@ def test_onnx_reranker_matches_torch_for_mixed_lengths(tmp_path):
     exported = OnnxReranker(encoder, tmp_path)
     np.testing.assert_allclose(exported.predict(pairs), expected, rtol=1e-4, atol=1e-4)
     np.testing.assert_allclose(exported.predict(pairs[:1]), expected[:1], rtol=1e-4, atol=1e-4)
+    np.testing.assert_allclose(exported.predict(pairs * 2), np.tile(expected, 2), rtol=1e-4, atol=1e-4)

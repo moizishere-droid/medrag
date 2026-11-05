@@ -2,12 +2,14 @@
 import logging
 import re
 import unicodedata
+from contextlib import closing
 
 from langdetect import DetectorFactory
 from langdetect.lang_detect_exception import LangDetectException
 from langdetect.detector_factory import PROFILES_DIRECTORY
 
 from medrag.generation.limits import MAX_ANSWER_TOKENS
+from config.settings import settings
 
 logger = logging.getLogger("medrag.generation")
 _factory = DetectorFactory()
@@ -21,6 +23,13 @@ LANGUAGE_NAMES = {"en": "English", "ur": "Urdu", "ur-Latn": "Roman Urdu (Urdu wr
 
 class AnswerLanguageError(RuntimeError):
     pass
+
+
+def reasoning_options(model, *, rewrite=False):
+    """Bound Luna reasoning explicitly; leave other model contracts untouched."""
+    if model == "gpt-5.6-luna" or model.startswith("gpt-5.6-luna-"):
+        return {"reasoning_effort": "none" if rewrite else settings.generation_reasoning_effort}
+    return {}
 
 
 def probabilities(text):
@@ -84,23 +93,50 @@ def answer_matches_language(answer, target):
 def answer_preserves_topic(answer, query):
     """Block the reproduced blood-pressure/eye-pressure mistranslation."""
     blood_pressure = re.search(r"hypertension|high blood pressure|بلڈ پریشر|خون کا دباؤ", query, re.I)
-    eyes_requested = re.search(r"eye|ocular|glaucoma|آنکھ", query, re.I)
+    eyes_requested = re.search(r"\b(?:eyes?|ocular|intraocular|glaucoma)\b|آنکھ", query, re.I)
     eye_pressure = re.search(r"eye pressure|intraocular pressure|آنکھ(?:وں)? کا دبا[ؤو]", answer or "", re.I)
     return not (blood_pressure and not eyes_requested and eye_pressure)
 
 
-def complete_in_query_language(client, model, messages, query):
+def completion_text(client, model, messages, on_event=None):
+    options = dict(model=model, messages=messages, max_completion_tokens=MAX_ANSWER_TOKENS,
+                   **reasoning_options(model))
+    if on_event is None:
+        response = client.chat.completions.create(**options)
+        if not response.choices:
+            return "", None
+        choice = response.choices[0]
+        return choice.message.content, getattr(choice, "finish_reason", None)
+    pieces, finish_reason = [], None
+    with closing(client.chat.completions.create(**options, stream=True)) as stream:
+        for chunk in stream:
+            if not chunk.choices:
+                continue
+            choice = chunk.choices[0]
+            text = choice.delta.content
+            if text:
+                pieces.append(text)
+                on_event({"type": "delta", "text": text})
+            if choice.finish_reason:
+                finish_reason = choice.finish_reason
+    if finish_reason not in {"stop", "length"}:
+        raise AnswerLanguageError("The answer stream was interrupted. Please check chat history before retrying.")
+    return "".join(pieces), finish_reason
+
+
+def complete_in_query_language(client, model, messages, query, *, on_event=None):
     target = detect_query_language(query)
     for attempt in range(2):
-        response = client.chat.completions.create(model=model, messages=messages, max_completion_tokens=MAX_ANSWER_TOKENS)
-        if not response.choices or getattr(response.choices[0], "finish_reason", None) == "length":
+        answer, finish_reason = completion_text(client, model, messages, on_event)
+        if finish_reason == "length":
             raise AnswerLanguageError("The answer exceeded its response limit. Please ask a narrower question.")
-        answer = response.choices[0].message.content
         if not answer or not answer.strip():
             raise AnswerLanguageError("The answer service returned an empty response. Please retry.")
         if answer_matches_language(answer, target) and answer_preserves_topic(answer, query):
             return answer
         logger.warning("Answer language mismatch; target=%s attempt=%s", target, attempt + 1)
+        if on_event is not None:
+            on_event({"type": "reset", "message": "Checking the answer language…"})
         messages = [dict(message) for message in messages]
         messages[0]["content"] += language_instruction(query) + " A previous attempt used another language or confused medical concepts. Correct that error using only the supplied evidence. Blood pressure and eye pressure are different concepts."
     raise AnswerLanguageError("The model could not produce a consistent answer in the question's language. Please retry.")

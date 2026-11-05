@@ -51,3 +51,17 @@ def test_persistent_language_mismatch_is_not_published():
     with pytest.raises(AnswerLanguageError):
         complete_in_query_language(client, "model", [{"role": "system", "content": "Evidence"}], "What is this medicine?")
     assert len(calls) == 2
+
+
+def test_unrelated_words_do_not_disable_pressure_topic_guard():
+    from medrag.generation.language import answer_preserves_topic
+    assert not answer_preserves_topic("This raises eye pressure.", "Hypertension affects patients; they experience symptoms?")
+    assert answer_preserves_topic("This raises eye pressure.", "Does hypertension affect the eyes?")
+
+
+def test_reasoning_budget_is_explicit_only_for_supported_model(monkeypatch):
+    from medrag.generation.language import reasoning_options, settings
+    monkeypatch.setattr(settings, "generation_reasoning_effort", "medium")
+    assert reasoning_options("gpt-5.6-luna") == {"reasoning_effort": "medium"}
+    assert reasoning_options("gpt-5.6-luna", rewrite=True) == {"reasoning_effort": "none"}
+    assert reasoning_options("another-model") == {}

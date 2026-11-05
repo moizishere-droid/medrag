@@ -1,8 +1,38 @@
 """Streamlit state transitions with an offline HTTP backend."""
 from pathlib import Path
 from types import SimpleNamespace
+import json
+import pytest
 
 from streamlit.testing.v1 import AppTest
+
+
+@pytest.mark.parametrize("failed", [False, True])
+def test_streaming_turn_commits_only_complete_output_and_closes_response(monkeypatch, failed):
+    calls, closed = [], []
+    def response(data):
+        return SimpleNamespace(status_code=200, json=lambda: data, raise_for_status=lambda: None)
+    monkeypatch.setattr("requests.get", lambda *a, **k: response({"required": False}))
+    def request(method, url, **kwargs):
+        if url.endswith("/sessions"):
+            return response({"sessions": [{"session_id": "a", "title": "Test"}]})
+        if url.endswith("/chat"):
+            calls.append(kwargs)
+            events = [{"type": "delta", "text": "PARTIAL_DRAFT"}]
+            events.append({"type": "error", "message": "Stream failed. Try again."} if failed else
+                          {"type": "complete", "answer": "Final answer", "citations": []})
+            return SimpleNamespace(status_code=200, headers={"Content-Type": "text/event-stream"},
+                                   raise_for_status=lambda: None, close=lambda: closed.append(True),
+                                   iter_lines=lambda **kw: iter(["data: " + json.dumps(e) for e in events]))
+        return response({"messages": []})
+    monkeypatch.setattr("requests.request", request)
+    app = AppTest.from_file(str(Path(__file__).resolve().parents[2] / "frontend/streamlit_app.py")).run(timeout=15)
+    app.chat_input[0].set_value("What is diabetes?").run(timeout=15)
+    assert not app.exception
+    assert app.session_state.messages[-1]["content"] == ("Stream failed. Try again." if failed else "Final answer")
+    assert all("PARTIAL_DRAFT" not in message["content"] for message in app.session_state.messages)
+    assert calls[0]["stream"] is True and calls[0]["headers"]["Accept"] == "text/event-stream"
+    assert closed == [True]
 
 
 def test_source_table_and_figure_render_after_history_reload(monkeypatch):
