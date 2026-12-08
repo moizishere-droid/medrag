@@ -37,7 +37,7 @@ Use the actual HTTPS URL printed by Modal as `MEDRAG_PUBLIC_ORIGIN` in the Secre
 Before sharing the URL, initialize only the curated corpus in your dedicated demo databases:
 
 ```powershell
-.\.modal-venv\Scripts\modal.exe run deploy/modal_app.py::provision
+.\.modal-venv\Scripts\modal.exe run -m deploy.modal_provision::provision
 ```
 
 This uses saved embeddings and the fingerprint-checked OpenFDA graph, then checks the corpus. It never calls `--reset` or deliberately copies private user data. Ingestion upserts into the configured databases; ensure the Secret points to the new demo databases. Do not run concurrent provisioning jobs.

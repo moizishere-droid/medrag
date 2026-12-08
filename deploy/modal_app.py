@@ -2,6 +2,8 @@
 import subprocess
 import sys
 from pathlib import Path
+from tempfile import TemporaryDirectory
+from zipfile import ZipFile
 
 import modal
 
@@ -9,20 +11,35 @@ ROOT = Path(__file__).resolve().parents[1]
 app = modal.App("medrag-portfolio")
 secret = modal.Secret.from_name("medrag-demo")
 cache = modal.Volume.from_name("medrag-model-cache", create_if_missing=True)
+who_images = ROOT / "data/images/who"
+archive_dir = TemporaryDirectory(prefix="medrag-modal-")
+who_archive = Path(archive_dir.name) / "who-images.zip"
+
+# Upload the figures as one blob instead of one concurrent request per file.
+with ZipFile(who_archive, "w") as archive:
+    for figure in sorted(who_images.rglob("*")):
+        if figure.is_file() and not any(part.startswith(".") for part in figure.relative_to(who_images).parts):
+            archive.write(figure, figure.relative_to(who_images).as_posix())
+
 image = (
     modal.Image.debian_slim(python_version="3.11")
     .apt_install("build-essential", "caddy")
     .run_commands("pip install torch==2.14.1+cpu --index-url https://download.pytorch.org/whl/cpu")
     .pip_install_from_requirements(str(ROOT / "backend/requirements-runtime.txt"))
     .pip_install_from_requirements(str(ROOT / "frontend/requirements.txt"))
+    .pip_install("certifi")
+    # Aura validates against certifi in Modal, where the system CA bundle fails.
+    .run_commands("ln -s \"$(python -m certifi)\" /usr/local/share/medrag-ca.pem")
     .env({"PYTHONPATH": "/app/backend:/app/backend/src:/app/deploy", "HF_HOME": "/cache/huggingface",
+          "SSL_CERT_FILE": "/usr/local/share/medrag-ca.pem",
           "FASTEMBED_CACHE_PATH": "/cache/fastembed", "RERANK_BACKEND": "onnx", "RERANK_THREADS": "2",
           "RETRIEVAL_WARMUP": "true", "PYTHONUNBUFFERED": "1"})
-    .add_local_dir(ROOT / "backend", "/app/backend", copy=True, ignore=["**/__pycache__/**", "**/*.pyc", "**/*.env", "**/.env*"])
+    .add_local_dir(ROOT / "backend", "/app/backend", copy=True, ignore=["postgres_data", "postgres_data/**", "**/__pycache__/**", "**/*.pyc", "**/*.env", "**/.env*"])
     .add_local_dir(ROOT / "frontend", "/app/frontend", copy=True, ignore=["**/__pycache__/**", "**/*.pyc"])
     .add_local_file(ROOT / ".streamlit/config.toml", "/app/.streamlit/config.toml", copy=True)
     .add_local_file(ROOT / "pyproject.toml", "/app/pyproject.toml", copy=True)
-    .add_local_dir(ROOT / "data/images/who", "/app/data/images/who", copy=True)
+    .add_local_file(who_archive, "/tmp/who-images.zip", copy=True)
+    .run_commands("python -m zipfile -e /tmp/who-images.zip /app/data/images/who && rm /tmp/who-images.zip")
     .add_local_dir(ROOT / "data/tables/who", "/app/data/tables/who", copy=True)
     .add_local_dir(ROOT / "data/raw/who", "/app/data/raw/who", copy=True, ignore=["*.pdf"])
 )
@@ -37,20 +54,3 @@ image = image.workdir("/app").run_commands("caddy validate --config deploy/Caddy
 @modal.web_server(8080, startup_timeout=300, label="medrag")
 def web():
     subprocess.Popen([sys.executable, "deploy/modal_server.py"])
-
-
-provision_image = image.add_local_dir(ROOT / "data/processed", "/app/data/processed", copy=False)
-
-
-@app.function(image=provision_image, secrets=[secret], volumes={"/cache": cache}, cpu=1, memory=4096,
-              min_containers=0, max_containers=1, timeout=1800)
-def provision():
-    """Explicit account-owner action. Upsert curated data, never reset collections."""
-    import os
-    from modal_config import validate_modal_environment
-    validate_modal_environment(os.environ)
-    for script in ("run_qdrant_ingestion.py", "run_graph_ingestion.py"):
-        subprocess.run([sys.executable, "backend/scripts/" + script], check=True)
-    subprocess.run([sys.executable, "deploy/check_readiness.py"], check=True,
-                   env={**os.environ, "AUTH_REQUIRED": "true", "AUTH_COOKIE_SECURE": "true"})
-    cache.commit()
