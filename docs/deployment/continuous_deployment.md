@@ -22,6 +22,24 @@ on a successful `main` push or manual dispatch on `main`, and only when
 deployment. Pull requests cannot deploy. Main-branch runs and production
 deployments are serialized rather than cancelling an in-progress deployment.
 
+The CI `modal-runtime` Docker target verifies the shared API/Streamlit
+Python environment in addition to the separate local serving images.
+Both Modal and this target first install the pinned backend requirements,
+then use `deploy/install_modal_runtime.py` to constrain the frontend
+resolver to the already installed backend package versions (including
+transitive dependencies), run `pip check`, confirm the protected backend
+versions are unchanged, and check NumPy 1.26.4 and compiled-library
+interoperability. The shared `websockets` transport package is the sole
+exception: Streamlit 1.64 needs `>=12,<17`, while the backend can otherwise
+select version 17 or newer. The final `pip check` verifies both dependents.
+This prevents the frontend from upgrading NumPy past the supported versions
+for Thinc and SciPy and permits reuse of the large medical model layers.
+To reproduce the gate locally:
+
+```bash
+docker build --target modal-runtime -f deploy/Dockerfile -t medrag-modal-runtime:ci .
+```
+
 ## Activate the deployment job
 
 1. In the existing Modal workspace, create a dedicated deployment token
@@ -74,7 +92,9 @@ clinical accuracy are outside these smoke checks.
 
 ## Verification status
 
-20 December 2026: workflow configuration added and locally checked. The
-GitHub secret/variable setup, first remote CI/CD run and automated hosted
-health verification still need to be completed. The manually deployed
-release was already smoke tested separately.
+20 December 2026: first remote CI succeeded. The initial CD attempt failed
+due to a malformed Modal token ID; corrected credentials reached the image
+build, which exposed a NumPy incompatibility in Modal's shared environment.
+The combined dependency gate was added in response. The corrected build,
+remote CD and automated hosted health verification still need confirmation.
+The manually deployed release was already smoke tested separately.

@@ -88,7 +88,7 @@ The warm samples began in approximately five to six seconds. The one-to-two-seco
 | Hosted authentication smoke test | Real verification email, pre-confirmation login denial, verified username/email login, chat restoration and sign-out |
 | Hosted dependencies | Qdrant, Neo4j and PostgreSQL reported healthy |
 
-The latest manual live deployment was verified on 20 December 2026. The combined coverage figure precedes the six additional budgeted-evaluation tests; the final GitHub CI run must verify the revision after push. GitHub Actions runs offline dataset validation, tests, container builds and packaged startup checks. An opt-in CD job deploys the tested `main` commit to the existing Modal app after CI succeeds and runs read-only hosted health checks. It remains disabled until the deployment secrets and `ENABLE_MODAL_DEPLOY` variable are configured; the first automated run is pending. See the [CI/CD setup and safeguards](docs/deployment/continuous_deployment.md).
+The manual live deployment was verified on 20 December 2026. The coverage figure is from an earlier run and does not include later regression tests. GitHub Actions runs offline dataset validation, tests, container builds, shared Modal runtime dependency verification and packaged startup checks. The opt-in CD job deploys the tested `main` commit to the existing Modal app only after CI succeeds and runs read-only hosted health checks. See [current CI/CD results](https://github.com/moizishere-droid/medrag/actions) and the [CI/CD setup and safeguards](docs/deployment/continuous_deployment.md).
 
 ## Run locally with Docker
 

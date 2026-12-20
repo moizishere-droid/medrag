@@ -22,6 +22,13 @@ RUN pip install --no-deps . \
     && mkdir -p /app/.cache/huggingface /app/.medrag_cache \
     && chown -R medrag:medrag /app/.cache /app/.medrag_cache
 
+# Modal serves the API and Streamlit in one Python environment. Reuse the
+# pinned backend layer and verify the same constrained frontend installation.
+FROM backend-base AS modal-runtime
+COPY frontend/requirements.txt /app/frontend/requirements.txt
+COPY deploy/install_modal_runtime.py /app/deploy/install_modal_runtime.py
+RUN python /app/deploy/install_modal_runtime.py
+
 FROM backend-base AS test
 COPY backend/requirements-experiments.txt /app/backend/requirements-experiments.txt
 RUN pip install --no-cache-dir torchvision==0.29.1+cpu --index-url https://download.pytorch.org/whl/cpu \

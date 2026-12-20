@@ -33,8 +33,9 @@ image = (
     .apt_install("build-essential", "caddy")
     .run_commands("pip install torch==2.14.1+cpu --index-url https://download.pytorch.org/whl/cpu")
     .pip_install_from_requirements(str(ROOT / "backend/requirements-runtime.txt"))
-    .pip_install_from_requirements(str(ROOT / "frontend/requirements.txt"))
-    .pip_install("certifi")
+    .add_local_file(ROOT / "frontend/requirements.txt", "/app/frontend/requirements.txt", copy=True)
+    .add_local_file(ROOT / "deploy/install_modal_runtime.py", "/app/deploy/install_modal_runtime.py", copy=True)
+    .run_commands("python /app/deploy/install_modal_runtime.py")
     # Aura validates against certifi in Modal, where the system CA bundle fails.
     .run_commands("ln -s \"$(python -m certifi)\" /usr/local/share/medrag-ca.pem")
     .env({"PYTHONPATH": "/app/backend:/app/backend/src:/app/deploy", "HF_HOME": "/cache/huggingface",

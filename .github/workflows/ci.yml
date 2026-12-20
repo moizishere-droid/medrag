@@ -32,6 +32,8 @@ jobs:
         run: python3 backend/scripts/run_quality_evaluation.py
       - name: Prepare disposable reports directory
         run: mkdir -p "$MEDRAG_CI_REPORTS" && chmod 777 "$MEDRAG_CI_REPORTS"
+      - name: Verify combined Modal runtime dependencies
+        run: docker build --target modal-runtime -f deploy/Dockerfile -t medrag-modal-runtime:ci .
       - name: Build test environment
         run: docker build --target test -f deploy/Dockerfile -t medrag-test:ci .
       - name: Unit, API and interface tests
