@@ -328,6 +328,29 @@ def test_explicit_topic_question_skips_rewrite_but_keeps_history(pg_conn, retrie
     assert retrieval.calls[0]["query"] == "What is diabetes?"
 
 
+def test_history_read_once_preserves_different_rewrite_and_answer_windows(pg_conn, retrieval, monkeypatch):
+    sid = cm.create_session(pg_conn)
+    for i in range(6):
+        cm.add_message(pg_conn, sid, "user", f"Historical question {i}")
+        cm.add_message(pg_conn, sid, "assistant", f"Historical answer {i}")
+    reads = []
+    original = cm.build_message_history
+    def tracked(conn, session_id, bounded_turns=cm.DEFAULT_BOUNDED_TURNS):
+        reads.append(bounded_turns)
+        return original(conn, session_id, bounded_turns=bounded_turns)
+    monkeypatch.setattr(cm, "build_message_history", tracked)
+    client = ScriptedOpenAI("What is metformin?", "Answer [1].")
+    cm.generate_answer_with_memory("What about it?", sid, pg_conn, object(), client,
+                                  bounded_turns=2, user_id=sid)
+    assert reads == [4]
+    rewrite, generation = client.calls
+    assert "Historical question 2" in rewrite[0]["content"]
+    assert "Historical question 1" not in rewrite[0]["content"]
+    assert [m["content"] for m in generation[1:-1]] == [
+        "Historical question 4", "Historical answer 4", "Historical question 5", "Historical answer 5"]
+    assert retrieval.calls[0]["query"] == "What is metformin?"
+
+
 def test_user_id_none_is_forwarded_unchanged(pg_conn, retrieval):
     sid = cm.create_session(pg_conn)
     cm.generate_answer_with_memory(

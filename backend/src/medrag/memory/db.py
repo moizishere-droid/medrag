@@ -79,6 +79,17 @@ CREATE TABLE IF NOT EXISTS accounts (
     username TEXT UNIQUE NOT NULL,
     password_hash TEXT NOT NULL
 );
+-- Historical username-only accounts remain usable; every newly registered
+-- account has an email and is inactive until its verification token is used.
+ALTER TABLE accounts ADD COLUMN IF NOT EXISTS email TEXT;
+ALTER TABLE accounts ADD COLUMN IF NOT EXISTS email_verified_at TIMESTAMPTZ;
+CREATE UNIQUE INDEX IF NOT EXISTS idx_accounts_unique_email
+    ON accounts (lower(email)) WHERE email IS NOT NULL;
+CREATE TABLE IF NOT EXISTS email_verification_tokens (
+    user_id UUID PRIMARY KEY REFERENCES accounts(user_id) ON DELETE CASCADE,
+    token_hash TEXT UNIQUE NOT NULL,
+    expires_at TIMESTAMPTZ NOT NULL
+);
 CREATE TABLE IF NOT EXISTS auth_tokens (
     token_hash TEXT PRIMARY KEY,
     user_id UUID NOT NULL REFERENCES accounts(user_id) ON DELETE CASCADE,

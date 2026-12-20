@@ -42,7 +42,7 @@ OUTPUT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..",
 # topic (as stored/used everywhere else in the project) -> actual OpenFDA
 # search term (only differs where FDA's real label wording doesn't match
 # the project's topic label). Confirmed via targeted investigation - see
-# docs/phase03_report.md for the reasoning behind each entry.
+# docs/phases/phase03_report.md for the reasoning behind each entry.
 SEARCH_TERM_OVERRIDES = {
     "hiv aids": "HIV-1",
     "peptic ulcer disease": "peptic ulcer",

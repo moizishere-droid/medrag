@@ -1,6 +1,7 @@
 """Modal entry point: same-origin app; separate persistent cloud databases."""
 import subprocess
 import sys
+import os
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile
@@ -8,6 +9,12 @@ from zipfile import ZipFile
 import modal
 
 ROOT = Path(__file__).resolve().parents[1]
+# Build-time profile; leaving both variables unset preserves the deployed
+# 1-vCPU / 2-thread configuration. Increasing CPU can increase Modal charges.
+MODAL_CPU = int(os.environ.get("MEDRAG_MODAL_CPU", "1"))
+MODAL_RERANK_THREADS = int(os.environ.get("MEDRAG_MODAL_RERANK_THREADS", "2"))
+if MODAL_CPU not in {1, 2, 4} or MODAL_RERANK_THREADS not in {1, 2, 4}:
+    raise ValueError("Latency benchmark CPU and reranking threads must be 1, 2, or 4.")
 app = modal.App("medrag-portfolio")
 secret = modal.Secret.from_name("medrag-demo")
 cache = modal.Volume.from_name("medrag-model-cache", create_if_missing=True)
@@ -32,7 +39,7 @@ image = (
     .run_commands("ln -s \"$(python -m certifi)\" /usr/local/share/medrag-ca.pem")
     .env({"PYTHONPATH": "/app/backend:/app/backend/src:/app/deploy", "HF_HOME": "/cache/huggingface",
           "SSL_CERT_FILE": "/usr/local/share/medrag-ca.pem",
-          "FASTEMBED_CACHE_PATH": "/cache/fastembed", "RERANK_BACKEND": "onnx", "RERANK_THREADS": "2",
+          "FASTEMBED_CACHE_PATH": "/cache/fastembed", "RERANK_BACKEND": "onnx", "RERANK_THREADS": str(MODAL_RERANK_THREADS),
           "RETRIEVAL_WARMUP": "true", "PYTHONUNBUFFERED": "1"})
     .add_local_dir(ROOT / "backend", "/app/backend", copy=True, ignore=["postgres_data", "postgres_data/**", "**/__pycache__/**", "**/*.pyc", "**/*.env", "**/.env*"])
     .add_local_dir(ROOT / "frontend", "/app/frontend", copy=True, ignore=["**/__pycache__/**", "**/*.pyc"])
@@ -48,7 +55,7 @@ for filename in ("modal_config.py", "modal_server.py", "Caddyfile.modal", "check
 image = image.workdir("/app").run_commands("caddy validate --config deploy/Caddyfile.modal", "pip install --no-deps .", "pip check", "ln -s /cache/exports /app/.medrag_cache")
 
 
-@app.function(image=image, secrets=[secret], volumes={"/cache": cache}, cpu=1, memory=4096,
+@app.function(image=image, secrets=[secret], volumes={"/cache": cache}, cpu=MODAL_CPU, memory=4096,
               min_containers=0, max_containers=1, scaledown_window=60, timeout=600)
 @modal.concurrent(max_inputs=20)
 @modal.web_server(8080, startup_timeout=300, label="medrag")

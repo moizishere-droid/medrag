@@ -2,7 +2,7 @@
 Source-aware text chunking, built from the techniques tested and validated
 in Phase 6 (notebooks/phase06_chunking.ipynb).
 
-Final decisions per source (see docs/phase06_report.md for the full
+Final decisions per source (see docs/phases/phase06_report.md for the full
 comparison and reasoning):
   - PubMed abstracts: minimal splitting (already close to one natural chunk)
   - OpenFDA: field-based (each labeled section is already a coherent chunk)

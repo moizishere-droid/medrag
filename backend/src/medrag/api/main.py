@@ -17,7 +17,7 @@ session_id they were uploaded in, not a separate user_id concept. A
 session's own uploads are visible only within that same session;
 opening a new session starts with no access to any prior session's
 uploads. This is a deliberate simplification over an earlier
-multi-session-per-user design - see docs/phase19_report.md for the
+multi-session-per-user design - see docs/phases/phase19_report.md for the
 full history of that design change.
 
 Concurrency: synchronous routes run in FastAPI worker threads. The async
@@ -63,7 +63,7 @@ from psycopg2 import OperationalError, InterfaceError
 from psycopg2.pool import PoolError
 from fastapi import FastAPI, HTTPException, Request, Response, UploadFile, File, Depends
 from psycopg2.errors import UniqueViolation
-from medrag.api import auth
+from medrag.api import auth, email_verification
 from medrag.api.streaming import chat_stream_response
 from fastapi.middleware.cors import CORSMiddleware
 from neo4j import GraphDatabase
@@ -75,7 +75,7 @@ from medrag.memory.db import get_postgres_pool, ensure_schema_via_pool, session_
 from medrag.retrieval.reranking import warmup_retrieval
 from medrag.generation.language import AnswerLanguageError
 from medrag.generation.limits import MODEL_TIMEOUT_SECONDS
-from fastapi.responses import JSONResponse, FileResponse
+from fastapi.responses import JSONResponse, FileResponse, HTMLResponse
 from medrag.citations.visuals import get_visual_catalog, attach_source_visuals, revalidate_saved_visuals
 from medrag.memory.chat_memory import (
     create_session,
@@ -110,6 +110,9 @@ from medrag.api.models import (
     SessionListResponse,
     UploadDocumentResponse,
     Credentials,
+    RegistrationCredentials,
+    VerificationRequest,
+    VerificationPending,
     TokenResponse,
 )
 
@@ -260,33 +263,100 @@ def auth_config():
     return {"required": settings.auth_required}
 
 
-@app.post("/auth/register", response_model=TokenResponse)
-def register(payload: Credentials, request: Request, response: Response):
+def send_verification_email(email, token):
+    try:
+        email_verification.send_confirmation(settings, email, token)
+    except Exception as exc:
+        # SMTP exceptions may include addresses or other private details.
+        logger.warning("Confirmation delivery failed: %s", type(exc).__name__)
+        raise HTTPException(status_code=503, detail="Confirmation email could not be sent. Please try again later.") from None
+
+
+def require_email_delivery():
+    if not email_verification.configured(settings):
+        raise HTTPException(status_code=503, detail="New account registration is temporarily unavailable because email delivery is not configured.")
+
+
+@app.post("/auth/register", response_model=VerificationPending, status_code=202)
+def register(payload: RegistrationCredentials, request: Request):
     with get_conn(request.app) as conn:
         auth.rate_limit(conn, f"login:{request.client.host if request.client else 'unknown'}", 5)
+        require_email_delivery()
         digest = auth.password_hash(payload.password)
         try:
-            with conn.cursor() as cur:
-                cur.execute("INSERT INTO accounts (username, password_hash) VALUES (%s, %s) RETURNING user_id", (payload.username, digest))
-                user_id = cur.fetchone()[0]
+            # If SMTP fails, roll back so a failed registration does not consume
+            # the username/email or produce an account that cannot be confirmed.
+            with transaction(conn):
+                with conn.cursor() as cur:
+                    cur.execute("INSERT INTO accounts (username, email, password_hash) VALUES (%s, %s, %s) RETURNING user_id",
+                                (payload.username, payload.email, digest))
+                    user_id = cur.fetchone()[0]
+                token = auth.replace_verification_token(conn, user_id, settings.email_verification_hours)
+                send_verification_email(payload.email, token)
         except UniqueViolation as exc:
-            raise HTTPException(status_code=409, detail="Username unavailable.") from exc
-        token = auth.issue_token(conn, user_id, settings.auth_token_hours)
-        auth.set_session_cookie(response, token, settings.auth_token_hours, settings.auth_cookie_secure)
-        return TokenResponse(access_token=token)
+            raise HTTPException(status_code=409, detail="Username or email is already in use.") from exc
+    return VerificationPending()
+
+
+@app.get("/auth/verify-email", response_class=HTMLResponse)
+def verification_page():
+    return HTMLResponse(email_verification.confirmation_page(settings), headers={
+        "Cache-Control": "no-store", "Referrer-Policy": "no-referrer", "X-Content-Type-Options": "nosniff",
+        "Content-Security-Policy": "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
+    })
+
+
+@app.post("/auth/verify-email")
+def verify_email(payload: VerificationRequest, request: Request):
+    with get_conn(request.app) as conn:
+        auth.rate_limit(conn, f"verify:{request.client.host if request.client else 'unknown'}", 20)
+        with transaction(conn):
+            if not auth.confirm_email(conn, payload.token):
+                raise HTTPException(status_code=400, detail="This confirmation link is invalid, expired or already used. Log in if already confirmed, or request a new email.")
+    return {"status": "verified"}
+
+
+def lookup_account(conn, identifier, *, lock=False):
+    with conn.cursor() as cur:
+        column = "lower(email)" if "@" in identifier else "username"
+        cur.execute(f"SELECT user_id, password_hash, email, email_verified_at FROM accounts WHERE {column} = %s"
+                    + (" FOR UPDATE" if lock else ""), (identifier,))
+        return cur.fetchone()
+
+
+def check_password(row, password):
+    # Hash unknown-account attempts too, avoiding an obvious timing shortcut.
+    return auth.password_matches(password, row[1]) if row else bool(auth.password_hash(password)) and False
+
+
+@app.post("/auth/resend", response_model=VerificationPending, status_code=202)
+def resend_confirmation(payload: Credentials, request: Request):
+    with get_conn(request.app) as conn:
+        auth.rate_limit(conn, f"resend:{request.client.host if request.client else 'unknown'}", 3)
+        require_email_delivery()
+        # Check the password and rate limit before opening the transaction.
+        row = lookup_account(conn, payload.username)
+        if not check_password(row, payload.password):
+            raise HTTPException(status_code=401, detail="Incorrect username/email or password.")
+        auth.rate_limit(conn, f"resend-account:{row[0]}", 1)
+        with transaction(conn):
+            row = lookup_account(conn, payload.username, lock=True)
+            if not row or not row[2] or row[3] is not None:
+                raise HTTPException(status_code=409, detail="No pending email confirmation for this account. Please log in.")
+            token = auth.replace_verification_token(conn, row[0], settings.email_verification_hours)
+            send_verification_email(row[2], token)
+    return VerificationPending()
 
 
 @app.post("/auth/login", response_model=TokenResponse)
 def login(payload: Credentials, request: Request, response: Response):
     with get_conn(request.app) as conn:
         auth.rate_limit(conn, f"login:{request.client.host if request.client else 'unknown'}", 5)
-        with conn.cursor() as cur:
-            cur.execute("SELECT user_id, password_hash FROM accounts WHERE username = %s", (payload.username,))
-            row = cur.fetchone()
-        # Hash unknown-account attempts too, avoiding an obvious timing shortcut.
-        valid = auth.password_matches(payload.password, row[1]) if row else bool(auth.password_hash(payload.password)) and False
-        if not valid:
-            raise HTTPException(status_code=401, detail="Incorrect username or password.")
+        row = lookup_account(conn, payload.username)
+        if not check_password(row, payload.password):
+            raise HTTPException(status_code=401, detail="Incorrect username/email or password.")
+        if row[2] is not None and row[3] is None:
+            raise HTTPException(status_code=403, detail="Confirm your email before logging in. Check your inbox or request a new confirmation email.")
         token = auth.issue_token(conn, row[0], settings.auth_token_hours)
         auth.set_session_cookie(response, token, settings.auth_token_hours, settings.auth_cookie_secure)
         return TokenResponse(access_token=token)

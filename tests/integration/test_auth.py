@@ -18,17 +18,96 @@ def private_api(pg_conn, make_pool, monkeypatch):
     monkeypatch.setattr(main.app.state, "pg_pool", make_pool(maxconn=4), raising=False)
     with pg_conn.cursor() as cur:
         cur.execute("DELETE FROM request_limits")
-    return TestClient(main.app), pg_conn
+    client = TestClient(main.app)
+    client.verification_tokens = {}
+    monkeypatch.setattr(main.email_verification, "configured", lambda settings: True)
+    monkeypatch.setattr(main.email_verification, "send_confirmation",
+                        lambda settings, email, token: client.verification_tokens.update({email: token}))
+    return client, pg_conn
 
 
 def register(client):
     username = "user_" + uuid.uuid4().hex[:12]
     password = "Long-test-password-123!"
-    response = client.post("/auth/register", json={"username": username, "password": password})
-    assert response.status_code == 200
-    token = response.json()["access_token"]
+    email = username + "@example.com"
+    response = client.post("/auth/register", json={"username": username, "email": email, "password": password})
+    assert response.status_code == 202
+    assert "access_token" not in response.json() and "set-cookie" not in response.headers
+    assert client.post("/auth/verify-email", json={"token": client.verification_tokens[email]}).status_code == 200
+    login = client.post("/auth/login", json={"username": username, "password": password})
+    assert login.status_code == 200
+    token = login.json()["access_token"]
     client.cookies.clear()  # these existing tests exercise explicit bearer auth
-    return SimpleNamespace(username=username, password=password, token=token, headers={"Authorization": f"Bearer {token}"})
+    return SimpleNamespace(username=username, email=email, password=password, token=token, headers={"Authorization": f"Bearer {token}"})
+
+
+def test_registration_requires_unique_valid_email_and_confirmation(private_api):
+    client, conn = private_api
+    name = "pending_" + uuid.uuid4().hex[:12]
+    email = name + "@example.com"
+    payload = {"username": name, "email": email.upper(), "password": "Long-test-password-123!"}
+    assert client.post("/auth/register", json={**payload, "email": "not-an-email"}).status_code == 422
+    registered = client.post("/auth/register", json=payload)
+    assert registered.status_code == 202
+    assert not client.cookies.get("medrag_session")
+    assert client.get("/sessions").status_code == 401
+    token = client.verification_tokens[email]
+    with conn.cursor() as cur:
+        cur.execute("SELECT token_hash FROM email_verification_tokens WHERE user_id = (SELECT user_id FROM accounts WHERE username = %s)", (name,))
+        assert cur.fetchone()[0] != token
+    assert client.post("/auth/login", json={"username": name, "password": payload["password"]}).status_code == 403
+    assert client.post("/auth/register", json={**payload, "username": name.upper(), "email": "another_" + email}).status_code == 409
+    assert client.post("/auth/register", json={**payload, "username": name + "x"}).status_code == 409
+    # An email link preview or page GET must not activate the account.
+    assert client.get("/auth/verify-email").status_code == 200
+    with conn.cursor() as cur:
+        cur.execute("SELECT email_verified_at FROM accounts WHERE username = %s", (name,))
+        assert cur.fetchone()[0] is None
+    assert client.post("/auth/verify-email", json={"token": token}).status_code == 200
+    assert client.post("/auth/verify-email", json={"token": token}).status_code == 400
+    assert client.post("/auth/login", json={"username": email.upper(), "password": payload["password"]}).status_code == 200
+
+
+def test_expired_link_resend_and_previous_link_invalidated(private_api):
+    client, conn = private_api
+    name = "resend_" + uuid.uuid4().hex[:12]
+    email = name + "@example.com"
+    password = "Long-test-password-123!"
+    assert client.post("/auth/register", json={"username": name, "email": email, "password": password}).status_code == 202
+    first = client.verification_tokens[email]
+    with conn.cursor() as cur:
+        cur.execute("UPDATE email_verification_tokens SET expires_at = now() - interval '1 second' WHERE user_id = (SELECT user_id FROM accounts WHERE username = %s)", (name,))
+    assert client.post("/auth/verify-email", json={"token": first}).status_code == 400
+    assert client.post("/auth/resend", json={"username": name, "password": password}).status_code == 202
+    second = client.verification_tokens[email]
+    assert first != second
+    assert client.post("/auth/verify-email", json={"token": first}).status_code == 400
+    assert client.post("/auth/verify-email", json={"token": second}).status_code == 200
+
+
+def test_failed_delivery_rolls_back_pending_account(private_api, monkeypatch):
+    client, conn = private_api
+    name = "failed_" + uuid.uuid4().hex[:12]
+    def unavailable(*args):
+        raise RuntimeError("Synthetic SMTP failure")
+    monkeypatch.setattr(main.email_verification, "send_confirmation", unavailable)
+    assert client.post("/auth/register", json={"username": name, "email": name + "@example.com", "password": "Long-test-password-123!"}).status_code == 503
+    with conn.cursor() as cur:
+        cur.execute("SELECT count(*) FROM accounts WHERE username = %s", (name,))
+        assert cur.fetchone()[0] == 0
+
+
+def test_legacy_account_preserves_existing_chat(private_api):
+    client, conn = private_api
+    name = "legacy_" + uuid.uuid4().hex[:12]
+    password = "Long-test-password-123!"
+    with conn.cursor() as cur:
+        cur.execute("INSERT INTO accounts (username,password_hash) VALUES (%s,%s) RETURNING user_id",
+                    (name, main.auth.password_hash(password)))
+        user_id = str(cur.fetchone()[0])
+    sid = create_session(conn, title="Existing research", user_id=user_id)
+    assert client.post("/auth/login", json={"username": name, "password": password}).status_code == 200
+    assert client.get(f"/sessions/{sid}").status_code == 200
 
 
 def test_private_chats_and_all_session_routes_enforce_ownership(private_api):

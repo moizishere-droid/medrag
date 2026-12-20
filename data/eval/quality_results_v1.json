@@ -1,0 +1,4216 @@
+{
+  "dataset_version": "quality-benchmark-v1",
+  "dataset_sha256": "810fb53858deadc3d1a28d48259b3fea66d16241185feeaaf7128a8985b712dd",
+  "configuration": {
+    "generation_model": "gpt-5.6-luna",
+    "reasoning_effort": "low",
+    "top_n": 5,
+    "candidate_pool_size": 20,
+    "rerank_backend": "onnx",
+    "rerank_threads": 2,
+    "scope": "curated_only",
+    "mode": "modal_single_turn_direct_pipeline",
+    "judge_model": "gpt-5.6-luna"
+  },
+  "coverage": {
+    "case_count": 120,
+    "answerable_count": 120,
+    "source_case_counts": {
+      "openfda": 40,
+      "pubmed": 40,
+      "who": 40
+    },
+    "distinct_topics": 36,
+    "distinct_evidence_chunks": 120
+  },
+  "aggregate": {
+    "gold_group_recall_at_5": {
+      "mean": 0.8666666666666667,
+      "count": 120
+    },
+    "known_gold_precision_at_5": {
+      "mean": 0.17333333333333334,
+      "count": 120
+    },
+    "mrr_at_5": {
+      "mean": 0.7509722222222223,
+      "count": 120
+    },
+    "citation_index_validity": {
+      "mean": 1.0,
+      "count": 120
+    },
+    "answerable_citation_presence": {
+      "mean": 1.0,
+      "count": 120
+    }
+  },
+  "by_source": {
+    "openfda": {
+      "gold_group_recall_at_5": {
+        "mean": 0.95,
+        "count": 40
+      },
+      "known_gold_precision_at_5": {
+        "mean": 0.19,
+        "count": 40
+      },
+      "mrr_at_5": {
+        "mean": 0.8083333333333333,
+        "count": 40
+      },
+      "citation_index_validity": {
+        "mean": 1.0,
+        "count": 40
+      },
+      "answerable_citation_presence": {
+        "mean": 1.0,
+        "count": 40
+      }
+    },
+    "pubmed": {
+      "gold_group_recall_at_5": {
+        "mean": 0.975,
+        "count": 40
+      },
+      "known_gold_precision_at_5": {
+        "mean": 0.195,
+        "count": 40
+      },
+      "mrr_at_5": {
+        "mean": 0.9625,
+        "count": 40
+      },
+      "citation_index_validity": {
+        "mean": 1.0,
+        "count": 40
+      },
+      "answerable_citation_presence": {
+        "mean": 1.0,
+        "count": 40
+      }
+    },
+    "who": {
+      "gold_group_recall_at_5": {
+        "mean": 0.675,
+        "count": 40
+      },
+      "known_gold_precision_at_5": {
+        "mean": 0.135,
+        "count": 40
+      },
+      "mrr_at_5": {
+        "mean": 0.4820833333333333,
+        "count": 40
+      },
+      "citation_index_validity": {
+        "mean": 1.0,
+        "count": 40
+      },
+      "answerable_citation_presence": {
+        "mean": 1.0,
+        "count": 40
+      }
+    }
+  },
+  "per_case": [
+    {
+      "id": "pubmed-001",
+      "answerability": "answerable",
+      "sources": [
+        "pubmed"
+      ],
+      "topics": [
+        "anemia_in_pregnancy"
+      ],
+      "retrieved_ids": [
+        "42476909_pubmed_0",
+        "42387507_pubmed_0",
+        "42425828_pubmed_0",
+        "42297144_pubmed_0",
+        "42436286_pubmed_0"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 1.0,
+        "known_gold_precision_at_5": 0.2,
+        "mrr_at_5": 1.0,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "The consensus emphasized **regular hemoglobin (Hb) and serum ferritin testing** for screening at-risk women. [1]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 1,
+        "reason": "The answer directly identifies regular hemoglobin and serum ferritin testing, matching the reference and retrieved context. Citation [1] appropriately supports the claim."
+      }
+    },
+    {
+      "id": "pubmed-002",
+      "answerability": "answerable",
+      "sources": [
+        "pubmed"
+      ],
+      "topics": [
+        "anxiety_disorder"
+      ],
+      "retrieved_ids": [
+        "42478884_pubmed_0",
+        "42478112_pubmed_0",
+        "42475856_pubmed_0",
+        "42466893_pubmed_0",
+        "42416613_pubmed_0"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 1.0,
+        "known_gold_precision_at_5": 0.2,
+        "mrr_at_5": 1.0,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "The cohort reported a **persistently elevated pattern of treated affective disorders** during follow-up:\n\n- **New-onset treated affective disorders were approximately twice as common** in patients with endogenous Cushing syndrome as in controls (HR 2.23, 95% CI 1.89–2.62). [1]\n- This excess risk was seen in both **Cushing disease** (HR 2.44) and **adrenal Cushing syndrome** (HR 2.17). [1]\n- The increased risk persisted among patients who achieved remission and those who did not after a 2-year landmark analysis (HR 2.10 and 2.38, respectively). [1]\n- **Discontinuation rates of affective-drug treatment did not differ significantly** from controls during follow-up. [1]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 1,
+        "reason": "The answer directly states a persistently elevated risk and accurately supports the reported hazard ratios, subgroup findings, remission analysis, and treatment-discontinuation result with citation [1]."
+      }
+    },
+    {
+      "id": "pubmed-003",
+      "answerability": "answerable",
+      "sources": [
+        "pubmed"
+      ],
+      "topics": [
+        "arrhythmia"
+      ],
+      "retrieved_ids": [
+        "42467501_pubmed_0",
+        "42432977_pubmed_1",
+        "42368891_pubmed_0",
+        "42432977_pubmed_0",
+        "42458900_pubmed_0"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 1.0,
+        "known_gold_precision_at_5": 0.2,
+        "mrr_at_5": 1.0,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "The study could not establish causality because the NHIRD arrhythmia–cardiomyopathy cohort and the Taiwan Biobank thyroid-genetic-susceptibility cohort were separate and were not individually linked. Therefore, the researchers could not determine whether the same individuals’ thyroid genetic susceptibility or dysfunction directly influenced their arrhythmia-related cardiomyopathy outcomes. [1]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 1,
+        "reason": "The answer correctly identifies that the NHIRD and Taiwan Biobank cohorts were separate and not individually linked, explains the resulting inability to connect individual thyroid susceptibility with arrhythmia-cardiomyopathy outcomes, and cites the supporting retrieved passage."
+      }
+    },
+    {
+      "id": "pubmed-004",
+      "answerability": "answerable",
+      "sources": [
+        "pubmed"
+      ],
+      "topics": [
+        "asthma"
+      ],
+      "retrieved_ids": [
+        "42480031_pubmed_0",
+        "covid-19_who_table_385",
+        "42478126_pubmed_0",
+        "covid-19_who_table_400",
+        "42474701_pubmed_0"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 1.0,
+        "known_gold_precision_at_5": 0.2,
+        "mrr_at_5": 1.0,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "The trial reported that the sham bilevel positive airway pressure (sBPAP) circuit:\n\n- Attenuated airway pressures from set inspiratory/expiratory pressures of 10/5 cm H₂O to 0.6/0.3 cm H₂O. [1]\n- Was not obviously distinguishable because the endotracheal tube was concealed and ventilator-displayed pressures resembled the set pressures. [1]\n- Preserved blinding: 21 of 37 respondents (57%; *P* = 0.51) correctly identified treatment assignment, which was not significantly different from chance. [1]\n- Was safe and feasible in the clinical setting, with no significant difference in adverse-event rates between active BPAP and sham BPAP. [1]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 1,
+        "reason": "The answer directly reports all three feasibility findings in the reference—pressure attenuation, preserved blinding, and no increased adverse-event rate—and provides citation [1], which supports each material claim."
+      }
+    },
+    {
+      "id": "pubmed-005",
+      "answerability": "answerable",
+      "sources": [
+        "pubmed"
+      ],
+      "topics": [
+        "breast_cancer"
+      ],
+      "retrieved_ids": [
+        "42475097_pubmed_0",
+        "42476542_pubmed_0",
+        "42480006_pubmed_0",
+        "42479868_pubmed_0",
+        "42478634_pubmed_0"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 0.0,
+        "known_gold_precision_at_5": 0.0,
+        "mrr_at_5": 0.0,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "The provided information does not report whether improvement in anxiety or depression symptoms was greater with the digital mental health intervention than with the patient education control. It only identifies anxiety and depression symptoms as the primary outcomes. [1]",
+      "judgment": {
+        "reference_agreement": 0,
+        "faithfulness": 1,
+        "relevance": 0,
+        "citation_support": 1,
+        "reason": "The answer explicitly states that the information does not report comparative improvement, which contradicts the reference: anxiety improved significantly more than with patient education, while depression did not differ significantly. Its cited context supports only that both were outcomes, not the comparative result."
+      }
+    },
+    {
+      "id": "pubmed-006",
+      "answerability": "answerable",
+      "sources": [
+        "pubmed"
+      ],
+      "topics": [
+        "chronic_kidney_disease"
+      ],
+      "retrieved_ids": [
+        "42476952_pubmed_0",
+        "42472080_pubmed_0",
+        "42475344_pubmed_0",
+        "42470502_pubmed_0",
+        "42469710_pubmed_0"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 1.0,
+        "known_gold_precision_at_5": 0.2,
+        "mrr_at_5": 1.0,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "In the SingHealth diabetes registry cohort, SGLT2 inhibitor users had a lower incidence of chronic kidney disease than non-users: the odds ratio was **0.36 (95% CI, 0.31–0.42; p < 0.001)** after propensity-score matching. [1]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 1,
+        "reason": "Correctly reports lower CKD incidence and the reference odds ratio with its confidence interval. The cited retrieved source supports these claims, including the propensity-score-matched analysis and p-value; the observational nature is implicit in the cohort design."
+      }
+    },
+    {
+      "id": "pubmed-007",
+      "answerability": "answerable",
+      "sources": [
+        "pubmed"
+      ],
+      "topics": [
+        "copd"
+      ],
+      "retrieved_ids": [
+        "42476840_pubmed_0",
+        "42457296_pubmed_0",
+        "42472803_pubmed_0",
+        "42479992_pubmed_0",
+        "42454162_pubmed_0"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 1.0,
+        "known_gold_precision_at_5": 0.2,
+        "mrr_at_5": 1.0,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "In the CLAVE post-hoc analysis, **39.0%** of patients with severe COPD were non-adherent to inhaled therapy. [1]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 1,
+        "reason": "The answer correctly reports 39.0%, directly answers the question, and cites source [1], which explicitly supports the proportion."
+      }
+    },
+    {
+      "id": "pubmed-008",
+      "answerability": "answerable",
+      "sources": [
+        "pubmed"
+      ],
+      "topics": [
+        "coronary_artery_disease"
+      ],
+      "retrieved_ids": [
+        "42479556_pubmed_0",
+        "42462787_pubmed_0",
+        "42469626_pubmed_0",
+        "42469690_pubmed_0",
+        "42464187_pubmed_0"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 1.0,
+        "known_gold_precision_at_5": 0.2,
+        "mrr_at_5": 1.0,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "The **combined model**—incorporating prior myocardial infarction, hyperlipidemia, ΔCT-FFR, and CAD-RADS—achieved the highest reported C-index: **0.755** in the test cohort. [1]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 1,
+        "reason": "Correctly identifies the combined model and reports the highest C-index as 0.755. The added model components are supported by retrieved context [1], and the citation is appropriate."
+      }
+    },
+    {
+      "id": "pubmed-009",
+      "answerability": "answerable",
+      "sources": [
+        "pubmed"
+      ],
+      "topics": [
+        "covid-19"
+      ],
+      "retrieved_ids": [
+        "42480062_pubmed_0",
+        "42474813_pubmed_0",
+        "42466919_pubmed_0",
+        "covid-19_who_text_18",
+        "42472251_pubmed_0"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 1.0,
+        "known_gold_precision_at_5": 0.2,
+        "mrr_at_5": 1.0,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "The greatest declines in circulating adiponectin were observed among people with **obesity, diabetes, and metabolic syndrome** [1].",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 1,
+        "reason": "The answer exactly identifies obesity, diabetes, and metabolic syndrome, matching the reference and retrieved context. Citation [1] directly supports the claim."
+      }
+    },
+    {
+      "id": "pubmed-010",
+      "answerability": "answerable",
+      "sources": [
+        "pubmed"
+      ],
+      "topics": [
+        "dengue_fever"
+      ],
+      "retrieved_ids": [
+        "42471893_pubmed_0",
+        "42424288_pubmed_0",
+        "dengue fever_who_text_32",
+        "dengue fever_who_text_33",
+        "42363130_pubmed_0"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 1.0,
+        "known_gold_precision_at_5": 0.2,
+        "mrr_at_5": 1.0,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "The three most common symptoms were **general weakness (85.7%)**, **headache (71.4%)**, and **vomiting (71.4%)**. [1]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 1,
+        "reason": "The answer exactly identifies the three reported symptoms and their percentages, matching the reference and retrieved context. Citation [1] directly supports all material claims."
+      }
+    },
+    {
+      "id": "pubmed-011",
+      "answerability": "answerable",
+      "sources": [
+        "pubmed"
+      ],
+      "topics": [
+        "depression"
+      ],
+      "retrieved_ids": [
+        "42476944_pubmed_0",
+        "42473582_pubmed_0",
+        "42475097_pubmed_1",
+        "42478696_pubmed_0",
+        "42463208_pubmed_0"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 1.0,
+        "known_gold_precision_at_5": 0.2,
+        "mrr_at_5": 1.0,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "At 12 months, participants receiving integrated care had **1.35 more outpatient visits on average** than those receiving usual care (95% CI, 0.45–2.24; **P = 0.003**). [1]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 1,
+        "reason": "The answer correctly states that integrated care produced 1.35 more outpatient visits at 12 months and includes the supported confidence interval and P value. Citation [1] directly supports all claims."
+      }
+    },
+    {
+      "id": "pubmed-012",
+      "answerability": "answerable",
+      "sources": [
+        "pubmed"
+      ],
+      "topics": [
+        "diabetes"
+      ],
+      "retrieved_ids": [
+        "42480168_pubmed_0",
+        "42473536_pubmed_0",
+        "42472447_pubmed_0",
+        "42469771_pubmed_0",
+        "42479430_pubmed_0"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 1.0,
+        "known_gold_precision_at_5": 0.2,
+        "mrr_at_5": 1.0,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "The family-centered qualitative study in China identified these barriers to childhood type 1 diabetes screening:\n\n- Limited awareness and misconceptions about screening [1]\n- Screening costs [1]\n- Restricted medical resources [1]\n- Insufficient publicity or information about screening [1]\n- Anxiety related to screening or its possible results [1]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 1,
+        "reason": "The answer accurately lists all six barriers identified in the retrieved study and directly addresses the question. Citation [1] supports every listed claim."
+      }
+    },
+    {
+      "id": "pubmed-013",
+      "answerability": "answerable",
+      "sources": [
+        "pubmed"
+      ],
+      "topics": [
+        "epilepsy"
+      ],
+      "retrieved_ids": [
+        "42465701_pubmed_0",
+        "42470032_pubmed_0",
+        "Mefloquine Hydrochloride_openfda_8",
+        "42468067_pubmed_0",
+        "42461162_pubmed_0"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 1.0,
+        "known_gold_precision_at_5": 0.2,
+        "mrr_at_5": 1.0,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "The case report’s diagnostic lesson was that **cardiac and neurologic causes of transient loss of consciousness can coexist**. Although telemetry established intrinsic sinus-node dysfunction with tachy-brady syndrome, abnormal interictal EEG findings suggested a possible additional focal epileptic tendency. Therefore, identifying one cause should not stop clinicians from investigating the other; atypical cases warrant both continuous cardiac monitoring and EEG. [1]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 1,
+        "reason": "The answer accurately states that cardiac and epileptic causes may coexist and that identifying one should not exclude investigation of the other. Its additional case details and recommendations are supported by citation [1]."
+      }
+    },
+    {
+      "id": "pubmed-014",
+      "answerability": "answerable",
+      "sources": [
+        "pubmed"
+      ],
+      "topics": [
+        "heart_failure"
+      ],
+      "retrieved_ids": [
+        "42477630_pubmed_0",
+        "42475435_pubmed_0",
+        "42471242_pubmed_0",
+        "42477757_pubmed_0",
+        "42476339_pubmed_0"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 1.0,
+        "known_gold_precision_at_5": 0.2,
+        "mrr_at_5": 1.0,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "In the explainable ICU model study, **HFrEF** mortality risk was characterized mainly by **hemodynamic instability, impaired tissue perfusion, and electrolyte disturbances**. **HFpEF** mortality risk was more associated with **chronic metabolic-inflammatory dysregulation and coagulopathy**. [1]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 1,
+        "reason": "The answer accurately distinguishes HFrEF from HFpEF using claims directly supported by retrieved context [1], with an appropriate citation. The added word “chronic” is supported by the context, and the response directly answers the comparison."
+      }
+    },
+    {
+      "id": "pubmed-015",
+      "answerability": "answerable",
+      "sources": [
+        "pubmed"
+      ],
+      "topics": [
+        "hepatitis_b"
+      ],
+      "retrieved_ids": [
+        "42464361_pubmed_0",
+        "42464361_pubmed_1",
+        "Biktarvy_openfda_13",
+        "IDVYNSO_openfda_7",
+        "42454801_pubmed_0"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 1.0,
+        "known_gold_precision_at_5": 0.2,
+        "mrr_at_5": 1.0,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "The ALLIANCE open-label extension reported that suppression was maintained in both groups:\n\n- **Continuous B/F/TAF through Week 144:** HIV-1 suppression was **99.0%**, and HBV suppression was **80.2%**.\n- **Switch to B/F/TAF after ≥96 weeks of DTG + F/TDF, assessed at OLE Week 48:** HIV-1 suppression was **95.4%**, and HBV suppression was **86.6%**.\n\nThese rates used **missing = excluded** analysis. [1]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 1,
+        "reason": "The answer directly states that suppression was maintained in both groups and accurately provides the reported HIV-1 and HBV rates, time points, analysis method, and citation supported by the retrieved context."
+      }
+    },
+    {
+      "id": "pubmed-016",
+      "answerability": "answerable",
+      "sources": [
+        "pubmed"
+      ],
+      "topics": [
+        "hepatitis_c"
+      ],
+      "retrieved_ids": [
+        "42478039_pubmed_0",
+        "42405913_pubmed_0",
+        "42395679_pubmed_0",
+        "42438144_pubmed_0",
+        "42471178_pubmed_0"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 1.0,
+        "known_gold_precision_at_5": 0.2,
+        "mrr_at_5": 1.0,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "In the hospital referral study, the initially apparent acceleration of eGFR decline associated with untreated HCV viremia was **attenuated after adjustment for age and HbA1c**. [1]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 1,
+        "reason": "The answer directly matches the reference and retrieved context, correctly stating that the apparent acceleration of eGFR decline was attenuated after adjustment for age and HbA1c. Citation [1] supports the claim."
+      }
+    },
+    {
+      "id": "pubmed-017",
+      "answerability": "answerable",
+      "sources": [
+        "pubmed"
+      ],
+      "topics": [
+        "hiv_aids"
+      ],
+      "retrieved_ids": [
+        "42478138_pubmed_0",
+        "42473227_pubmed_1",
+        "42472664_pubmed_0",
+        "42458578_pubmed_0",
+        "42478107_pubmed_0"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 1.0,
+        "known_gold_precision_at_5": 0.2,
+        "mrr_at_5": 1.0,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "In the subgroup analysis, **smoking, antiretroviral therapy, and dyslipidemia** were linked to myocardial infarction among people living with HIV. [1]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 1,
+        "reason": "The answer identifies all three factors in the reference and is directly supported by citation [1]."
+      }
+    },
+    {
+      "id": "pubmed-018",
+      "answerability": "answerable",
+      "sources": [
+        "pubmed"
+      ],
+      "topics": [
+        "hyperlipidemia"
+      ],
+      "retrieved_ids": [
+        "42474243_pubmed_0",
+        "42472984_pubmed_0",
+        "42470749_pubmed_0",
+        "42477752_pubmed_0",
+        "42474225_pubmed_0"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 1.0,
+        "known_gold_precision_at_5": 0.2,
+        "mrr_at_5": 1.0,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "The association was mainly observed in patients with **mild-to-moderate sepsis**. [1]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 1,
+        "reason": "The answer directly identifies mild-to-moderate sepsis, matching the reference and retrieved context. Citation [1] appropriately supports the claim."
+      }
+    },
+    {
+      "id": "pubmed-019",
+      "answerability": "answerable",
+      "sources": [
+        "pubmed"
+      ],
+      "topics": [
+        "hypertension"
+      ],
+      "retrieved_ids": [
+        "42478611_pubmed_0",
+        "42478646_pubmed_0",
+        "42453371_pubmed_0",
+        "42469757_pubmed_0",
+        "42383063_pubmed_0"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 1.0,
+        "known_gold_precision_at_5": 0.2,
+        "mrr_at_5": 1.0,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "The Bikaner study identified the following independent predictors of hypertension among school-going adolescents:\n\n- Older age  \n- Male sex  \n- Central obesity  \n- Increasing BMI  \n- Dipstick proteinuria  \n\nFamily history of hypertension, diabetes, and thyroid disease were also associated with hypertension, but the study’s summary does not explicitly classify these as independent predictors. [1]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 0.5,
+        "reason": "The listed independent predictors exactly match the reference and retrieved context. The added clarification about family history is supported by the context, but the citation does not specifically support each listed predictor in a clearly granular way."
+      }
+    },
+    {
+      "id": "pubmed-020",
+      "answerability": "answerable",
+      "sources": [
+        "pubmed"
+      ],
+      "topics": [
+        "hyperthyroidism"
+      ],
+      "retrieved_ids": [
+        "42369934_pubmed_0",
+        "42476763_pubmed_0",
+        "42310494_pubmed_0",
+        "42429991_pubmed_0",
+        "42424766_pubmed_0"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 1.0,
+        "known_gold_precision_at_5": 0.2,
+        "mrr_at_5": 1.0,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "Six months after radioactive iodine therapy, **44.0% developed hypothyroidism, 41.7% became euthyroid, and 14.3% remained hyperthyroid**. [1]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 1,
+        "reason": "The answer exactly matches the reported six-month thyroid-status distribution and cites retrieved context [1], which directly supports all claims."
+      }
+    },
+    {
+      "id": "pubmed-021",
+      "answerability": "answerable",
+      "sources": [
+        "pubmed"
+      ],
+      "topics": [
+        "hypothyroidism"
+      ],
+      "retrieved_ids": [
+        "42478109_pubmed_0",
+        "42311547_pubmed_0",
+        "42346199_pubmed_0",
+        "42399883_pubmed_0",
+        "42477226_pubmed_0"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 1.0,
+        "known_gold_precision_at_5": 0.2,
+        "mrr_at_5": 1.0,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "In the study, obese patients with diabetes and hypothyroidism had higher:\n\n- Fasting blood glucose (FBG)\n- Hemoglobin A1c (HbA1c)\n- Total cholesterol\n- Triglycerides\n\nThey also showed more notable changes in thyroid hormone levels compared with patients without obesity and healthy controls. [1]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 1,
+        "reason": "The answer correctly identifies fasting blood glucose, HbA1c, total cholesterol, and triglycerides, matching the reference and retrieved context. Citation [1] supports these claims; the additional thyroid-hormone statement is also supported by [1]."
+      }
+    },
+    {
+      "id": "pubmed-022",
+      "answerability": "answerable",
+      "sources": [
+        "pubmed"
+      ],
+      "topics": [
+        "irritable_bowel_syndrome"
+      ],
+      "retrieved_ids": [
+        "42377004_pubmed_0",
+        "42474623_pubmed_0",
+        "42474623_pubmed_1",
+        "42409169_pubmed_0",
+        "42438663_pubmed_0"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 1.0,
+        "known_gold_precision_at_5": 0.2,
+        "mrr_at_5": 0.5,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "No. In the four-group IBS randomized trial, all dietary approaches significantly improved quality-of-life scores within their respective groups, but there was no significant difference between groups; therefore, no approach demonstrated a clear quality-of-life advantage. [2]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 1,
+        "reason": "The answer accurately states that all four groups improved within-group quality of life, with no significant between-group difference, directly matching the reference and supporting these claims with citation [2]."
+      }
+    },
+    {
+      "id": "pubmed-023",
+      "answerability": "answerable",
+      "sources": [
+        "pubmed"
+      ],
+      "topics": [
+        "lung_cancer"
+      ],
+      "retrieved_ids": [
+        "42475143_pubmed_0",
+        "42472632_pubmed_0",
+        "42477876_pubmed_0",
+        "42479199_pubmed_0",
+        "42471590_pubmed_0"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 1.0,
+        "known_gold_precision_at_5": 0.2,
+        "mrr_at_5": 1.0,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "The primary baseline factors were **advanced age, comorbidities, and respiratory impairment**. These factors mainly explained why some patients received no treatment or less intensive treatment than recommended by established guidelines. [1]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 1,
+        "reason": "The answer accurately identifies advanced age, comorbidities, and baseline respiratory impairment, and appropriately cites the retrieved source supporting both the factors and their relationship to less intensive or absent treatment."
+      }
+    },
+    {
+      "id": "pubmed-024",
+      "answerability": "answerable",
+      "sources": [
+        "pubmed"
+      ],
+      "topics": [
+        "malaria"
+      ],
+      "retrieved_ids": [
+        "42478192_pubmed_0",
+        "42464169_pubmed_0",
+        "malaria_who_text_78",
+        "42436454_pubmed_0",
+        "malaria_who_text_733"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 1.0,
+        "known_gold_precision_at_5": 0.2,
+        "mrr_at_5": 1.0,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "In the northwestern Tanzania study, livestock keeping shifted mosquito feeding toward animals and increased outdoor activity, but it did not eliminate human feeding. In livestock-keeping households, 72.0% of blood-fed mosquitoes had animal blood only, 18.0% had mixed blood, and 10.0% had human blood only. In non-livestock households, 54.3% had human blood only, 29.6% mixed blood, and 16.0% animal blood only. [1]\n\nThe effect varied by species: *Anopheles arabiensis* fed opportunistically, whereas *An. gambiae s.s.* and *An. funestus s.s.* remained strongly human-seeking. [1]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 1,
+        "reason": "The answer directly matches the reference and retrieved study context, accurately adds supported feeding proportions and species differences, and cites the relevant source [1]."
+      }
+    },
+    {
+      "id": "pubmed-025",
+      "answerability": "answerable",
+      "sources": [
+        "pubmed"
+      ],
+      "topics": [
+        "malnutrition"
+      ],
+      "retrieved_ids": [
+        "42470052_pubmed_0",
+        "42462502_pubmed_0",
+        "42473626_pubmed_0",
+        "42476223_pubmed_0",
+        "42451198_pubmed_0"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 1.0,
+        "known_gold_precision_at_5": 0.2,
+        "mrr_at_5": 1.0,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "In the study of elderly patients with chronic heart failure, the following factors were independently associated with malnutrition:\n\n- Older age [1]\n- Lower body mass index [1]\n- Higher New York Heart Association functional class [1]\n- Elevated C-reactive protein [1]\n- Chronic obstructive pulmonary disease [1]\n- Reduced estimated glomerular filtration rate [1]\n- Higher N-terminal pro-B-type natriuretic peptide levels [1]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 1,
+        "reason": "The answer accurately lists all seven independent factors identified in the reference and retrieved context. Each material claim is directly supported by citation [1]."
+      }
+    },
+    {
+      "id": "pubmed-026",
+      "answerability": "answerable",
+      "sources": [
+        "pubmed"
+      ],
+      "topics": [
+        "migraine"
+      ],
+      "retrieved_ids": [
+        "42478156_pubmed_0",
+        "42415054_pubmed_0",
+        "42415054_pubmed_1",
+        "42466023_pubmed_0",
+        "42398515_pubmed_0"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 1.0,
+        "known_gold_precision_at_5": 0.2,
+        "mrr_at_5": 1.0,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "The Swedish registry cohort reported that women with any migraine diagnosis had a higher likelihood of having any births than women without migraine: adjusted odds ratio **1.21 (95% CI 1.18–1.24; p<0.001)**. [1]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 1,
+        "reason": "The answer directly matches the reference and retrieved context: migraine was associated with a higher likelihood of any births, with adjusted OR 1.21. The cited source supports the stated effect estimate and added statistics."
+      }
+    },
+    {
+      "id": "pubmed-027",
+      "answerability": "answerable",
+      "sources": [
+        "pubmed"
+      ],
+      "topics": [
+        "obesity"
+      ],
+      "retrieved_ids": [
+        "42479417_pubmed_0",
+        "42450972_pubmed_0",
+        "coronary artery disease+heart failure+hyperlipidemia+stroke_who_text_71",
+        "42476944_pubmed_0",
+        "42479992_pubmed_0"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 1.0,
+        "known_gold_precision_at_5": 0.2,
+        "mrr_at_5": 1.0,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "The Medicare study reported that beneficiaries with obesity had higher total medical costs and greater healthcare utilization than those without obesity. [1]\n\n- **Obesity class ≥1:** total costs were **$4,113 per patient per month** versus **$2,876** without obesity, a **1.43 cost ratio**. [1]\n- **Obesity class ≥3 (severe/morbid obesity):** total costs were **$5,319 per patient per month** versus **$2,929** without obesity, a **1.82 cost ratio**. [1]\n- The higher costs were driven by greater **outpatient and inpatient utilization**. [1]\n- These findings were consistent across groups with established, at-risk, and low cardiovascular disease risk. [1]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 1,
+        "reason": "The answer accurately reports higher total costs among both obesity groups, provides the supported cost figures and ratios, identifies outpatient and inpatient utilization as drivers, and correctly notes consistency across CVD-risk strata, all supported by citation [1]."
+      }
+    },
+    {
+      "id": "pubmed-028",
+      "answerability": "answerable",
+      "sources": [
+        "pubmed"
+      ],
+      "topics": [
+        "osteoarthritis"
+      ],
+      "retrieved_ids": [
+        "42473805_pubmed_0",
+        "42464874_pubmed_0",
+        "42458533_pubmed_0",
+        "42470097_pubmed_0",
+        "42460203_pubmed_0"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 1.0,
+        "known_gold_precision_at_5": 0.2,
+        "mrr_at_5": 1.0,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "85 of 209 injections met the responder definition, representing **41%** of the initial platelet-rich plasma injections [1].",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 1,
+        "reason": "The answer exactly matches the reference: 85 of 209 injections, or 41%, were responders. Citation [1] directly supports this claim in the retrieved context."
+      }
+    },
+    {
+      "id": "pubmed-029",
+      "answerability": "answerable",
+      "sources": [
+        "pubmed"
+      ],
+      "topics": [
+        "osteoporosis"
+      ],
+      "retrieved_ids": [
+        "42465183_pubmed_0",
+        "42477284_pubmed_0",
+        "42477559_pubmed_0",
+        "42460731_pubmed_0",
+        "42479993_pubmed_0"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 1.0,
+        "known_gold_precision_at_5": 0.2,
+        "mrr_at_5": 1.0,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "CT revealed marked elongation and deviation of the thoracoabdominal aorta, attributed to the long-standing spinal deformity. [1]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 1,
+        "reason": "The answer accurately identifies the marked elongation and deviation of the thoracoabdominal aorta and correctly attributes it to the long-standing spinal deformity. Citation [1] directly supports all material claims."
+      }
+    },
+    {
+      "id": "pubmed-030",
+      "answerability": "answerable",
+      "sources": [
+        "pubmed"
+      ],
+      "topics": [
+        "parkinson's_disease"
+      ],
+      "retrieved_ids": [
+        "42468403_pubmed_0",
+        "42470662_pubmed_0",
+        "42469605_pubmed_0",
+        "42468403_pubmed_1",
+        "42452397_pubmed_0"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 1.0,
+        "known_gold_precision_at_5": 0.2,
+        "mrr_at_5": 1.0,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "Illness consequences and catastrophising explained an additional **4.1% of the variance in health-related quality of life** (ΔR² = 0.041, *P* = 0.004). [1]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 1,
+        "reason": "The answer exactly states the additional 4.1% variance explained, matching the reference and retrieved context. Its citation [1] directly supports the claim, and the response is concise and directly answers the question."
+      }
+    },
+    {
+      "id": "pubmed-031",
+      "answerability": "answerable",
+      "sources": [
+        "pubmed"
+      ],
+      "topics": [
+        "peptic_ulcer_disease"
+      ],
+      "retrieved_ids": [
+        "42455020_pubmed_0",
+        "42290375_pubmed_0",
+        "42466385_pubmed_0",
+        "42383062_pubmed_0",
+        "42479931_pubmed_0"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 1.0,
+        "known_gold_precision_at_5": 0.2,
+        "mrr_at_5": 1.0,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "No. The nationwide matched cohort found **no statistically significant association** between peptic ulcer and subsequent Parkinson’s disease risk (HR 1.08, 95% CI 0.98–1.19). [1]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 1,
+        "reason": "The answer directly states that the association was not statistically significant and accurately reports HR 1.08 with 95% CI 0.98–1.19, supported by citation [1]."
+      }
+    },
+    {
+      "id": "pubmed-032",
+      "answerability": "answerable",
+      "sources": [
+        "pubmed"
+      ],
+      "topics": [
+        "pneumonia"
+      ],
+      "retrieved_ids": [
+        "42477702_pubmed_0",
+        "42468734_pubmed_0",
+        "42468733_pubmed_0",
+        "42472026_pubmed_0",
+        "42477066_pubmed_0"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 1.0,
+        "known_gold_precision_at_5": 0.2,
+        "mrr_at_5": 1.0,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "The combination of **alpha-1 antitrypsin (AAT), age, and leukocyte count** improved discrimination between bacterial and viral community-acquired pneumonia compared with CRP-based models, achieving an AUC of **0.803**. [1]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 1,
+        "reason": "The answer identifies the exact combination in the reference and retrieved context, and citation [1] directly supports both the combination and reported AUC."
+      }
+    },
+    {
+      "id": "pubmed-033",
+      "answerability": "answerable",
+      "sources": [
+        "pubmed"
+      ],
+      "topics": [
+        "rheumatoid_arthritis"
+      ],
+      "retrieved_ids": [
+        "42477559_pubmed_0",
+        "42477559_pubmed_1",
+        "42459978_pubmed_0",
+        "42449018_pubmed_0",
+        "42464367_pubmed_0"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 1.0,
+        "known_gold_precision_at_5": 0.2,
+        "mrr_at_5": 1.0,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "Contrast-enhanced pelvic CT showed an abscess involving the pubic symphysis, associated with reactive osteitis. [1]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 1,
+        "reason": "The answer directly matches the reference and retrieved context: CT showed a pubic symphysis abscess with associated reactive osteitis. Citation [1] appropriately supports the claim."
+      }
+    },
+    {
+      "id": "pubmed-034",
+      "answerability": "answerable",
+      "sources": [
+        "pubmed"
+      ],
+      "topics": [
+        "stroke"
+      ],
+      "retrieved_ids": [
+        "42479998_pubmed_0",
+        "42432497_pubmed_0",
+        "42427326_pubmed_0",
+        "42479995_pubmed_0",
+        "42477731_pubmed_0"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 1.0,
+        "known_gold_precision_at_5": 0.2,
+        "mrr_at_5": 1.0,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "In the 90-day study, increased blood-cell senescence was associated with worse functional outcomes after ischemic stroke. Patients with poor outcomes—defined as a modified Rankin Scale (mRS) score >2—had more enriched senescence-associated gene expression than patients with good outcomes (mRS ≤2). Higher senescence was associated with a shift toward worse mRS scores, with an adjusted odds ratio of 2.32 (95% CI, 1.05–5.97), after accounting for age, sex, stroke severity, and type 2 diabetes. [1]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 1,
+        "reason": "Directly states that greater blood-cell senescence was associated with worse 90-day functional stroke outcomes and supports the additional study details with citation [1]."
+      }
+    },
+    {
+      "id": "pubmed-035",
+      "answerability": "answerable",
+      "sources": [
+        "pubmed"
+      ],
+      "topics": [
+        "tuberculosis"
+      ],
+      "retrieved_ids": [
+        "42477662_pubmed_0",
+        "42453369_pubmed_0",
+        "42474199_pubmed_0",
+        "42465845_pubmed_0",
+        "42473592_pubmed_0"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 1.0,
+        "known_gold_precision_at_5": 0.2,
+        "mrr_at_5": 1.0,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "The poor treatment-efficacy group was enriched in **Microbacterium** and showed activation of functional pathways associated with **biofilm formation**. [1]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 1,
+        "reason": "The answer directly identifies Microbacterium enrichment and biofilm-formation pathways, matching the reference and retrieved context. Citation [1] appropriately supports both claims."
+      }
+    },
+    {
+      "id": "pubmed-036",
+      "answerability": "answerable",
+      "sources": [
+        "pubmed"
+      ],
+      "topics": [
+        "typhoid"
+      ],
+      "retrieved_ids": [
+        "42413857_pubmed_0",
+        "42467815_pubmed_0",
+        "42340962_pubmed_0",
+        "42475596_pubmed_1",
+        "typhoid_who_text_89"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 1.0,
+        "known_gold_precision_at_5": 0.2,
+        "mrr_at_5": 1.0,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "The Ghana typhoid resurgence scoping review identified these integrated public-health priorities:\n\n- **Strengthen diagnostic capacity**, including greater use of blood culture and reducing reliance on the unreliable Widal test. [1]\n- **Enforce antimicrobial stewardship** in response to widespread resistance and emerging resistance to ciprofloxacin and reduced susceptibility to third-generation cephalosporins. [1]\n- **Accelerate typhoid conjugate vaccine (TCV) implementation**, while addressing logistical and financial barriers. [1]\n- **Make sustained investments in water, sanitation, and hygiene (WASH) infrastructure** to reduce transmission. [1]\n- **Coordinate these measures as an integrated response**, because the resurgence reflects interacting problems involving antimicrobial resistance, inadequate WASH infrastructure, and diagnostic limitations. [1]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 1,
+        "reason": "The answer accurately lists all four priorities from the reference and retrieved context, adds contextually supported details, directly addresses the question, and cites source [1] for each material claim."
+      }
+    },
+    {
+      "id": "pubmed-037",
+      "answerability": "answerable",
+      "sources": [
+        "pubmed"
+      ],
+      "topics": [
+        "diabetes"
+      ],
+      "retrieved_ids": [
+        "42479963_pubmed_0",
+        "42475994_pubmed_0",
+        "42459638_pubmed_0",
+        "42474167_pubmed_0",
+        "42393543_pubmed_0"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 1.0,
+        "known_gold_precision_at_5": 0.2,
+        "mrr_at_5": 1.0,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "Affective touch was rated as more pleasant than non-affective touch and was associated with reduced heart rate in adolescents both with and without type 1 diabetes, suggesting a comparable calming effect in both groups. [1]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 1,
+        "reason": "The answer accurately states that affective touch was more pleasant and reduced heart rate in both adolescents with and without type 1 diabetes. The comparable calming-effect interpretation is directly supported by context [1]."
+      }
+    },
+    {
+      "id": "pubmed-038",
+      "answerability": "answerable",
+      "sources": [
+        "pubmed"
+      ],
+      "topics": [
+        "asthma"
+      ],
+      "retrieved_ids": [
+        "42479096_pubmed_0",
+        "42471639_pubmed_0",
+        "Budesonide and Formoterol Fumarate Dihydrate_openfda_12",
+        "SYMBICORT_openfda_10",
+        "Fluticasone Propionate and Salmeterol_openfda_14"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 1.0,
+        "known_gold_precision_at_5": 0.2,
+        "mrr_at_5": 1.0,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "The retrospective Chinese analysis identified these asthma-management challenges:\n\n- A substantial proportion of patients remained uncontrolled despite using medium-to-high-dose ICS or ICS/LABA: 30.2% were uncontrolled at baseline. [1]\n- Uncontrolled asthma was associated with greater subsequent burden, including more corticosteroid use, emergency visits or hospitalizations for exacerbations, and higher medical costs. [1]\n- Type 2 inflammation was insufficiently assessed, with T2 biomarker testing rates below 10% during follow-up. [1]\n- Treatment patterns were suboptimal, including use of two or more controllers, SABA, and corticosteroids being associated with adverse follow-up outcomes. [1]\n- The study identified inadequate assessment of T2 inflammation and suboptimal treatment patterns as ongoing challenges in asthma management in China, potentially contributing to long-term adverse outcomes. [1]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 1,
+        "reason": "The answer directly identifies insufficient T2-inflammation assessment and suboptimal treatment patterns, matching the reference. Its additional claims are supported by retrieved context [1], and all material claims carry the appropriate citation."
+      }
+    },
+    {
+      "id": "pubmed-039",
+      "answerability": "answerable",
+      "sources": [
+        "pubmed"
+      ],
+      "topics": [
+        "breast_cancer"
+      ],
+      "retrieved_ids": [
+        "42480177_pubmed_0",
+        "42479119_pubmed_0",
+        "42474943_pubmed_0",
+        "42472388_pubmed_0",
+        "42475944_pubmed_0"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 1.0,
+        "known_gold_precision_at_5": 0.2,
+        "mrr_at_5": 1.0,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "The review discussed these hypoxia- and inflammation-driven angiogenic signatures in breast cancer:\n\n- **VEGF**\n- **miR-20a**\n- **ANGPTL4** [1]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 1,
+        "reason": "The answer correctly lists VEGF, miR-20a, and ANGPTL4, matching the reference and retrieved context. The added characterization is supported by citation [1], which explicitly describes them as hypoxia- and inflammation-driven angiogenic signatures."
+      }
+    },
+    {
+      "id": "pubmed-040",
+      "answerability": "answerable",
+      "sources": [
+        "pubmed"
+      ],
+      "topics": [
+        "stroke"
+      ],
+      "retrieved_ids": [
+        "42479533_pubmed_0",
+        "42477256_pubmed_0",
+        "Caduet_openfda_27",
+        "42476934_pubmed_0",
+        "Atorvastatin calcium_openfda_18"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 1.0,
+        "known_gold_precision_at_5": 0.2,
+        "mrr_at_5": 1.0,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "The reported incidence was approximately **30%**: **267 of 896 patients (29.8%)** undergoing mechanical thrombectomy experienced hemorrhagic conversion. [1]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 1,
+        "reason": "The answer correctly reports approximately 30% (29.8%, 267/896), matching the reference’s approximately one-third incidence. Citation [1] directly supports all stated figures."
+      }
+    },
+    {
+      "id": "openfda-001",
+      "answerability": "answerable",
+      "sources": [
+        "openfda"
+      ],
+      "topics": [
+        "anxiety_disorder"
+      ],
+      "retrieved_ids": [
+        "Prochlorperazine Maleate_openfda_0",
+        "Trifluoperazine Hydrochloride_openfda_0",
+        "Trifluoperazine Hydrochloride_openfda_1",
+        "anxiety disorder+depression+epilepsy_who_table_83",
+        "Prochlorperazine Maleate_openfda_7"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 1.0,
+        "known_gold_precision_at_5": 0.2,
+        "mrr_at_5": 1.0,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "The label says prochlorperazine is not the first choice because it carries risks that are not shared by common alternative treatments, such as benzodiazepines. [1]\n\nIn particular, treatment at doses above 20 mg/day or for longer than 12 weeks may cause persistent tardive dyskinesia, which can be irreversible. [1] Tardive dyskinesia can also occur less often after relatively brief treatment or at low doses, and its symptoms may persist or be irreversible. [5]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 1,
+        "reason": "The answer directly states the label’s rationale and accurately supports the added tardive-dyskinesia details with the retrieved citations."
+      }
+    },
+    {
+      "id": "openfda-002",
+      "answerability": "answerable",
+      "sources": [
+        "openfda"
+      ],
+      "topics": [
+        "arrhythmia"
+      ],
+      "retrieved_ids": [
+        "SOTYLIZE_openfda_0",
+        "Sotalol Hydrochloride_openfda_2",
+        "Sotalol Hydrochloride_openfda_0",
+        "SOTYLIZE_openfda_7",
+        "SOTYLIZE_openfda_12"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 1.0,
+        "known_gold_precision_at_5": 0.2,
+        "mrr_at_5": 1.0,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "No. Sotylize’s label states that it **has not been shown to improve survival** in patients with life-threatening ventricular arrhythmias. [1]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 1,
+        "reason": "The answer directly matches the label’s statement that survival improvement has not been demonstrated, and citation [1] explicitly supports the claim."
+      }
+    },
+    {
+      "id": "openfda-003",
+      "answerability": "answerable",
+      "sources": [
+        "openfda"
+      ],
+      "topics": [
+        "asthma"
+      ],
+      "retrieved_ids": [
+        "FLOVENT DISKUS_openfda_0",
+        "SEREVENT DISKUS_openfda_2",
+        "Fluticasone Propionate and Salmeterol DISKUS_openfda_0",
+        "ADVAIR DISKUS_openfda_1",
+        "SEREVENT DISKUS_openfda_0"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 1.0,
+        "known_gold_precision_at_5": 0.2,
+        "mrr_at_5": 1.0,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "No. The Flovent Diskus label states that it is **not indicated for relief of acute bronchospasm**; it is indicated for maintenance treatment of asthma as prophylactic therapy in patients aged 4 years and older. [1]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 1,
+        "reason": "The answer directly and correctly states that Flovent Diskus is not indicated for acute bronchospasm relief, accurately describes its asthma maintenance indication, and supports both claims with citation [1]."
+      }
+    },
+    {
+      "id": "openfda-004",
+      "answerability": "answerable",
+      "sources": [
+        "openfda"
+      ],
+      "topics": [
+        "breast_cancer"
+      ],
+      "retrieved_ids": [
+        "TECHNETIUM TC 99M SESTAMIBI_openfda_0",
+        "TECHNETIUM TC 99M SESTAMIBI_openfda_12",
+        "TECHNETIUM TC 99M SESTAMIBI_openfda_2",
+        "TECHNETIUM TC 99M SESTAMIBI_openfda_11",
+        "TECHNETIUM TC 99M SESTAMIBI_openfda_16"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 1.0,
+        "known_gold_precision_at_5": 0.2,
+        "mrr_at_5": 1.0,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "No. According to the kit label, technetium Tc 99m sestamibi breast imaging is a **second-line diagnostic test after mammography** to help evaluate breast lesions in patients with an abnormal mammogram or a palpable breast mass. It is **not indicated for breast cancer screening**, is **not intended to confirm or exclude malignancy**, and is **not an alternative to biopsy**. [1]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 1,
+        "reason": "The answer directly and accurately states that the label excludes screening, malignancy confirmation/exclusion, and biopsy replacement. Its additional second-line diagnostic description is supported by retrieved context, and citation [1] appropriately supports the claims."
+      }
+    },
+    {
+      "id": "openfda-005",
+      "answerability": "answerable",
+      "sources": [
+        "openfda"
+      ],
+      "topics": [
+        "chronic_kidney_disease"
+      ],
+      "retrieved_ids": [
+        "FARXIGA_openfda_0",
+        "ARANESP_openfda_15",
+        "FARXIGA_openfda_1",
+        "42470009_pubmed_0",
+        "FARXIGA_openfda_5"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 1.0,
+        "known_gold_precision_at_5": 0.2,
+        "mrr_at_5": 1.0,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "For adults with chronic kidney disease (CKD) at risk of progression, the FARXIGA label specifies reducing the risk of:\n\n- Sustained decline in estimated glomerular filtration rate (eGFR)\n- End-stage kidney disease (ESKD)\n- Cardiovascular death\n- Hospitalization for heart failure [1][5]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 1,
+        "reason": "The answer accurately lists all four label-specified outcomes and appropriately cites retrieved FDA label sources [1] and [5]."
+      }
+    },
+    {
+      "id": "openfda-006",
+      "answerability": "answerable",
+      "sources": [
+        "openfda"
+      ],
+      "topics": [
+        "copd"
+      ],
+      "retrieved_ids": [
+        "Stiolto Respimat_openfda_0",
+        "Stiolto Respimat_openfda_3",
+        "Stiolto Respimat_openfda_7",
+        "Stiolto Respimat_openfda_4",
+        "Stiolto Respimat_openfda_5"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 1.0,
+        "known_gold_precision_at_5": 0.2,
+        "mrr_at_5": 1.0,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "The label explicitly excludes these two uses:\n\n1. **Treatment of acute deterioration of COPD** [1]  \n2. **Treatment of asthma** [1]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 1,
+        "reason": "The answer identifies both excluded uses exactly as stated in the reference and supports each with citation [1], which directly contains the relevant label language."
+      }
+    },
+    {
+      "id": "openfda-007",
+      "answerability": "answerable",
+      "sources": [
+        "openfda"
+      ],
+      "topics": [
+        "coronary_artery_disease"
+      ],
+      "retrieved_ids": [
+        "Amlodipine Besylate_openfda_2",
+        "AMLODIPINE BESYLATE 2.5 mg_openfda_0",
+        "AMLODIPINE BESYLATE 10 mg_openfda_0",
+        "AMLODIPINE BESYLATE 2.5 mg_openfda_2",
+        "AMLODIPINE BESYLATE 10 mg_openfda_2"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 0.0,
+        "known_gold_precision_at_5": 0.0,
+        "mrr_at_5": 0.0,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "The two types are:\n\n1. **Chronic stable angina** [1]\n2. **Vasospastic angina** (Prinzmetal’s or variant angina) [1]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 1,
+        "reason": "The answer identifies both listed types—chronic stable angina and vasospastic angina—and correctly provides the Prinzmetal/variant synonym. Citation [1] directly supports both claims."
+      }
+    },
+    {
+      "id": "openfda-008",
+      "answerability": "answerable",
+      "sources": [
+        "openfda"
+      ],
+      "topics": [
+        "covid-19"
+      ],
+      "retrieved_ids": [
+        "AVTOZMA_openfda_2",
+        "Tofidence_openfda_1",
+        "TYENNE_openfda_2",
+        "covid-19_who_text_122",
+        "covid-19_who_table_426"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 0.0,
+        "known_gold_precision_at_5": 0.0,
+        "mrr_at_5": 0.0,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "The Tofidence label includes hospitalized adults with COVID-19 who are receiving systemic corticosteroids and require one of the following forms of respiratory support:\n\n- Supplemental oxygen\n- Non-invasive mechanical ventilation\n- Invasive mechanical ventilation\n- Extracorporeal membrane oxygenation (ECMO) [2]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 1,
+        "reason": "The answer accurately lists all four respiratory-support criteria in the reference and is directly supported by retrieved context [2]."
+      }
+    },
+    {
+      "id": "openfda-009",
+      "answerability": "answerable",
+      "sources": [
+        "openfda"
+      ],
+      "topics": [
+        "depression"
+      ],
+      "retrieved_ids": [
+        "Olanzapine_openfda_1",
+        "Olanzapine_openfda_4",
+        "Fluoxetine_openfda_10",
+        "Fluoxetine HCL_openfda_8",
+        "Olanzapine_openfda_6"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 1.0,
+        "known_gold_precision_at_5": 0.2,
+        "mrr_at_5": 1.0,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "Efficacy for treatment-resistant depression was established with **olanzapine in combination with fluoxetine**, not with olanzapine monotherapy. [1][2]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 1,
+        "reason": "The answer correctly identifies the olanzapine–fluoxetine combination/Symbyax and appropriately distinguishes it from olanzapine monotherapy. Both claims are directly supported by retrieved sources [1] and [2]."
+      }
+    },
+    {
+      "id": "openfda-010",
+      "answerability": "answerable",
+      "sources": [
+        "openfda"
+      ],
+      "topics": [
+        "diabetes"
+      ],
+      "retrieved_ids": [
+        "Glimepiride_openfda_0",
+        "Glimepiride_openfda_6",
+        "Glimepiride_openfda_9",
+        "Glimepiride_openfda_3",
+        "Glimepiride_openfda_5"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 1.0,
+        "known_gold_precision_at_5": 0.2,
+        "mrr_at_5": 1.0,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "The label explicitly excludes:\n\n- **Type 1 diabetes mellitus** [1]\n- **Diabetic ketoacidosis** [1]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 1,
+        "reason": "The answer identifies exactly the two conditions excluded by the label and cites retrieved context [1], which explicitly states that glimepiride should not be used for type 1 diabetes mellitus or diabetic ketoacidosis."
+      }
+    },
+    {
+      "id": "openfda-011",
+      "answerability": "answerable",
+      "sources": [
+        "openfda"
+      ],
+      "topics": [
+        "epilepsy"
+      ],
+      "retrieved_ids": [
+        "Lamotrigine_openfda_0",
+        "Lamotrigine_openfda_1",
+        "Lamotrigine_openfda_24",
+        "Lamotrigine_openfda_6",
+        "Lamotrigine_openfda_22"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 1.0,
+        "known_gold_precision_at_5": 0.2,
+        "mrr_at_5": 1.0,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "For adjunctive therapy in patients aged **2 years and older**, lamotrigine orally disintegrating tablets are indicated for:\n\n- **Partial-onset seizures**\n- **Primary generalized tonic-clonic (PGTC) seizures**\n- **Generalized seizures of Lennox-Gastaut syndrome** [1]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 1,
+        "reason": "The answer accurately lists all three seizure categories, matches the retrieved indication, and provides an appropriate citation. The added age qualification is also supported by the context."
+      }
+    },
+    {
+      "id": "openfda-012",
+      "answerability": "answerable",
+      "sources": [
+        "openfda"
+      ],
+      "topics": [
+        "heart_failure"
+      ],
+      "retrieved_ids": [
+        "ENTRESTO_openfda_0",
+        "ENTRESTO_openfda_15",
+        "42475435_pubmed_0",
+        "42478032_pubmed_0",
+        "ENTRESTO_openfda_17"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 1.0,
+        "known_gold_precision_at_5": 0.2,
+        "mrr_at_5": 1.0,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "For adults with chronic heart failure, Entresto is indicated to reduce the risk of **cardiovascular death and hospitalization for heart failure**. [1]\n\nThe benefits are described as **most clearly evident in patients whose left ventricular ejection fraction (LVEF) is below normal**. [1]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 1,
+        "reason": "The answer accurately states both adult outcomes and the LVEF subgroup, directly matching the reference and retrieved context. Citation [1] appropriately supports all material claims."
+      }
+    },
+    {
+      "id": "openfda-013",
+      "answerability": "answerable",
+      "sources": [
+        "openfda"
+      ],
+      "topics": [
+        "hepatitis_b"
+      ],
+      "retrieved_ids": [
+        "Tenofovir Disoproxil Fumarate_openfda_1",
+        "Tenofovir Disoproxil Fumarate_openfda_0",
+        "Tenofovir Disoproxil Fumarate_openfda_4",
+        "Tenofovir Disoproxil Fumarate_openfda_3",
+        "Tenofovir Disoproxil Fumarate_openfda_2"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 1.0,
+        "known_gold_precision_at_5": 0.2,
+        "mrr_at_5": 0.5,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "Tenofovir disoproxil fumarate tablets are indicated for treating chronic hepatitis B in adults and pediatric patients aged **12 years and older**. [1][2]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 1,
+        "reason": "The answer exactly identifies adults and pediatric patients aged 12 years and older, matching the reference. Both numbered citations directly support the indication in the retrieved context."
+      }
+    },
+    {
+      "id": "openfda-014",
+      "answerability": "answerable",
+      "sources": [
+        "openfda"
+      ],
+      "topics": [
+        "hepatitis_c"
+      ],
+      "retrieved_ids": [
+        "Pegasys_openfda_0",
+        "Pegasys_openfda_1",
+        "Pegasys_openfda_4",
+        "Pegasys_openfda_44",
+        "Pegasys_openfda_47"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 1.0,
+        "known_gold_precision_at_5": 0.2,
+        "mrr_at_5": 1.0,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "For adults with chronic hepatitis C, Pegasys monotherapy is indicated only when the patient has contraindications to, or significant intolerance of, other HCV antiviral drugs. [1][2][3]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 1,
+        "reason": "The answer accurately states the label restriction and directly addresses adult chronic hepatitis C. Citations [1]–[3] are present in the retrieved context and support the claim."
+      }
+    },
+    {
+      "id": "openfda-015",
+      "answerability": "answerable",
+      "sources": [
+        "openfda"
+      ],
+      "topics": [
+        "hiv_aids"
+      ],
+      "retrieved_ids": [
+        "LAMIVUDINE and ZIDOVUDINE_openfda_0",
+        "Abacavir and Lamivudine_openfda_0",
+        "Lamivudine_openfda_0",
+        "LAMIVUDINE and ZIDOVUDINE_openfda_5",
+        "LAMIVUDINE and ZIDOVUDINE_openfda_4"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 1.0,
+        "known_gold_precision_at_5": 0.2,
+        "mrr_at_5": 1.0,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "The label describes the lamivudine-zidovudine combination tablet as being used **in combination with other antiretroviral agents** to treat HIV-1 infection, not as monotherapy. [1]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 1,
+        "reason": "The answer directly matches the reference, is fully supported by retrieved context [1], and correctly states use with other antiretroviral agents rather than monotherapy."
+      }
+    },
+    {
+      "id": "openfda-016",
+      "answerability": "answerable",
+      "sources": [
+        "openfda"
+      ],
+      "topics": [
+        "hyperlipidemia"
+      ],
+      "retrieved_ids": [
+        "Ezetimibe and Simvastatin_openfda_0",
+        "SIMVASTATIN_openfda_0",
+        "Ezetimibe and Simvastatin_openfda_6",
+        "Lovastatin_openfda_1",
+        "Ezetimibe and Simvastatin_openfda_1"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 1.0,
+        "known_gold_precision_at_5": 0.2,
+        "mrr_at_5": 0.5,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "Simvastatin is described as an adjunct to other LDL-C-lowering therapies for **adults with homozygous familial hypercholesterolemia (HoFH)**. [2]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 1,
+        "reason": "The answer exactly identifies adults with homozygous familial hypercholesterolemia and appropriately cites retrieved context [2], which directly supports the claim."
+      }
+    },
+    {
+      "id": "openfda-017",
+      "answerability": "answerable",
+      "sources": [
+        "openfda"
+      ],
+      "topics": [
+        "hypertension"
+      ],
+      "retrieved_ids": [
+        "METOPROLOL TARTRATE_openfda_0",
+        "Metoprolol Succinate_openfda_0",
+        "METOPROLOL TARTRATE_openfda_2",
+        "METOPROLOL TARTRATE_openfda_6",
+        "Lopressor_openfda_0"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 1.0,
+        "known_gold_precision_at_5": 0.2,
+        "mrr_at_5": 1.0,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "Metoprolol tartrate is a **beta-adrenergic blocker**. [1]\n\nFor hypertension, it is indicated in **adult patients to lower blood pressure**, which reduces the risk of fatal and nonfatal cardiovascular events, primarily strokes and myocardial infarctions. [1]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 1,
+        "reason": "The answer correctly identifies metoprolol tartrate as a beta-adrenergic blocker and states its hypertension indication to lower blood pressure. The additional cardiovascular-risk explanation is supported by retrieved context and citation [1]."
+      }
+    },
+    {
+      "id": "openfda-018",
+      "answerability": "answerable",
+      "sources": [
+        "openfda"
+      ],
+      "topics": [
+        "hyperthyroidism"
+      ],
+      "retrieved_ids": [
+        "Methimazole_openfda_0",
+        "Methimazole_openfda_4",
+        "42367683_pubmed_0",
+        "Methimazole_openfda_2",
+        "42423111_pubmed_0"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 1.0,
+        "known_gold_precision_at_5": 0.2,
+        "mrr_at_5": 1.0,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "The methimazole label names **Graves’ disease with hyperthyroidism** and **toxic multinodular goiter** when surgery or radioactive iodine is not appropriate. [1]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 1,
+        "reason": "The answer exactly identifies Graves’ disease with hyperthyroidism and toxic multinodular goiter, directly matching the reference and retrieved label text. Citation [1] appropriately supports both conditions and the treatment context."
+      }
+    },
+    {
+      "id": "openfda-019",
+      "answerability": "answerable",
+      "sources": [
+        "openfda"
+      ],
+      "topics": [
+        "hypothyroidism"
+      ],
+      "retrieved_ids": [
+        "Levothyroxine sodium_openfda_0",
+        "Liothyronine Sodium_openfda_0",
+        "42453507_pubmed_0",
+        "RenThyroid_openfda_0",
+        "NP Thyroid 15_openfda_0"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 1.0,
+        "known_gold_precision_at_5": 0.2,
+        "mrr_at_5": 1.0,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "Levothyroxine sodium is indicated as replacement therapy for **primary (thyroidal), secondary (pituitary), and tertiary (hypothalamic) hypothyroidism**, whether **congenital or acquired**. [1]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 1,
+        "reason": "The answer exactly identifies primary, secondary, and tertiary hypothyroidism and specifies congenital or acquired forms. These claims are directly supported by retrieved context [1]."
+      }
+    },
+    {
+      "id": "openfda-020",
+      "answerability": "answerable",
+      "sources": [
+        "openfda"
+      ],
+      "topics": [
+        "irritable_bowel_syndrome"
+      ],
+      "retrieved_ids": [
+        "Chlordiazepoxide Hydrochloride and Clidinium Bromide_openfda_0",
+        "Chlordiazepoxide Hydrochloride and Clidinium Bromide_openfda_4",
+        "Chlordiazepoxide Hydrochloride and Clidinium Bromide_openfda_2",
+        "Chlordiazepoxide Hydrochloride and Clidinium Bromide_openfda_3",
+        "Chlordiazepoxide Hydrochloride and Clidinium Bromide_openfda_5"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 1.0,
+        "known_gold_precision_at_5": 0.2,
+        "mrr_at_5": 1.0,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "The label names **peptic ulcer** and **irritable bowel syndrome**—also called **irritable colon, spastic colon, or mucous colitis**—as conditions for which chlordiazepoxide–clidinium may be used as adjunctive therapy. [1]",
+      "judgment": {
+        "reference_agreement": 0.5,
+        "faithfulness": 1,
+        "relevance": 0.5,
+        "citation_support": 1,
+        "reason": "The answer correctly names peptic ulcer and irritable bowel syndrome with supported synonyms, but omits acute enterocolitis, which is explicitly included in the reference and retrieved context."
+      }
+    },
+    {
+      "id": "openfda-021",
+      "answerability": "answerable",
+      "sources": [
+        "openfda"
+      ],
+      "topics": [
+        "lung_cancer"
+      ],
+      "retrieved_ids": [
+        "KEYTRUDA QLEX_openfda_10",
+        "KEYTRUDA_openfda_11",
+        "KEYTRUDA QLEX_openfda_15",
+        "KEYTRUDA QLEX_openfda_0",
+        "KEYTRUDA QLEX_openfda_11"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 1.0,
+        "known_gold_precision_at_5": 0.2,
+        "mrr_at_5": 0.25,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "For the pemetrexed-and-platinum chemotherapy combination in metastatic nonsquamous NSCLC, KEYTRUDA QLEX is indicated only for tumors with **no EGFR or ALK genomic tumor aberrations**. [1]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 1,
+        "reason": "The answer exactly states the label’s restriction—no EGFR or ALK genomic tumor aberrations—and appropriately cites retrieved context [1]."
+      }
+    },
+    {
+      "id": "openfda-022",
+      "answerability": "answerable",
+      "sources": [
+        "openfda"
+      ],
+      "topics": [
+        "malaria"
+      ],
+      "retrieved_ids": [
+        "doxycycline_openfda_3",
+        "DOXYCYCLINE HYCLATE_openfda_3",
+        "42466421_pubmed_0",
+        "malaria_who_table_990",
+        "doxycycline_openfda_6"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 1.0,
+        "known_gold_precision_at_5": 0.2,
+        "mrr_at_5": 1.0,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "The label names **_Plasmodium falciparum_** and specifies **short-term travelers traveling for less than 4 months** to areas with chloroquine- and/or pyrimethamine–sulfadoxine-resistant strains. [1][2]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 1,
+        "reason": "The answer identifies Plasmodium falciparum and short-term travelers under 4 months, accurately reflecting the label and directly answering the question. Citations [1] and [2] explicitly support both claims."
+      }
+    },
+    {
+      "id": "openfda-023",
+      "answerability": "answerable",
+      "sources": [
+        "openfda"
+      ],
+      "topics": [
+        "malnutrition"
+      ],
+      "retrieved_ids": [
+        "Acetylcysteine_openfda_3",
+        "42403312_pubmed_0",
+        "Acetylcysteine_openfda_2",
+        "Acetylcysteine_openfda_0",
+        "Acetylcysteine_openfda_27"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 1.0,
+        "known_gold_precision_at_5": 0.2,
+        "mrr_at_5": 1.0,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "The acetylcysteine label states that the Rumack–Matthew nomogram may underestimate hepatotoxicity risk in patients with:\n\n- Chronic alcoholism\n- Malnutrition\n- Use of CYP2E1-inducing drugs, such as isoniazid [1]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 1,
+        "reason": "The answer accurately lists all three risk factors in the reference and retrieved context, directly addresses the question, and cites the supporting source."
+      }
+    },
+    {
+      "id": "openfda-024",
+      "answerability": "answerable",
+      "sources": [
+        "openfda"
+      ],
+      "topics": [
+        "migraine"
+      ],
+      "retrieved_ids": [
+        "42440212_pubmed_0",
+        "Eletriptan HBR_openfda_0",
+        "Propranolol Hydrochloride_openfda_0",
+        "frovatriptan succinate_openfda_0",
+        "MAXALT_openfda_0"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 1.0,
+        "known_gold_precision_at_5": 0.2,
+        "mrr_at_5": 0.3333333333333333,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "No. The propranolol label states that its efficacy for treating a migraine attack that has already started has **not been established**, and that propranolol is **not indicated** for this use. It is indicated for migraine **prophylaxis** (prevention). [3]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 1,
+        "reason": "The answer directly matches the reference, accurately distinguishes acute treatment from prophylaxis, and supports its material claims with citation [3], which is present in the retrieved context and explicitly states them."
+      }
+    },
+    {
+      "id": "openfda-025",
+      "answerability": "answerable",
+      "sources": [
+        "openfda"
+      ],
+      "topics": [
+        "obesity"
+      ],
+      "retrieved_ids": [
+        "BENZPHETAMINE HYDROCHLORIDE_openfda_2",
+        "Phentermine Hydrochloride_openfda_4",
+        "Phentermine_openfda_4",
+        "Phentermine_openfda_9",
+        "Phentermine Hydrochloride_openfda_9"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 1.0,
+        "known_gold_precision_at_5": 0.2,
+        "mrr_at_5": 0.5,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "The contraindications section lists these examples of a history of cardiovascular disease:\n\n- Coronary artery disease\n- Stroke\n- Arrhythmias\n- Congestive heart failure\n- Uncontrolled hypertension [2][3]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 1,
+        "reason": "The answer correctly lists all five cardiovascular-history examples from the contraindications section, and citations [2] and [3] directly support each listed item."
+      }
+    },
+    {
+      "id": "openfda-026",
+      "answerability": "answerable",
+      "sources": [
+        "openfda"
+      ],
+      "topics": [
+        "osteoarthritis"
+      ],
+      "retrieved_ids": [
+        "CELECOXIB_openfda_0",
+        "CELECOXIB_openfda_35",
+        "CELECOXIB_openfda_29",
+        "CELECOXIB_openfda_2",
+        "42385761_pubmed_0"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 1.0,
+        "known_gold_precision_at_5": 0.2,
+        "mrr_at_5": 1.0,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "Celecoxib is indicated for the **management of the signs and symptoms of osteoarthritis (OA)**. [1]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 1,
+        "reason": "The answer directly matches the labeled osteoarthritis indication and accurately cites retrieved context [1]."
+      }
+    },
+    {
+      "id": "openfda-027",
+      "answerability": "answerable",
+      "sources": [
+        "openfda"
+      ],
+      "topics": [
+        "osteoporosis"
+      ],
+      "retrieved_ids": [
+        "ALENDRONATE SODIUM_openfda_0",
+        "Binosto_openfda_0",
+        "ALENDRONATE SODIUM_openfda_1",
+        "ALENDRONATE SODIUM_openfda_11",
+        "ALENDRONATE SODIUM_openfda_25"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 1.0,
+        "known_gold_precision_at_5": 0.2,
+        "mrr_at_5": 1.0,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "No. The product label states that the optimal duration of alendronate sodium use has **not been determined**. For patients at low risk for fracture, it says to consider discontinuation after **3 to 5 years**, with periodic reevaluation of the need for continued therapy. [1][3]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 1,
+        "reason": "The answer directly matches the reference and is fully supported by retrieved context [1] and [3]. It appropriately adds the label’s low-fracture-risk discontinuation consideration and periodic reevaluation."
+      }
+    },
+    {
+      "id": "openfda-028",
+      "answerability": "answerable",
+      "sources": [
+        "openfda"
+      ],
+      "topics": [
+        "parkinson's_disease"
+      ],
+      "retrieved_ids": [
+        "Carbidopa-levodopa_openfda_0",
+        "Carbidopa and Levodopa_openfda_0",
+        "Carbidopa and Levodopa_openfda_4",
+        "Carbidopa-levodopa_openfda_4",
+        "Bromocriptine mesylate_openfda_1"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 1.0,
+        "known_gold_precision_at_5": 0.2,
+        "mrr_at_5": 0.5,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "Besides Parkinson’s disease, the label explicitly names:\n\n- **Post-encephalitic parkinsonism**\n- **Symptomatic parkinsonism that may follow carbon monoxide intoxication**\n- **Symptomatic parkinsonism that may follow manganese intoxication** [1]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 1,
+        "reason": "The answer identifies post-encephalitic parkinsonism and symptomatic parkinsonism following carbon monoxide or manganese intoxication, matching the reference and retrieved label text. Citation [1] directly supports all claims."
+      }
+    },
+    {
+      "id": "openfda-029",
+      "answerability": "answerable",
+      "sources": [
+        "openfda"
+      ],
+      "topics": [
+        "peptic_ulcer_disease"
+      ],
+      "retrieved_ids": [
+        "Famotidine_openfda_0",
+        "Famotidine_openfda_6",
+        "IBUPROFEN AND FAMOTIDINE_openfda_0",
+        "Famotidine_openfda_8",
+        "Famotidine_openfda_3"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 1.0,
+        "known_gold_precision_at_5": 0.2,
+        "mrr_at_5": 1.0,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "The adult indication includes these active ulcer conditions:\n\n- **Active duodenal ulcer (DU)** [1]\n- **Active gastric ulcer (GU)** [1]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 1,
+        "reason": "The answer correctly identifies active duodenal ulcer and active gastric ulcer, matching the reference and retrieved source [1]. It directly answers the question, and both listed claims are supported by the numbered citation."
+      }
+    },
+    {
+      "id": "openfda-030",
+      "answerability": "answerable",
+      "sources": [
+        "openfda"
+      ],
+      "topics": [
+        "pneumonia"
+      ],
+      "retrieved_ids": [
+        "Daptomycin_openfda_2",
+        "Daptomycin_openfda_0",
+        "Daptomycin_openfda_1",
+        "Daptomycin_openfda_3",
+        "Daptomycin_openfda_21"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 1.0,
+        "known_gold_precision_at_5": 0.2,
+        "mrr_at_5": 0.5,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "No. Daptomycin injection is **not indicated for treating pneumonia** according to its limitations of use. [1][2]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 1,
+        "reason": "The answer correctly states that daptomycin injection is not indicated for pneumonia, directly matching the reference and retrieved context. Citations [1] and [2] explicitly support the limitation."
+      }
+    },
+    {
+      "id": "openfda-031",
+      "answerability": "answerable",
+      "sources": [
+        "openfda"
+      ],
+      "topics": [
+        "rheumatoid_arthritis"
+      ],
+      "retrieved_ids": [
+        "HYDROXYCHLOROQUINE SULFATE_openfda_2",
+        "HYDROXYCHLOROQUINE SULFATE_openfda_0",
+        "HYDROXYCHLOROQUINE SULFATE_openfda_22",
+        "HYDROXYCHLOROQUINE SULFATE_openfda_1",
+        "HYDROXYCHLOROQUINE SULFATE_openfda_13"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 1.0,
+        "known_gold_precision_at_5": 0.2,
+        "mrr_at_5": 0.5,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "Besides rheumatoid arthritis, the adult autoimmune indications named are:\n\n- Systemic lupus erythematosus [1][2]\n- Chronic discoid lupus erythematosus [1][2]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 1,
+        "reason": "The answer correctly names systemic lupus erythematosus and chronic discoid lupus erythematosus, directly answering the question. Both claims are supported by retrieved-context citations [1] and [2]."
+      }
+    },
+    {
+      "id": "openfda-032",
+      "answerability": "answerable",
+      "sources": [
+        "openfda"
+      ],
+      "topics": [
+        "stroke"
+      ],
+      "retrieved_ids": [
+        "Clopidogrel_openfda_1",
+        "Clopidogrel Bisulfate_openfda_1",
+        "Clopidogrel Bisulfate_openfda_0",
+        "Clopidogrel_openfda_0",
+        "Ticagrelor_openfda_0"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 1.0,
+        "known_gold_precision_at_5": 0.2,
+        "mrr_at_5": 0.25,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "The clopidogrel label says it reduces the rate of **myocardial infarction (MI) and stroke** in patients with recent MI, recent stroke, or established peripheral arterial disease. [1][2][3]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 1,
+        "reason": "The answer exactly identifies myocardial infarction and stroke, matching the reference and retrieved context. Citations [1]–[3] directly support the claim."
+      }
+    },
+    {
+      "id": "openfda-033",
+      "answerability": "answerable",
+      "sources": [
+        "openfda"
+      ],
+      "topics": [
+        "tuberculosis"
+      ],
+      "retrieved_ids": [
+        "Isoniazid_openfda_0",
+        "Isoniazid_openfda_8",
+        "Isoniazid_openfda_9",
+        "RIFAMPIN_openfda_0",
+        "42479675_pubmed_0"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 1.0,
+        "known_gold_precision_at_5": 0.2,
+        "mrr_at_5": 1.0,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "The label states that single-drug therapy is inadequate because tuberculosis can contain a small number of drug-resistant organisms among many susceptible organisms. Treatment with isoniazid alone may allow those resistant organisms to multiply and become predominant, leading to treatment failure and drug resistance. [1][4]\n\nTherefore, active tuberculosis should be treated with multiple concomitant anti-tuberculosis medications, with the regimen guided by susceptibility information. [1][2]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 0.5,
+        "reason": "The answer correctly explains that resistant organisms can expand during isoniazid monotherapy and that multiple drugs are needed. Citations [1] and [2] support the regimen requirement, but [4] is a rifampin-label source rather than direct isoniazid-label support."
+      }
+    },
+    {
+      "id": "openfda-034",
+      "answerability": "answerable",
+      "sources": [
+        "openfda"
+      ],
+      "topics": [
+        "typhoid"
+      ],
+      "retrieved_ids": [
+        "Ampicillin sodium_openfda_1",
+        "Ampicillin_openfda_1",
+        "42160545_pubmed_0",
+        "typhoid_who_text_76",
+        "typhoid_who_text_33"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 1.0,
+        "known_gold_precision_at_5": 0.2,
+        "mrr_at_5": 0.5,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "The ampicillin label describes **bacteriology studies**, including **culture and susceptibility testing**, to identify the causative organism and determine whether it is susceptible to ampicillin. [1][2]\n\nTherapy may begin before susceptibility results are available, but those results should be considered when selecting or modifying treatment. [1][2]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 1,
+        "reason": "The answer correctly identifies bacteriology, culture, and susceptibility testing to determine the causative organism and ampicillin susceptibility. Its additional treatment-timing claims are directly supported by citations [1] and [2]."
+      }
+    },
+    {
+      "id": "openfda-035",
+      "answerability": "answerable",
+      "sources": [
+        "openfda"
+      ],
+      "topics": [
+        "asthma"
+      ],
+      "retrieved_ids": [
+        "CINQAIR_openfda_0",
+        "Dupixent_openfda_2",
+        "Dupixent_openfda_0",
+        "Dupixent_openfda_1",
+        "CINQAIR_openfda_6"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 1.0,
+        "known_gold_precision_at_5": 0.2,
+        "mrr_at_5": 1.0,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "Cinqair is labeled as add-on maintenance therapy for adults aged 18 years and older with **severe asthma and an eosinophilic phenotype**. [1]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 1,
+        "reason": "The answer correctly identifies the eosinophilic phenotype in adults with severe asthma, accurately adds the labeled age threshold, and cites supporting retrieved context [1]."
+      }
+    },
+    {
+      "id": "openfda-036",
+      "answerability": "answerable",
+      "sources": [
+        "openfda"
+      ],
+      "topics": [
+        "copd"
+      ],
+      "retrieved_ids": [
+        "Roflumilast_openfda_0",
+        "ADVAIR DISKUS_openfda_1",
+        "42464959_pubmed_0",
+        "Wixela Inhub_openfda_1",
+        "42453367_pubmed_0"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 1.0,
+        "known_gold_precision_at_5": 0.2,
+        "mrr_at_5": 1.0,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "Roflumilast is indicated for patients with **severe COPD associated with chronic bronchitis and a history of exacerbations**. [1]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 1,
+        "reason": "The answer precisely states severe COPD associated with chronic bronchitis and a history of exacerbations, matching the reference and retrieved context. Citation [1] directly supports the claim."
+      }
+    },
+    {
+      "id": "openfda-037",
+      "answerability": "answerable",
+      "sources": [
+        "openfda"
+      ],
+      "topics": [
+        "diabetes"
+      ],
+      "retrieved_ids": [
+        "Metformin Hydrochloride_openfda_4",
+        "Metformin Hydrochloride_openfda_13",
+        "Metformin Hydrochloride_openfda_7",
+        "Metformin Hydrochloride_openfda_15",
+        "Metformin Hydrochloride_openfda_0"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 1.0,
+        "known_gold_precision_at_5": 0.2,
+        "mrr_at_5": 1.0,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "The broad contraindication categories for metformin hydrochloride tablets are:\n\n- **Severe renal impairment**: eGFR below 30 mL/min/1.73 m². [1]\n- **Hypersensitivity to metformin**. [1]\n- **Acute or chronic metabolic acidosis**, including diabetic ketoacidosis, with or without coma. [1]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 1,
+        "reason": "The answer accurately lists all three contraindication categories, with the renal threshold and acidosis details supported directly by retrieved context citation [1]."
+      }
+    },
+    {
+      "id": "openfda-038",
+      "answerability": "answerable",
+      "sources": [
+        "openfda"
+      ],
+      "topics": [
+        "heart_failure"
+      ],
+      "retrieved_ids": [
+        "Carvedilol_openfda_0",
+        "Carvedilol_openfda_22",
+        "Carvedilol_openfda_27",
+        "Carvedilol_openfda_9",
+        "Carvedilol_openfda_16"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 1.0,
+        "known_gold_precision_at_5": 0.2,
+        "mrr_at_5": 1.0,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "Left ventricular dysfunction following myocardial infarction in clinically stable patients is specifically listed as an indication for carvedilol. [1]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 1,
+        "reason": "The answer exactly identifies the listed post-infarction condition and appropriately cites retrieved source [1], which explicitly states the indication."
+      }
+    },
+    {
+      "id": "openfda-039",
+      "answerability": "answerable",
+      "sources": [
+        "openfda"
+      ],
+      "topics": [
+        "epilepsy"
+      ],
+      "retrieved_ids": [
+        "Levetiracetam_openfda_0",
+        "Levetiracetam_openfda_31",
+        "Levetiracetam_openfda_33",
+        "Levetiracetam_openfda_26",
+        "Depakote_openfda_1"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 1.0,
+        "known_gold_precision_at_5": 0.2,
+        "mrr_at_5": 1.0,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "The two seizure types named for adjunctive levetiracetam therapy are:\n\n1. **Myoclonic seizures** in patients aged 12 years and older with juvenile myoclonic epilepsy. [1]  \n2. **Primary generalized tonic-clonic seizures** in patients aged 6 years and older with idiopathic generalized epilepsy. [1]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 1,
+        "reason": "The answer correctly identifies both labeled adjunctive seizure types and accurately includes their associated epilepsy conditions and age thresholds. Citation [1] directly supports every material claim."
+      }
+    },
+    {
+      "id": "openfda-040",
+      "answerability": "answerable",
+      "sources": [
+        "openfda"
+      ],
+      "topics": [
+        "osteoporosis"
+      ],
+      "retrieved_ids": [
+        "zoledronic acid_openfda_8",
+        "zoledronic acid_openfda_11",
+        "zoledronic acid_openfda_37",
+        "zoledronic acid_openfda_33",
+        "zoledronic acid_openfda_40"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 1.0,
+        "known_gold_precision_at_5": 0.2,
+        "mrr_at_5": 1.0,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "The listed contraindications are:\n\n- **Electrolyte problem:** Hypocalcemia. [1]\n- **Kidney-function problems:** Creatinine clearance **less than 35 mL/min** or evidence of **acute renal impairment**. [1]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 1,
+        "reason": "The answer accurately lists hypocalcemia and both specified renal contraindications, directly matching the reference and retrieved context. Citation [1] is valid and directly supports all material claims."
+      }
+    },
+    {
+      "id": "who-001",
+      "answerability": "answerable",
+      "sources": [
+        "who"
+      ],
+      "topics": [
+        "anemia_in_pregnancy"
+      ],
+      "retrieved_ids": [
+        "anemia in pregnancy_who_text_94",
+        "anemia in pregnancy_who_text_43",
+        "anemia in pregnancy_who_text_15",
+        "anemia in pregnancy_who_text_52",
+        "anemia in pregnancy_who_text_92"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 0.0,
+        "known_gold_precision_at_5": 0.0,
+        "mrr_at_5": 0.0,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "The WHO guideline recommends:\n\n- **Sample type:** Venous blood.\n- **Analyzer:** Automated haematology analysers.\n- **Quality measures:** High-quality control measures, with instruments maintained according to quality-management principles. [5]\n\nThe guideline notes that haemoglobin values vary between capillary and venous samples, and that there is not enough evidence to provide a reliable adjustment for capillary measurements to make them comparable with venous results. [5]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 1,
+        "reason": "The answer accurately identifies venous blood, automated haematology analysers, and high-quality control measures. Its additional claims are supported by retrieved context [5], and the citation is appropriate."
+      }
+    },
+    {
+      "id": "who-002",
+      "answerability": "answerable",
+      "sources": [
+        "who"
+      ],
+      "topics": [
+        "anemia_in_pregnancy"
+      ],
+      "retrieved_ids": [
+        "anemia in pregnancy_who_text_12",
+        "anemia in pregnancy_who_text_43",
+        "anemia in pregnancy_who_text_107",
+        "anemia in pregnancy_who_text_11",
+        "anemia in pregnancy_who_text_108"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 1.0,
+        "known_gold_precision_at_5": 0.2,
+        "mrr_at_5": 1.0,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "The WHO guideline’s stated purpose is underpinned by these equity principles:\n\n- **Gender equity:** Anaemia diagnosis should be grounded in gender considerations. [1][2]\n- **Human rights:** The guideline aims to support diagnosis and policy development in accordance with human rights approaches and standards. [1][3]\n- **Leaving no one behind:** Its purpose includes improving anaemia diagnosis so that no populations are excluded. [1][2]\n- **Health equity:** Implementation should help prevent or reduce systematic differences in haemoglobin measurement and anaemia diagnosis between population groups, including avoidable health inequities. [5]\n- **Context-sensitive adaptation:** Countries should adapt the guideline to their own contexts, needs, resources, policies, and programmes. [3]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 1,
+        "reason": "The answer correctly identifies gender, equity, human rights, and leaving no one behind, directly matching the reference. Additional claims about health equity and contextual adaptation are supported by the retrieved WHO excerpts and appropriately cited."
+      }
+    },
+    {
+      "id": "who-003",
+      "answerability": "answerable",
+      "sources": [
+        "who"
+      ],
+      "topics": [
+        "anxiety_disorder"
+      ],
+      "retrieved_ids": [
+        "anxiety disorder+depression+epilepsy_who_text_18",
+        "anxiety disorder+depression+epilepsy_who_table_93",
+        "anxiety disorder+depression+epilepsy_who_text_45",
+        "anxiety disorder+depression+epilepsy_who_table_92",
+        "anxiety disorder+depression+epilepsy_who_text_29"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 1.0,
+        "known_gold_precision_at_5": 0.2,
+        "mrr_at_5": 1.0,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "The 2015 mhGAP recommendation mentions:\n\n- **Cognitive behavioural therapy (CBT)** for children and adolescents with emotional disorders. [1][2]\n- **Interpersonal psychotherapy (IPT)** for children and adolescents with emotional disorders. [1][2]\n- **Caregiver skills training focused on caregivers.** [1][2]\n\nThese interventions **may be offered** for treating emotional disorders; the recommendation is **conditional** and based on **low-quality evidence**. [2]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 1,
+        "reason": "The answer accurately identifies CBT, IPT, and caregiver skills training, matching the recommendation. Its additional claims about conditional recommendation and low-quality evidence are directly supported by citations [1] and [2]."
+      }
+    },
+    {
+      "id": "who-004",
+      "answerability": "answerable",
+      "sources": [
+        "who"
+      ],
+      "topics": [
+        "asthma"
+      ],
+      "retrieved_ids": [
+        "42457931_pubmed_0",
+        "42471639_pubmed_0",
+        "42471901_pubmed_0",
+        "42473420_pubmed_0",
+        "Stiolto Respimat_openfda_12"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 0.0,
+        "known_gold_precision_at_5": 0.0,
+        "mrr_at_5": 0.0,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "The provided context does not include the WHO PEN bronchial asthma section or describe a time pattern for symptoms, so I cannot determine the answer from these sources. [1][2][3][4][5]",
+      "judgment": {
+        "reference_agreement": 0,
+        "faithfulness": 1,
+        "relevance": 0,
+        "citation_support": 0,
+        "reason": "The answer honestly states that the retrieved context does not contain the requested WHO PEN information, and its citations do not support the reference answer. However, it does not provide the answer, so it fails reference agreement and relevance."
+      }
+    },
+    {
+      "id": "who-005",
+      "answerability": "answerable",
+      "sources": [
+        "who"
+      ],
+      "topics": [
+        "breast_cancer"
+      ],
+      "retrieved_ids": [
+        "breast cancer_who_text_8",
+        "breast cancer_who_text_36",
+        "breast cancer_who_text_46",
+        "breast cancer_who_text_14",
+        "breast cancer_who_text_42"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 1.0,
+        "known_gold_precision_at_5": 0.2,
+        "mrr_at_5": 0.5,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "The WHO position paper specifies these economic and feasibility conditions before implementing an organized mammography screening programme:\n\n- **Feasibility, cost-effectiveness, and affordability** of the screening process should be demonstrated in the relevant setting through **pilot studies and modelling**. [1][2]\n- The programme should have **coordinated planning, feasibility testing, piloting, and gradual rollout** across the country or region, led by an **autonomous management team** responsible for service delivery, quality assurance, and evaluation. [2]\n- It should be implemented within a **well-developed, equitable health system**, with cancer-control planning integrated into the national noncommunicable-disease prevention and control strategy. [2]\n- WHO recommends an organized population-based programme only when these implementation conditions are met and **shared decision-making** is provided; for women aged 50–69 years in well-resourced settings, this is a strong recommendation. [4]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 0.5,
+        "citation_support": 0.5,
+        "reason": "The answer correctly states the specified conditions and supports them with retrieved context. However, it adds several broader implementation and recommendation details beyond the question, and citations [1][2] support the core claim while [4] supports only the additional age-setting recommendation."
+      }
+    },
+    {
+      "id": "who-006",
+      "answerability": "answerable",
+      "sources": [
+        "who"
+      ],
+      "topics": [
+        "breast_cancer"
+      ],
+      "retrieved_ids": [
+        "breast cancer_who_text_8",
+        "breast cancer_who_text_26",
+        "breast cancer_who_text_42",
+        "breast cancer_who_text_14",
+        "breast cancer_who_text_45"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 1.0,
+        "known_gold_precision_at_5": 0.2,
+        "mrr_at_5": 0.25,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "WHO includes shared decision-making because mammography screening involves a balance between benefits and harms, and women’s choices should be consistent with their individual values and preferences. [3][4]\n\nThis is especially important because:\n\n- For women aged 50–69, WHO recommends or suggests organized screening only when shared decision-making is implemented, alongside the required health-system conditions. [4]\n- WHO notes that screening every two years appears to offer the best trade-off between benefits and harms, but the evidence about some harms and screening intervals remains uncertain. [3]\n- For women aged 40–49, the balance is more uncertain: absolute benefits are small, while cumulative false-positive harms may be high, and the optimal interval is unclear. [5]\n- WHO therefore emphasizes that women should have access to objective, evidence-based information about both the benefits and harms of screening so that their decisions reflect their values and preferences. [3]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 1,
+        "reason": "The answer directly explains that shared decision-making ensures choices reflect women’s values and preferences, while accurately connecting this to uncertain benefits, harms, and intervals. All material claims are supported by the numbered WHO excerpts cited."
+      }
+    },
+    {
+      "id": "who-007",
+      "answerability": "answerable",
+      "sources": [
+        "who"
+      ],
+      "topics": [
+        "copd"
+      ],
+      "retrieved_ids": [
+        "42454054_pubmed_0",
+        "asthma+copd_who_text_3",
+        "asthma+copd_who_text_12",
+        "asthma+copd_who_text_11",
+        "42476498_pubmed_0"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 0.0,
+        "known_gold_precision_at_5": 0.0,
+        "mrr_at_5": 0.0,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "The provided context does not include the three symptoms listed as suggestive of COPD in the WHO PEN chronic respiratory disease section. [2][3]",
+      "judgment": {
+        "reference_agreement": 0,
+        "faithfulness": 1,
+        "relevance": 0,
+        "citation_support": 0,
+        "reason": "The answer declines to provide the requested symptoms, so it does not agree with or answer the reference. Its statement is supported by the retrieved context, but citations [2][3] do not support the claim that the symptoms are absent."
+      }
+    },
+    {
+      "id": "who-008",
+      "answerability": "answerable",
+      "sources": [
+        "who"
+      ],
+      "topics": [
+        "coronary_artery_disease"
+      ],
+      "retrieved_ids": [
+        "coronary artery disease+heart failure+hyperlipidemia+stroke_who_text_26",
+        "coronary artery disease+heart failure+hyperlipidemia+stroke_who_text_25",
+        "coronary artery disease+heart failure+hyperlipidemia+stroke_who_text_84",
+        "coronary artery disease+heart failure+hyperlipidemia+stroke_who_text_27",
+        "coronary artery disease+heart failure+hyperlipidemia+stroke_who_table_234"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 1.0,
+        "known_gold_precision_at_5": 0.2,
+        "mrr_at_5": 0.5,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "Lowering the treatment threshold to include moderate-risk individuals increases the number of people eligible for treatment and the potential health benefits, but it also increases treatment costs and the potential harms or adverse events from drug treatment. [1][2]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 1,
+        "reason": "The answer accurately states the trade-off: broader eligibility and increased potential benefits alongside higher costs and potential treatment harms. Both claims are directly supported by retrieved WHO sources [1] and [2]."
+      }
+    },
+    {
+      "id": "who-009",
+      "answerability": "answerable",
+      "sources": [
+        "who"
+      ],
+      "topics": [
+        "covid-19"
+      ],
+      "retrieved_ids": [
+        "covid-19_who_text_72",
+        "covid-19_who_text_71",
+        "covid-19_who_text_73",
+        "covid-19_who_text_177",
+        "covid-19_who_text_68"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 1.0,
+        "known_gold_precision_at_5": 0.2,
+        "mrr_at_5": 0.2,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "WHO describes home pulse-oximetry monitoring as part of a broader care package that includes:\n\n- **Patient and provider education** on how to interpret pulse-oximeter readings and what actions to take. [2][5]\n- **Appropriate follow-up and access to healthcare providers** who can advise on readings. [2][5]\n- **Adequate staffing and established pathways to acute care**, including the ability to escalate care when needed. [2]\n- **Counselling about warning signs and symptoms of complications**, such as difficulty breathing or chest pain, and instructions to seek urgent care if they occur. [1][3]\n- **Monitoring arrangements**, which may include home-based, telephone, telemedicine, or community outreach support. [3]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 1,
+        "reason": "The answer includes the reference’s required education and follow-up components and accurately states the broader implementation details supported by the retrieved WHO context, with citations attached to material claims."
+      }
+    },
+    {
+      "id": "who-010",
+      "answerability": "answerable",
+      "sources": [
+        "who"
+      ],
+      "topics": [
+        "covid-19"
+      ],
+      "retrieved_ids": [
+        "covid-19_who_text_7",
+        "covid-19_who_text_173",
+        "covid-19_who_text_174",
+        "covid-19_who_text_176",
+        "covid-19_who_text_366"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 0.0,
+        "known_gold_precision_at_5": 0.0,
+        "mrr_at_5": 0.0,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "The guideline does not provide a specific timing for multidisciplinary rehabilitation-team involvement in critically ill COVID-19 patients. It emphasizes establishing coordinated care pathways that include multidisciplinary rehabilitation professionals and ensuring continuity through inpatient, outpatient, or community follow-up, particularly for patients with post-intensive care syndrome or other ongoing impairments. [2][3][4]",
+      "judgment": {
+        "reference_agreement": 0,
+        "faithfulness": 1,
+        "relevance": 0.5,
+        "citation_support": 0.5,
+        "reason": "The answer explicitly denies a specific timing, missing the guideline’s emphasized early involvement for critically ill patients. Its broader claims about coordinated pathways and continuity are supported by citations [2]–[4], but those citations do not support the timing conclusion."
+      }
+    },
+    {
+      "id": "who-011",
+      "answerability": "answerable",
+      "sources": [
+        "who"
+      ],
+      "topics": [
+        "dengue_fever"
+      ],
+      "retrieved_ids": [
+        "dengue fever_who_text_12",
+        "dengue fever_who_text_57",
+        "dengue fever_who_text_28",
+        "dengue fever_who_table_225",
+        "dengue fever_who_text_6"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 1.0,
+        "known_gold_precision_at_5": 0.2,
+        "mrr_at_5": 1.0,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "The WHO handbook emphasizes monitoring warning signs and other clinical parameters because the clinical features seen early in dengue do **not reliably predict disease severity**. Ongoing monitoring helps clinicians recognize progression toward the **critical phase**, particularly as the patient transitions from the febrile to the afebrile phase. [1]\n\nThis is important because even patients with dengue who initially have **no warning signs may later develop severe dengue**. [3] Monitoring therefore supports timely recognition of deterioration rather than relying only on the patient’s initial presentation. [1][3]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 1,
+        "reason": "The answer directly states that monitoring is needed to recognize progression to the critical phase, accurately explains that early features do not reliably predict severity, and supports its material claims with citations [1] and [3]."
+      }
+    },
+    {
+      "id": "who-012",
+      "answerability": "answerable",
+      "sources": [
+        "who"
+      ],
+      "topics": [
+        "dengue_fever"
+      ],
+      "retrieved_ids": [
+        "dengue fever_who_text_15",
+        "dengue fever_who_text_122",
+        "dengue fever_who_text_209",
+        "dengue fever_who_text_26",
+        "dengue fever_who_text_17"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 1.0,
+        "known_gold_precision_at_5": 0.2,
+        "mrr_at_5": 1.0,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "The two early indications of plasma leakage are **persistent vomiting** and **severe abdominal pain**. [1]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 1,
+        "reason": "The answer exactly identifies persistent vomiting and severe abdominal pain, matching the reference and retrieved WHO context. Citation [1] directly supports both claims."
+      }
+    },
+    {
+      "id": "who-013",
+      "answerability": "answerable",
+      "sources": [
+        "who"
+      ],
+      "topics": [
+        "depression"
+      ],
+      "retrieved_ids": [
+        "anxiety disorder+depression+epilepsy_who_text_29",
+        "anxiety disorder+depression+epilepsy_who_text_13",
+        "anxiety disorder+depression+epilepsy_who_text_27",
+        "anxiety disorder+depression+epilepsy_who_text_42",
+        "anxiety disorder+depression+epilepsy_who_text_24"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 0.0,
+        "known_gold_precision_at_5": 0.0,
+        "mrr_at_5": 0.0,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "The provided context does not list the two evidence-review topics under depression. It only states that the 2015 update included 29 evidence-based recommendations covering depression and other priority disorders. [1][2]",
+      "judgment": {
+        "reference_agreement": 0,
+        "faithfulness": 1,
+        "relevance": 0.5,
+        "citation_support": 1,
+        "reason": "The answer honestly states that the retrieved context does not list the two topics, so it does not provide the requested answer. Its claim about the context is supported by citations [1][2], but it fails to match the reference topics."
+      }
+    },
+    {
+      "id": "who-014",
+      "answerability": "answerable",
+      "sources": [
+        "who"
+      ],
+      "topics": [
+        "diabetes"
+      ],
+      "retrieved_ids": [
+        "diabetes_who_text_34",
+        "diabetes_who_text_18",
+        "diabetes_who_text_35",
+        "diabetes_who_text_37",
+        "diabetes_who_text_20"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 1.0,
+        "known_gold_precision_at_5": 0.2,
+        "mrr_at_5": 1.0,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "The WHO diabetes monitoring framework’s metadata for each indicator includes:\n\n- **Purpose and definition**\n- **Target population**\n- **Estimation method**\n- **Variables for disaggregation**\n- **Data sources** [1]\n\nThe metadata may also specify the indicator’s **definition, numerator, denominator, method of estimation, and data sources**. [2]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 0.5,
+        "reason": "The answer accurately includes all reference-listed metadata fields. Citation [1] supports the main list, but the additional claims attributed to [2] are not fully supported by the retrieved excerpt as presented, making citation support mixed."
+      }
+    },
+    {
+      "id": "who-015",
+      "answerability": "answerable",
+      "sources": [
+        "who"
+      ],
+      "topics": [
+        "diabetes"
+      ],
+      "retrieved_ids": [
+        "diabetes_who_text_37",
+        "diabetes_who_table_127",
+        "diabetes_who_table_131",
+        "diabetes_who_text_36",
+        "diabetes_who_table_97"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 1.0,
+        "known_gold_precision_at_5": 0.2,
+        "mrr_at_5": 1.0,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "The framework uses two measures of glycaemic control among people with diabetes:\n\n1. **Glycated haemoglobin (HbA1c)** [2]  \n2. **Fasting plasma glucose (FPG)** [3]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 0.5,
+        "reason": "The answer correctly identifies glycated haemoglobin (HbA1c) and fasting plasma glucose, matching the reference and retrieved context. Citations [2] and [3] are valid and relevant, but the supplied context does not explicitly establish that these exact citation numbers support the framework’s listed indicators as a pair."
+      }
+    },
+    {
+      "id": "who-016",
+      "answerability": "answerable",
+      "sources": [
+        "who"
+      ],
+      "topics": [
+        "epilepsy"
+      ],
+      "retrieved_ids": [
+        "anxiety disorder+depression+epilepsy_who_text_29",
+        "anxiety disorder+depression+epilepsy_who_text_25",
+        "anxiety disorder+depression+epilepsy_who_text_26",
+        "anxiety disorder+depression+epilepsy_who_text_0",
+        "anxiety disorder+depression+epilepsy_who_text_27"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 1.0,
+        "known_gold_precision_at_5": 0.2,
+        "mrr_at_5": 0.5,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "The epilepsy and seizure recommendations were intended to link to the **Paediatric Emergency Triage Assessment and Treatment Guidelines**, specifically the sections on **fluids, oxygen therapy, and seizures**. [2]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 1,
+        "reason": "The answer accurately identifies the Paediatric Emergency Triage Assessment and Treatment Guidelines and correctly specifies the linked sections on fluids, oxygen therapy, and seizures, supported by citation [2]."
+      }
+    },
+    {
+      "id": "who-017",
+      "answerability": "answerable",
+      "sources": [
+        "who"
+      ],
+      "topics": [
+        "heart_failure"
+      ],
+      "retrieved_ids": [
+        "coronary artery disease+heart failure+hyperlipidemia+stroke_who_text_39",
+        "coronary artery disease+heart failure+hyperlipidemia+stroke_who_text_38",
+        "coronary artery disease+heart failure+hyperlipidemia+stroke_who_text_13",
+        "coronary artery disease+heart failure+hyperlipidemia+stroke_who_text_22",
+        "covid-19_who_text_152"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 1.0,
+        "known_gold_precision_at_5": 0.2,
+        "mrr_at_5": 1.0,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "A comprehensive cardiovascular clinical history should cover current symptoms of:\n\n- Coronary heart disease  \n- Heart failure  \n- Cerebrovascular disease  \n- Peripheral vascular disease  \n- Diabetes  \n- Renal disease  \n\nIt should also ask about symptoms suggestive of secondary hypertension. [1]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 0.5,
+        "reason": "The answer correctly lists all six symptom categories in the reference and retrieved context. The additional secondary-hypertension statement is supported by [1], but it is beyond the requested list; citation support is partial because the main list is not explicitly cited separately."
+      }
+    },
+    {
+      "id": "who-018",
+      "answerability": "answerable",
+      "sources": [
+        "who"
+      ],
+      "topics": [
+        "hepatitis_b"
+      ],
+      "retrieved_ids": [
+        "hepatitis b_who_text_309",
+        "hepatitis b_who_text_304",
+        "hepatitis b_who_text_305",
+        "hepatitis b_who_text_61",
+        "hepatitis b_who_table_409"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 0.0,
+        "known_gold_precision_at_5": 0.0,
+        "mrr_at_5": 0.0,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "The APRI (AST-to-platelet ratio index) is based on two blood measurements:\n\n- **Aspartate aminotransferase (AST)**\n- **Platelet count** [5]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 1,
+        "reason": "The answer correctly identifies AST and platelet count, matching the reference. These measurements are supported by the retrieved WHO context describing APRI as derived from AST and platelet concentrations; citation [5] is relevant and appropriately numbered."
+      }
+    },
+    {
+      "id": "who-019",
+      "answerability": "answerable",
+      "sources": [
+        "who"
+      ],
+      "topics": [
+        "hepatitis_b"
+      ],
+      "retrieved_ids": [
+        "hepatitis b_who_text_159",
+        "hepatitis b_who_text_16",
+        "hepatitis b_who_text_147",
+        "hepatitis b_who_text_148",
+        "hepatitis b_who_text_158"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 1.0,
+        "known_gold_precision_at_5": 0.2,
+        "mrr_at_5": 0.5,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "In settings where HBV DNA testing is available, the WHO guideline defines **secondary antiviral treatment failure** as a **rebound in HBV DNA of ≥1 log₁₀ IU/mL from the nadir**, after an initial treatment response demonstrated by a **decrease in serum HBV DNA of ≥1 log₁₀ IU/mL**. [1][2]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 1,
+        "reason": "The answer accurately states the WHO definition, including a ≥1 log10 HBV DNA rebound from nadir after an initial treatment response, and its supporting initial decrease. Both claims are directly supported by citations [1] and [2]."
+      }
+    },
+    {
+      "id": "who-020",
+      "answerability": "answerable",
+      "sources": [
+        "who"
+      ],
+      "topics": [
+        "hepatitis_c"
+      ],
+      "retrieved_ids": [
+        "hepatitis c_who_text_8",
+        "hepatitis c_who_text_9",
+        "42398368_pubmed_0",
+        "hepatitis c_who_text_10",
+        "hepatitis c_who_text_7"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 1.0,
+        "known_gold_precision_at_5": 0.2,
+        "mrr_at_5": 1.0,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "The WHO systematic review identified a major limitation: **no randomized controlled trials or comparative studies were found**; the evidence came from **12 non-comparative studies**, resulting in **very low certainty** about the benefits and harms of immediate treatment. [1]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 1,
+        "reason": "The answer accurately identifies the absence of randomized or comparative studies and the inclusion of 12 non-comparative studies, all directly supported by retrieved context citation [1]."
+      }
+    },
+    {
+      "id": "who-021",
+      "answerability": "answerable",
+      "sources": [
+        "who"
+      ],
+      "topics": [
+        "hepatitis_c"
+      ],
+      "retrieved_ids": [
+        "hepatitis c_who_text_10",
+        "42475725_pubmed_0",
+        "42352535_pubmed_0",
+        "42371932_pubmed_0",
+        "42393549_pubmed_0"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 1.0,
+        "known_gold_precision_at_5": 0.2,
+        "mrr_at_5": 1.0,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "The WHO document says that earlier treatment benefits the individual by allowing them to be cured as soon as possible after diagnosis, rather than waiting to access treatment. It also reduces the risk of being lost to follow-up while waiting. [1]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 1,
+        "reason": "The answer accurately identifies earlier cure as the individual benefit and reduced loss-to-follow-up risk as the concern, with both claims directly supported by citation [1]."
+      }
+    },
+    {
+      "id": "who-022",
+      "answerability": "answerable",
+      "sources": [
+        "who"
+      ],
+      "topics": [
+        "hiv_aids"
+      ],
+      "retrieved_ids": [
+        "hiv aids_who_text_13",
+        "hiv aids_who_text_90",
+        "hiv aids_who_text_31",
+        "hiv aids_who_text_196",
+        "hiv aids_who_text_91"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 1.0,
+        "known_gold_precision_at_5": 0.2,
+        "mrr_at_5": 1.0,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "Dolutegravir (DTG)-containing regimens are identified as preferred for initial HIV treatment and for people whose NNRTI-based regimen has failed. [1]\n\nThe document specifically describes **tenofovir disoproxil fumarate + lamivudine + dolutegravir (TLD)**—that is, **TDF + 3TC + DTG**—as the standard regimen after failure of an efavirenz-based **TLE** regimen. [2]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 1,
+        "reason": "The answer directly identifies DTG-containing regimens as preferred for initial treatment and after NNRTI-based failure, matching the reference. Its specific TLD-after-TLE detail is supported by retrieved context and appropriately cited."
+      }
+    },
+    {
+      "id": "who-023",
+      "answerability": "answerable",
+      "sources": [
+        "who"
+      ],
+      "topics": [
+        "hiv_aids"
+      ],
+      "retrieved_ids": [
+        "hiv aids_who_text_17",
+        "hiv aids_who_text_20",
+        "hiv aids_who_table_302",
+        "hiv aids_who_text_16",
+        "tuberculosis_who_text_17"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 1.0,
+        "known_gold_precision_at_5": 0.2,
+        "mrr_at_5": 1.0,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "The summary includes the **strength of the recommendation** and the **certainty of the evidence**. [1]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 1,
+        "reason": "The answer precisely identifies both attributes in the reference and supports them with the retrieved WHO passage via citation [1]."
+      }
+    },
+    {
+      "id": "who-024",
+      "answerability": "answerable",
+      "sources": [
+        "who"
+      ],
+      "topics": [
+        "hyperlipidemia"
+      ],
+      "retrieved_ids": [
+        "coronary artery disease+heart failure+hyperlipidemia+stroke_who_text_21",
+        "coronary artery disease+heart failure+hyperlipidemia+stroke_who_text_23",
+        "coronary artery disease+heart failure+hyperlipidemia+stroke_who_text_13",
+        "coronary artery disease+heart failure+hyperlipidemia+stroke_who_text_37",
+        "coronary artery disease+heart failure+hyperlipidemia+stroke_who_text_22"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 1.0,
+        "known_gold_precision_at_5": 0.2,
+        "mrr_at_5": 1.0,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "Because the same relative risk reduction is applied to a larger starting risk: people with very high baseline cardiovascular risk have more potential events to prevent, so the absolute number of events avoided is greater. [1]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 1,
+        "reason": "The answer accurately explains that applying the same relative risk reduction to a higher baseline risk yields more events avoided, and citation [1] directly supports this claim."
+      }
+    },
+    {
+      "id": "who-025",
+      "answerability": "answerable",
+      "sources": [
+        "who"
+      ],
+      "topics": [
+        "hypertension"
+      ],
+      "retrieved_ids": [
+        "hypertension_who_text_22",
+        "hypertension_who_text_13",
+        "hypertension_who_text_47",
+        "hypertension_who_text_9",
+        "hypertension_who_text_12"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 1.0,
+        "known_gold_precision_at_5": 0.2,
+        "mrr_at_5": 0.25,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "The WHO guideline targets **adult, non-pregnant patients with a confirmed diagnosis of hypertension**, including the general adult population and higher-risk groups such as those with diabetes, coronary artery disease, or prior stroke. [1][2][4][5]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 1,
+        "reason": "The answer correctly identifies adult, non-pregnant patients with confirmed hypertension and appropriately notes higher-risk subgroups supported by the retrieved WHO context. Citations [1], [2], [4], and [5] support these claims."
+      }
+    },
+    {
+      "id": "who-026",
+      "answerability": "answerable",
+      "sources": [
+        "who"
+      ],
+      "topics": [
+        "hypertension"
+      ],
+      "retrieved_ids": [
+        "hypertension_who_text_52",
+        "hypertension_who_text_51",
+        "hypertension_who_text_29",
+        "hypertension_who_table_128",
+        "hypertension_who_table_116"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 0.0,
+        "known_gold_precision_at_5": 0.0,
+        "mrr_at_5": 0.0,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "The WHO guideline identifies a lack of comparative evidence on the optimal follow-up interval after starting antihypertensive medication. It therefore treats monthly follow-up after initiation as a reasonable suggestion, while noting that follow-up intervals of 3–6 months may be used once blood pressure is close to target and stable. [1]\n\nIt also reports no evidence on the optimal follow-up interval after treated hypertension has achieved stable blood-pressure control. [2]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 1,
+        "reason": "The answer accurately identifies the gap as a lack of comparative evidence on different follow-up intervals and appropriately supports its claims with citations [1] and [2]."
+      }
+    },
+    {
+      "id": "who-027",
+      "answerability": "answerable",
+      "sources": [
+        "who"
+      ],
+      "topics": [
+        "malaria"
+      ],
+      "retrieved_ids": [
+        "42443912_pubmed_0",
+        "malaria_who_table_914",
+        "malaria_who_text_113",
+        "malaria_who_text_8",
+        "malaria_who_text_118"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 1.0,
+        "known_gold_precision_at_5": 0.2,
+        "mrr_at_5": 0.25,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "WHO discusses pyrethroid-PBO nets as an alternative to pyrethroid-only nets where the principal malaria vectors have **confirmed pyrethroid resistance**, particularly when resistance is at least partly mediated by monooxygenase-based mechanisms. [2][3][4]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 1,
+        "reason": "The answer correctly identifies confirmed pyrethroid resistance as the setting and adds the supported qualification that monooxygenase mechanisms may mediate resistance. Citations [2]–[4] directly support all material claims."
+      }
+    },
+    {
+      "id": "who-028",
+      "answerability": "answerable",
+      "sources": [
+        "who"
+      ],
+      "topics": [
+        "malaria"
+      ],
+      "retrieved_ids": [
+        "malaria_who_text_119",
+        "malaria_who_text_134",
+        "malaria_who_text_9",
+        "malaria_who_text_12",
+        "malaria_who_text_114"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 1.0,
+        "known_gold_precision_at_5": 0.2,
+        "mrr_at_5": 0.3333333333333333,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "WHO identifies a budget–coverage trade-off: pyrethroid-PBO nets cost more than pyrethroid-only LLINs, so deploying them may require additional funding. Without that funding, malaria programmes may be unable to maintain existing ITN coverage or coverage of other malaria interventions. [1][2]\n\nProgrammes should therefore ensure that resources can cover the added cost without reducing coverage among people at risk of malaria. [3]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 1,
+        "reason": "The answer accurately explains that pyrethroid-PBO nets cost more and that additional resources are needed to avoid reducing coverage among populations at risk. Claims are supported by citations [1]–[3]."
+      }
+    },
+    {
+      "id": "who-029",
+      "answerability": "answerable",
+      "sources": [
+        "who"
+      ],
+      "topics": [
+        "malaria"
+      ],
+      "retrieved_ids": [
+        "malaria_who_text_32",
+        "malaria_who_table_988",
+        "42434698_pubmed_0",
+        "malaria_who_text_343",
+        "malaria_who_text_662"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 0.0,
+        "known_gold_precision_at_5": 0.0,
+        "mrr_at_5": 0.0,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "MDA should be considered only in geographical areas where there is **limited risk of malaria importation**, either from adjacent communities or through population travel to malaria-endemic areas. [1]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 1,
+        "reason": "The answer accurately states the WHO condition: MDA is considered only where malaria importation risk is limited, including from adjacent communities or population travel to endemic areas. Citation [1] directly supports every material claim."
+      }
+    },
+    {
+      "id": "who-030",
+      "answerability": "answerable",
+      "sources": [
+        "who"
+      ],
+      "topics": [
+        "malnutrition"
+      ],
+      "retrieved_ids": [
+        "malnutrition_who_text_59",
+        "malnutrition_who_text_54",
+        "malnutrition_who_text_10",
+        "malnutrition_who_text_233",
+        "malnutrition_who_text_28"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 0.0,
+        "known_gold_precision_at_5": 0.0,
+        "mrr_at_5": 0.0,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "The WHO guideline describes two community-screening assessment methods for children aged 6–59 months:\n\n1. **Mid-upper arm circumference (MUAC)** measurement, using coloured plastic strips; **MUAC <115 mm indicates severe acute malnutrition**. [5]  \n2. **Assessment for bilateral oedema**, which indicates severe acute malnutrition when it is of nutritional origin. [5]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 0.5,
+        "relevance": 1,
+        "citation_support": 0,
+        "reason": "The answer identifies MUAC measurement and examination for bilateral oedema, matching the reference. However, the retrieved context does not contain citation [5], so the added threshold and citation-supported claims cannot be verified from the supplied retrieval."
+      }
+    },
+    {
+      "id": "who-031",
+      "answerability": "answerable",
+      "sources": [
+        "who"
+      ],
+      "topics": [
+        "malnutrition"
+      ],
+      "retrieved_ids": [
+        "malnutrition_who_text_11",
+        "malnutrition_who_text_55",
+        "malnutrition_who_text_51",
+        "malnutrition_who_text_24",
+        "malnutrition_who_text_96"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 1.0,
+        "known_gold_precision_at_5": 0.2,
+        "mrr_at_5": 1.0,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "WHO describes transfer from inpatient to outpatient care when the child’s medical complications—including oedema—are resolving, the child has a good appetite, and is clinically well and alert. The decision should be based on clinical condition rather than specific anthropometric measurements such as MUAC or weight-for-height/length. [1][2]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 1,
+        "reason": "The answer accurately states the WHO clinical transfer criteria and appropriately notes that transfer is based on clinical condition rather than anthropometric thresholds. Citations [1] and [2] directly support all material claims."
+      }
+    },
+    {
+      "id": "who-032",
+      "answerability": "answerable",
+      "sources": [
+        "who"
+      ],
+      "topics": [
+        "obesity"
+      ],
+      "retrieved_ids": [
+        "obesity_who_text_13",
+        "obesity_who_text_24",
+        "obesity_who_text_22",
+        "obesity_who_table_32",
+        "obesity_who_text_26"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 1.0,
+        "known_gold_precision_at_5": 0.2,
+        "mrr_at_5": 1.0,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "WHO’s 2021 obesity discussion paper proposes these governance safeguards for a whole-of-government and whole-of-society approach:\n\n- **Adequate safeguards against conflicts of interest.** [1]\n- **Active inclusion of representatives of at-risk and marginalized populations.** [1]\n- **Attention to gender and socioeconomic equity**, with policies designed to improve equity and remain coherent with planetary health. [1]\n- **A human-rights-based approach** to strengthen and guide policymaking and decisions. [1]\n- **Equity and human-rights considerations in health care**, including reducing health inequities, promoting gender equality, and preventing discrimination. [2]\n- **Consideration of the values and preferences of people affected by the recommendations.** [2]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 1,
+        "reason": "The answer includes both safeguards specified in the reference—conflict-of-interest protections and active inclusion of at-risk and marginalized populations—with support from retrieved context [1]. It adds related equity and human-rights considerations that are also supported by the context."
+      }
+    },
+    {
+      "id": "who-033",
+      "answerability": "answerable",
+      "sources": [
+        "who"
+      ],
+      "topics": [
+        "obesity"
+      ],
+      "retrieved_ids": [
+        "obesity_who_text_24",
+        "obesity_who_text_22",
+        "obesity_who_table_32",
+        "obesity_who_text_26",
+        "obesity_who_text_2"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 0.0,
+        "known_gold_precision_at_5": 0.0,
+        "mrr_at_5": 0.0,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "The provided excerpts do not list a separate set of **social-protection goals**. They do describe related equity and inclusion aims:\n\n- Promote **equity and human rights in health care**. [1]\n- Reduce or prevent **social and health inequities** through recommendations. [1]\n- Promote **gender equality** and prevent discrimination on any grounds. [1]\n- Adapt services for children and adolescents with obesity who have **special needs or disabilities**. [1]\n- Account for gender- and sex-specific considerations and the values and preferences of people affected by the recommendations. [1]\n\nSpecific social-protection targets or goals are not provided in the supplied excerpts.",
+      "judgment": {
+        "reference_agreement": 0,
+        "faithfulness": 1,
+        "relevance": 0,
+        "citation_support": 0.5,
+        "reason": "The answer does not state the referenced goals—facilitating access to healthy diets, sustainability, and socioeconomic equity—and instead claims they are absent. Its listed claims are supported by citation [1], but that citation does not support the answer to the specific question."
+      }
+    },
+    {
+      "id": "who-034",
+      "answerability": "answerable",
+      "sources": [
+        "who"
+      ],
+      "topics": [
+        "pneumonia"
+      ],
+      "retrieved_ids": [
+        "pneumonia_who_text_7",
+        "pneumonia_who_text_47",
+        "pneumonia_who_text_0",
+        "pneumonia_who_text_10",
+        "pneumonia_who_text_11"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 1.0,
+        "known_gold_precision_at_5": 0.2,
+        "mrr_at_5": 0.25,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "WHO’s revised classification uses these simple clinical signs:\n\n- **Fast breathing**\n- **Chest indrawing**\n- **General danger signs**, including inability to drink, persistent vomiting, convulsions, lethargy or unconsciousness, stridor in a calm child, or severe malnutrition. [4]\n\nIn the revised system, **pneumonia** is defined by fast breathing and/or chest indrawing, while **severe pneumonia** involves any general danger sign. [1][2]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 0.5,
+        "reason": "The answer correctly identifies all three signs and accurately describes the revised categories, supported by retrieved context [1] and [2]. However, the detailed list of danger signs is cited only to [4], whose retrieved excerpt does not contain that list, so citation support is mixed."
+      }
+    },
+    {
+      "id": "who-035",
+      "answerability": "answerable",
+      "sources": [
+        "who"
+      ],
+      "topics": [
+        "pneumonia"
+      ],
+      "retrieved_ids": [
+        "pneumonia_who_text_6",
+        "pneumonia_who_text_45",
+        "pneumonia_who_text_0",
+        "pneumonia_who_text_38",
+        "pneumonia_who_text_7"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 0.0,
+        "known_gold_precision_at_5": 0.0,
+        "mrr_at_5": 0.0,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "The two consultations covered:\n\n1. **HIV-infected and HIV-exposed infants and children** [1]  \n2. **Infants and children not affected by HIV** [1]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 1,
+        "reason": "The answer identifies both consultation populations accurately and directly, matching the reference and retrieved WHO context. Citation [1] appropriately supports both claims."
+      }
+    },
+    {
+      "id": "who-036",
+      "answerability": "answerable",
+      "sources": [
+        "who"
+      ],
+      "topics": [
+        "stroke"
+      ],
+      "retrieved_ids": [
+        "coronary artery disease+heart failure+hyperlipidemia+stroke_who_text_35",
+        "coronary artery disease+heart failure+hyperlipidemia+stroke_who_text_37",
+        "coronary artery disease+heart failure+hyperlipidemia+stroke_who_text_28",
+        "coronary artery disease+heart failure+hyperlipidemia+stroke_who_text_29",
+        "coronary artery disease+heart failure+hyperlipidemia+stroke_who_text_43"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 0.0,
+        "known_gold_precision_at_5": 0.0,
+        "mrr_at_5": 0.0,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "The WHO says the accompanying risk charts enable health professionals to **match the intensity of risk-factor management to a person’s likelihood of experiencing cardiovascular disease events**. They can also help explain the likely impact of interventions on an individual’s risk, motivate behavioral change, and focus limited clinical time on people most likely to benefit. [2]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 1,
+        "reason": "The answer accurately explains that the charts enable treatment intensity to be matched to absolute cardiovascular risk and appropriately includes the additional uses stated in retrieved context [2]."
+      }
+    },
+    {
+      "id": "who-037",
+      "answerability": "answerable",
+      "sources": [
+        "who"
+      ],
+      "topics": [
+        "tuberculosis"
+      ],
+      "retrieved_ids": [
+        "tuberculosis_who_text_8",
+        "42459882_pubmed_0",
+        "tuberculosis_who_text_11",
+        "42457291_pubmed_0",
+        "42478851_pubmed_0"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 1.0,
+        "known_gold_precision_at_5": 0.2,
+        "mrr_at_5": 1.0,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "The WHO defines **pre-XDR-TB** as tuberculosis caused by *Mycobacterium tuberculosis* strains that meet the definition of **MDR/RR-TB** and are also resistant to **any fluoroquinolone**. [1]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 1,
+        "reason": "The answer accurately reproduces the WHO definition, including MDR/RR-TB criteria and resistance to any fluoroquinolone. Its material claims are directly supported by retrieved source [1], which is appropriately cited."
+      }
+    },
+    {
+      "id": "who-038",
+      "answerability": "answerable",
+      "sources": [
+        "who"
+      ],
+      "topics": [
+        "tuberculosis"
+      ],
+      "retrieved_ids": [
+        "tuberculosis_who_table_125",
+        "tuberculosis_who_text_14",
+        "tuberculosis_who_text_110",
+        "tuberculosis_who_text_98",
+        "tuberculosis_who_text_109"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 0.0,
+        "known_gold_precision_at_5": 0.0,
+        "mrr_at_5": 0.0,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "The provided WHO excerpts do not explain the general distinction between **strong** and **conditional** recommendations in the tuberculosis treatment module. They only show that both types are used and may be paired with different levels of certainty of evidence—for example, community-based treatment support is a **conditional recommendation** with moderate-certainty evidence, whereas a four-drug regimen for childhood tuberculous meningitis is a **strong recommendation** with low-certainty evidence. [1][5]\n\nTherefore, the basis for distinguishing “strong” from “conditional” recommendations is **not provided in the available context**.",
+      "judgment": {
+        "reference_agreement": 0,
+        "faithfulness": 1,
+        "relevance": 0.5,
+        "citation_support": 1,
+        "reason": "The answer accurately states that the supplied retrieved excerpts do not provide the general distinction and supports its examples with citations, but it fails to provide the distinction given in the reference: strong means confidence that desirable effects outweigh undesirable effects, while conditional means they probably do."
+      }
+    },
+    {
+      "id": "who-039",
+      "answerability": "answerable",
+      "sources": [
+        "who"
+      ],
+      "topics": [
+        "typhoid"
+      ],
+      "retrieved_ids": [
+        "typhoid_who_text_0",
+        "typhoid_who_text_18",
+        "typhoid_who_text_37",
+        "typhoid_who_table_91",
+        "typhoid_who_text_35"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 1.0,
+        "known_gold_precision_at_5": 0.2,
+        "mrr_at_5": 0.5,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "Blood culture is the mainstay of typhoid fever diagnosis; an antibody response is only suggestive, not definitive. [2]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 1,
+        "reason": "The answer directly identifies blood culture and correctly contrasts it with a merely suggestive antibody response. Citation [2] explicitly supports both claims."
+      }
+    },
+    {
+      "id": "who-040",
+      "answerability": "answerable",
+      "sources": [
+        "who"
+      ],
+      "topics": [
+        "typhoid"
+      ],
+      "retrieved_ids": [
+        "typhoid_who_text_17",
+        "typhoid_who_text_18",
+        "typhoid_who_text_0",
+        "typhoid_who_text_8",
+        "typhoid_who_text_16"
+      ],
+      "invalid_citation_indices": [],
+      "metrics": {
+        "gold_group_recall_at_5": 1.0,
+        "known_gold_precision_at_5": 0.2,
+        "mrr_at_5": 0.25,
+        "citation_index_validity": 1.0,
+        "answerable_citation_presence": 1.0
+      },
+      "answer": "After ingestion in contaminated food or water, typhoid organisms pass through the pylorus and reach the small intestine. [4]",
+      "judgment": {
+        "reference_agreement": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "citation_support": 0.5,
+        "reason": "The answer exactly matches the reference and is directly responsive. Its factual claim is supported by retrieved context [4], but the citation number is presented without explicitly identifying the cited source; under the criterion, citation support is therefore partial."
+      }
+    }
+  ],
+  "completed_cases": 120,
+  "planned_cases": 120,
+  "complete": true,
+  "answer_judge": {
+    "model": "gpt-5.6-luna",
+    "same_model_as_generator": true,
+    "metrics": {
+      "reference_agreement": {
+        "mean": 0.9375,
+        "count": 120
+      },
+      "faithfulness": {
+        "mean": 0.9958333333333333,
+        "count": 120
+      },
+      "relevance": {
+        "mean": 0.9458333333333333,
+        "count": 120
+      },
+      "citation_support": {
+        "mean": 0.9333333333333333,
+        "count": 120
+      }
+    },
+    "by_source": {
+      "openfda": {
+        "reference_agreement": {
+          "mean": 0.9875,
+          "count": 40
+        },
+        "faithfulness": {
+          "mean": 1.0,
+          "count": 40
+        },
+        "relevance": {
+          "mean": 0.9875,
+          "count": 40
+        },
+        "citation_support": {
+          "mean": 0.9875,
+          "count": 40
+        }
+      },
+      "pubmed": {
+        "reference_agreement": {
+          "mean": 0.975,
+          "count": 40
+        },
+        "faithfulness": {
+          "mean": 1.0,
+          "count": 40
+        },
+        "relevance": {
+          "mean": 0.975,
+          "count": 40
+        },
+        "citation_support": {
+          "mean": 0.9875,
+          "count": 40
+        }
+      },
+      "who": {
+        "reference_agreement": {
+          "mean": 0.85,
+          "count": 40
+        },
+        "faithfulness": {
+          "mean": 0.9875,
+          "count": 40
+        },
+        "relevance": {
+          "mean": 0.875,
+          "count": 40
+        },
+        "citation_support": {
+          "mean": 0.825,
+          "count": 40
+        }
+      }
+    },
+    "note": "Same-model self-evaluation with potential shared bias; Ordinal LLM-judge rubric estimates, not RAGAS or clinical validation"
+  },
+  "completed_at_utc": "2026-12-20T15:05:06.494286+00:00",
+  "cost_accounting": {
+    "estimated_api_usd_with_margin_and_failed_request_reservations": 0.17988952499999997,
+    "usage_confirmed_by_api": {
+      "text-embedding-3-small": {
+        "input_tokens": 2621,
+        "output_tokens": 0,
+        "calls": 121
+      },
+      "gpt-5.6-luna": {
+        "input_tokens": 502228,
+        "output_tokens": 16828,
+        "calls": 242
+      }
+    },
+    "failed_attempts": [
+      {
+        "judge_model": "gpt-5.4-mini",
+        "error": "PermissionDeniedError",
+        "api_cost_with_margin": 0.014628124999999999
+      },
+      {
+        "judge_model": "gpt-5.6-terra",
+        "error": "judge_access_preflight: PermissionDeniedError",
+        "api_cost_with_margin": 0.01509
+      }
+    ],
+    "note": "Conservative estimate, not actual invoice; Modal compute and other provider charges excluded."
+  },
+  "review": {
+    "exact_gold_miss_count": 16,
+    "misses_with_reference_supported_by_alternative_cited_local_chunk": [
+      "openfda-007",
+      "openfda-008",
+      "who-001",
+      "who-018",
+      "who-026",
+      "who-029",
+      "who-030",
+      "who-035",
+      "who-036"
+    ],
+    "zero_reference_agreement_case_ids": [
+      "pubmed-005",
+      "who-004",
+      "who-007",
+      "who-010",
+      "who-013",
+      "who-033",
+      "who-038"
+    ],
+    "partial_reference_agreement_case_ids": [
+      "openfda-020"
+    ],
+    "note": "Assistant spot review of the nine full-reference-score exact gold misses against saved local curated excerpts; no benchmark labels or judge scores changed. For who-030, cited chunk 5 exists and supports the main reference facts, despite the judge rationale saying it was absent. Not an exhaustive claim-support or clinical review."
+  }
+}

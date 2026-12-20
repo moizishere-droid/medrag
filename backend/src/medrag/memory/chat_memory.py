@@ -48,6 +48,7 @@ from medrag.generation.generation import (
     format_graph_facts,
 )
 from medrag.retrieval.reranking import search_with_reranking
+from medrag.retrieval.evidence_parallel import collect_evidence
 from medrag.memory.db import transaction
 from medrag.memory.session_titles import title_from_query
 from medrag.generation.language import language_instruction, complete_in_query_language, detect_query_language, reasoning_options
@@ -176,8 +177,17 @@ def build_message_history(conn: PGConnection, session_id: str, bounded_turns: in
     """Load recent messages formatted for an OpenAI chat call, bounded
     to the last N turns. Citations are stripped - the model only needs
     the conversational text."""
-    messages = get_session_history(conn, session_id, limit=bounded_turns * 2)
-    return [{"role": m["role"], "content": m["content"]} for m in messages]
+    # The model never uses persisted citations, timestamps or identifiers.
+    # Select only the two fields it needs and preserve the exact original order.
+    with conn.cursor(cursor_factory=RealDictCursor) as cur:
+        cur.execute("""
+            SELECT role, content FROM (
+                SELECT role, content, created_at, message_sequence
+                FROM messages WHERE session_id = %s
+                ORDER BY created_at DESC, message_sequence DESC LIMIT %s
+            ) sub ORDER BY created_at ASC, message_sequence ASC
+        """, (session_id, bounded_turns * 2))
+        return [dict(row) for row in cur.fetchall()]
 
 def list_sessions(conn, user_id=None) -> list[dict]:
     """Return all sessions, most recently updated first."""
@@ -201,11 +211,14 @@ def reformulate_query(
     session_id: str,
     query: str,
     model: str = DEFAULT_GENERATION_MODEL,
+    *,
+    history_messages: Optional[List[dict]] = None,
 ) -> str:
     """Rewrite a follow-up question into a standalone query using
     conversation history, so retrieval and knowledge-graph drug
     detection have meaningful content to work with."""
-    history_messages = build_message_history(conn, session_id, bounded_turns=4)
+    if history_messages is None:
+        history_messages = build_message_history(conn, session_id, bounded_turns=4)
     explicit_topic = any(re.search(r"(?<!\w)" + re.escape(topic) + r"(?!\w)", query, re.I) for topic in TOPICS)
     contextual = re.search(r"\b(it|its|they|them|their|this|that|these|those|previous|above|same|discussed|also)\b", query, re.I)
     standalone = bool(explicit_topic and not contextual and re.match(r"\s*(what (is|are)|explain|describe|define)\b", query, re.I))
@@ -221,6 +234,21 @@ def reformulate_query(
         **reasoning_options(model, rewrite=True),
     )
     return response.choices[0].message.content.strip()
+
+
+def graph_context_for_query(neo4j_driver, retrieval_query):
+    """Read graph evidence independently of Qdrant retrieval.
+
+    No PostgreSQL connection or per-request database cursor crosses threads.
+    The graph remains subordinate to numbered source context in the prompt.
+    """
+    if neo4j_driver is None:
+        return ""
+    known_drug_names = get_all_known_drug_names(neo4j_driver)
+    mentioned_drug = find_mentioned_drug(retrieval_query, known_drug_names)
+    if mentioned_drug:
+        return format_graph_facts(get_graph_facts_for_drug_curated(neo4j_driver, mentioned_drug))
+    return ""
 
 
 def generate_answer_with_memory(
@@ -245,26 +273,27 @@ def generate_answer_with_memory(
     started = perf_counter()
     if on_event is not None:
         on_event({"type": "status", "message": "Searching your sources…"})
-    retrieval_query = reformulate_query(conn, openai_client, session_id, query, model=model)
+    # One database read produces both exactly the original 4-turn rewrite
+    # window and the configured generation-history window.
+    history_snapshot = build_message_history(conn, session_id, bounded_turns=max(4, bounded_turns))
+    history_messages = history_snapshot[-bounded_turns * 2:] if bounded_turns else []
+    history_loaded = perf_counter()
+    retrieval_query = reformulate_query(conn, openai_client, session_id, query, model=model,
+                                        history_messages=history_snapshot[-8:])
     reformulated = perf_counter()
 
-    results = search_with_reranking(
-        qdrant_client, retrieval_query,
-        candidate_pool_size=20, top_n=5, user_id=user_id,
-    )
+    def retrieve():
+        return search_with_reranking(
+            qdrant_client, retrieval_query,
+            candidate_pool_size=20, top_n=5, user_id=user_id,
+        )
+    # Both evidence paths depend on the same rewrite, not on each other.
+    results, graph_section, retrieval_seconds, graph_seconds = collect_evidence(
+        retrieve, (lambda: graph_context_for_query(neo4j_driver, retrieval_query)) if neo4j_driver is not None else None)
     context = format_context(results)
     retrieved = perf_counter()
 
-    graph_section = ""
-    if neo4j_driver is not None:
-        known_drug_names = get_all_known_drug_names(neo4j_driver)
-        mentioned_drug = find_mentioned_drug(retrieval_query, known_drug_names)
-        if mentioned_drug:
-            facts = get_graph_facts_for_drug_curated(neo4j_driver, mentioned_drug)
-            graph_section = format_graph_facts(facts)
-
     system_prompt = SYSTEM_PROMPT_TEMPLATE.format(context=context, graph_section=graph_section) + language_instruction(query)
-    history_messages = build_message_history(conn, session_id, bounded_turns=bounded_turns)
 
     messages = (
         [{"role": "system", "content": system_prompt}]
@@ -279,8 +308,8 @@ def generate_answer_with_memory(
                                        **({"on_event": on_event} if on_event is not None else {}))
     generated = perf_counter()
     logger.info(
-        "Chat pipeline seconds: reformulation=%.3f retrieval=%.3f graph_history=%.3f generation=%.3f",
-        reformulated - started, retrieved - reformulated,
+        "Chat pipeline seconds: history=%.3f reformulation=%.3f retrieval=%.3f graph=%.3f evidence_wall=%.3f prompt=%.3f generation=%.3f",
+        history_loaded - started, reformulated - history_loaded, retrieval_seconds, graph_seconds, retrieved - reformulated,
         prepared - retrieved, generated - prepared,
     )
 

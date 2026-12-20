@@ -14,14 +14,16 @@ window.addEventListener("message", async event => {
   if (!args || typeof args.nonce !== "string" || !args.nonce || args.nonce.length > 128 || args.nonce === lastNonce) return;
   lastNonce = args.nonce;
   try {
-    if (!["login", "register", "logout"].includes(args.action)) throw new Error("Invalid action");
+    if (!["login", "register", "resend", "logout"].includes(args.action)) throw new Error("Invalid action");
     const api = new URL(args.api_url);
     const local = ["localhost", "127.0.0.1", "[::1]"].includes(api.hostname);
     if ((api.protocol !== "https:" && !(local && api.protocol === "http:")) || api.username || api.password || api.search || api.hash)
       throw new Error("Invalid API address");
     if (args.action !== "logout" && (!args.credentials || typeof args.credentials.username !== "string" ||
-        typeof args.credentials.password !== "string" || args.credentials.username.length > 64 || args.credentials.password.length > 128))
+        typeof args.credentials.password !== "string" || args.credentials.username.length > (args.action === "register" ? 64 : 254) || args.credentials.password.length > 128))
       throw new Error("Invalid credentials");
+    if (args.action === "register" && (typeof args.credentials.email !== "string" || args.credentials.email.length > 254))
+      throw new Error("Invalid email");
     const result = await fetch(api.href.replace(/\/$/, "") + "/auth/" + args.action, {
       method: "POST", credentials: "include",
       headers: {"Content-Type": "application/json"},
@@ -29,11 +31,16 @@ window.addEventListener("message", async event => {
     });
     const data = await result.json();
     if (!result.ok) {
-      const error = typeof data.detail === "string" ? data.detail : "Use a valid username and a password of 12–128 characters.";
+      const error = typeof data.detail === "string" ? data.detail : "Use a valid username/email and a password of 12-128 characters.";
       send("streamlit:setComponentValue", {value: {error}, dataType: "json"});
       return;
     }
-    // The API also sets the HttpOnly session cookie for future page loads.
+    if (args.action === "register" || args.action === "resend") {
+      if (data.status !== "verification_required") throw new Error("Invalid verification response");
+      send("streamlit:setComponentValue", {value: {ok: true, verification_required: true}, dataType: "json"});
+      return;
+    }
+    // Login also sets the HttpOnly session cookie for future page loads.
     // Hand the token only to the trusted Streamlit parent for this existing
     // connection, whose initial cookie snapshot predates this sign-in.
     if (args.action !== "logout" && (typeof data.access_token !== "string" ||

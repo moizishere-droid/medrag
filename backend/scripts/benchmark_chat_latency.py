@@ -17,6 +17,8 @@ sys.path.insert(0, str(ROOT / 'backend'))
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--live', action='store_true', help='Allow paid embedding and generation requests')
+    parser.add_argument('--output', type=Path, default=ROOT / 'docs/performance_benchmark_candidate.json',
+                        help='Write a new benchmark file; historical baseline remains unchanged.')
     args = parser.parse_args()
     if not args.live:
         parser.error('This benchmark calls paid APIs. Pass --live to opt in.')
@@ -69,21 +71,34 @@ def main():
             sid = cm.create_session(conn, title='Latency benchmark')
             sessions.append(sid)
             started = perf_counter()
+            first_text = []
+            final_draft_first_text = []
+            def observe(event):
+                if event["type"] == "reset":
+                    final_draft_first_text.clear()
+                elif event["type"] == "delta" and event.get("text", "").strip():
+                    if not first_text:
+                        first_text.append(perf_counter() - started)
+                    if not final_draft_first_text:
+                        final_draft_first_text.append(perf_counter() - started)
             answer, results, _ = cm.generate_answer_with_memory(
-                query, sid, conn, qdrant, client, neo4j_driver=driver, user_id=sid)
+                query, sid, conn, qdrant, client, neo4j_driver=driver, user_id=sid, on_event=observe)
             row = {'backend': settings.rerank_backend, 'model': DEFAULT_GENERATION_MODEL,
                    'reasoning_effort': settings.generation_reasoning_effort,
+                   'rerank_threads': settings.rerank_threads,
                    'query': query, 'seconds': round(perf_counter() - started, 3),
+                   'first_text_seconds': round(first_text[0], 3) if first_text else None,
+                   'final_draft_first_text_seconds': round(final_draft_first_text[0], 3) if final_draft_first_text else None,
                    'stages': handler.latest,
                    'retrieval_stages': list(handler.retrieval),
                    'top_chunks': [r['payload']['chunk_id'] for r in results],
                    'answer_characters': len(answer)}
             rows.append(row)
             print(json.dumps(row), flush=True)
-        output = {'measurement': 'warm direct pipeline; excludes startup, HTTP and browser',
+        output = {'measurement': 'warm direct streaming pipeline; excludes startup, HTTP and browser',
                   'samples': rows, 'maximum_seconds': max(row['seconds'] for row in rows),
                   'all_samples_within_four_seconds': all(row['seconds'] <= 4 for row in rows)}
-        (ROOT / 'docs/performance_benchmark.json').write_text(json.dumps(output, indent=2), encoding='utf-8')
+        args.output.write_text(json.dumps(output, indent=2), encoding='utf-8')
     finally:
         logger.removeHandler(handler)
         logger.setLevel(previous_level)

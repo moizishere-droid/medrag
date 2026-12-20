@@ -28,3 +28,10 @@
 
 # Exclude completed hosting credentials from every image stage.
 **/*.env
+
+# Local database state must never enter a Docker image/build context, including
+# nested database directories beneath the otherwise allowed backend tree.
+**/postgres_data
+**/postgres_data/**
+**/neo4j_data
+**/neo4j_data/**

@@ -45,6 +45,7 @@ from qdrant_client.http import models as qmodels
 from config.settings import settings
 from medrag.generation.limits import EMBEDDING_TIMEOUT_SECONDS
 from medrag.embeddings.qdrant_client import TEXT_COLLECTION, DENSE_VECTOR_NAME, SPARSE_VECTOR_NAME
+from medrag.retrieval.query_cache import ExactEmbeddingCache
 
 logger = logging.getLogger("medrag.retrieval")
 
@@ -56,6 +57,7 @@ _openai_client = None
 _sparse_model_cache = None
 _client_lock = Lock()
 _sparse_lock = Lock()
+_embedding_cache = ExactEmbeddingCache()
 
 
 def get_openai_client() -> openai.OpenAI:
@@ -154,7 +156,12 @@ def hybrid_search(
 
     def dense_search():
         started = perf_counter()
-        dense_vec = embed_query_dense(query_text)
+        dense_vec = _embedding_cache.embed(
+            scope=None if full_corpus_evaluation else user_id,
+            model=DENSE_EMBEDDING_MODEL, query=query_text, compute=embed_query_dense,
+            capacity=settings.query_embedding_cache_size,
+            ttl=settings.query_embedding_cache_ttl_seconds,
+        )
         embedded = perf_counter()
         points = client.query_points(
             collection_name=TEXT_COLLECTION,

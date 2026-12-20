@@ -1,56 +1,98 @@
 # MedRAG
 
-**A multilingual medical knowledge assistant built with retrieval-augmented generation (RAG).**
+**Multilingual, evidence-grounded medical knowledge assistant using retrieval-augmented generation (RAG).**
 
-MedRAG searches PubMed research, OpenFDA drug labels and WHO guidelines, then answers questions with citations. Users can add PDFs to a private chat. This AI/ML portfolio project shows the journey from notebook experiments to a tested, Docker-packaged application deployed on Modal.
+MedRAG connects PubMed research, openFDA drug labels and WHO guidelines in a searchable conversation. It combines hybrid retrieval, cross-encoder reranking, knowledge-graph enrichment and streamed LLM answers with source citations. The project demonstrates an end-to-end AI/ML system, from data engineering and evaluation to a tested, containerized application deployed on Modal.
 
-**[Live Demo](https://moizishere-droid--medrag.modal.run/) · [GitHub](https://github.com/moizishere-droid/medrag) · [CI Checks](https://github.com/moizishere-droid/medrag/actions)**
+**[Live demo](https://moizishere-droid--medrag.modal.run/) | [GitHub](https://github.com/moizishere-droid/medrag) | [CI checks](https://github.com/moizishere-droid/medrag/actions) | [Documentation](docs/README.md) | [MIT License](LICENSE)**
 
-The demo is hosted on Modal, with Qdrant Cloud, Neo4j Aura and Neon PostgreSQL. After inactivity, startup can take longer; a loading page opens the chat when services are ready. Free-tier database pauses can temporarily interrupt availability.
-
-## Why MedRAG?
-
-Medical information is spread across papers, drug labels and guideline PDFs. MedRAG brings that evidence into one conversation and helps users find the original sources. It demonstrates retrieval, model integration, data engineering and application delivery in one project.
-
-**Educational demo:** answers may be wrong or incomplete. This is not a clinically validated service or a substitute for medical care.
+> Educational research demo. Answers may be incomplete or incorrect. MedRAG is not a clinically validated service or a substitute for medical care. The hosted demo can take longer to start after inactivity, and free-tier database pauses can interrupt availability.
 
 ## Features
 
-- **36 curated medical topics**, including diabetes, hypertension, asthma and dengue; coverage varies.
-- Dense embedding search and BM25 sparse search, followed by cross-encoder reranking.
-- Progressive streamed answers with source-search progress and final citations.
-- Drug–disease knowledge graph enrichment and conversation history.
-- Multilingual answers following the question's language, without a fixed six-language limit.
-- Citations and available WHO source tables and figures, alongside generated comparison tables. Original source excerpts keep their original language.
-- Sign-in, saved chats and private PDF evidence scoped to the chat where it was uploaded.
+- **Medical knowledge retrieval:** 36 curated topics across PubMed, openFDA and WHO. Combines dense embeddings and BM25 sparse retrieval using reciprocal rank fusion, followed by cross-encoder reranking (20 candidates to five evidence chunks).
+- **Grounded generation:** GPT-5.6 Luna produces progressive, cited answers and can acknowledge missing evidence. Neo4j adds drug-disease relationships when relevant.
+- **Multilingual conversations:** answers follow the current question's language, with saved chat history and contextual follow-up support.
+- **Source visualization:** original references, excerpts, available WHO tables and figures, and generated comparison tables.
+- **Private research workspace:** user-specific conversations and PDF uploads restricted to the chat where they were indexed.
+- **Verified authentication:** unique usernames and case-insensitive unique emails, email confirmation, username/email login and legacy account compatibility.
+- **Engineering and delivery:** Docker packaging, isolated integration tests, coverage gates, GitHub Actions CI/CD with opt-in Modal deployment, and a live hosted demo.
 
-Chat accepts text questions and PDFs. Image extraction and CLIP embeddings exist in the data pipeline; image-question chat is not implemented. Translations and generated medical wording still need review.
+Chat accepts text questions and PDFs. Image extraction and CLIP embeddings are implemented in the data pipeline, but image-question answering is not implemented.
 
 ## Architecture
 
 ```mermaid
 flowchart LR
-    Sources[PubMed / OpenFDA / WHO] --> Prep[Process, chunk and embed]
-    Prep --> Q[(Qdrant: dense + sparse search)]
-    Prep --> G[(Neo4j: drug–disease graph)]
-    User[Streamlit chat] --> API[FastAPI]
-    API --> Search[Hybrid search + reranking]
+    Sources[PubMed / openFDA / WHO] --> Prep[Ingest, chunk and embed]
+    Prep --> Q[(Qdrant: dense + sparse)]
+    Prep --> G[(Neo4j: knowledge graph)]
+    User[Streamlit workspace] --> API[FastAPI]
+    API --> Search[Hybrid search + RRF]
     Q --> Search
-    Search --> Answer[OpenAI answer + citations]
+    Search --> Rank[Cross-encoder: top 5]
+    Rank --> Answer[GPT-5.6 Luna + citations]
     G --> Answer
     Answer --> User
-    API <--> DB[(PostgreSQL: accounts + chats)]
-    API --> PDF[Private chat PDF indexing]
+    API <--> DB[(PostgreSQL: users + chats)]
+    API --> PDF[Chat-scoped PDF indexing]
     PDF --> Q
 ```
 
-**Stack:** Python, FastAPI, Streamlit, OpenAI API, Qdrant, Neo4j, PostgreSQL, ONNX Runtime, Docker, GitHub Actions and Modal.
+| Layer | Technology |
+| --- | --- |
+| Ingestion and processing | Python, PubMed/openFDA/WHO source processing, spaCy and scispaCy |
+| Retrieval | Qdrant, `text-embedding-3-small`, BM25, RRF (k=60) |
+| Reranking | `cross-encoder/ms-marco-MiniLM-L-6-v2`, FP32 ONNX Runtime |
+| Generation | GPT-5.6 Luna, streamed cited responses, Neo4j graph enrichment |
+| Application | FastAPI, Streamlit, PostgreSQL, SMTP email verification |
+| Infrastructure | Docker, GitHub Actions, Modal, Qdrant Cloud, Neo4j Aura, Neon PostgreSQL |
 
-## Run with Docker
+## Evaluation and verification
 
-Install Docker Desktop with Linux containers, or Docker Engine with Compose. You need your own OpenAI API key and internet access for the first build/model downloads. API usage may incur charges.
+### RAG quality (20 December 2026)
 
-In PowerShell:
+The hosted direct-pipeline benchmark evaluated **120 source-linked questions**: 40 each from PubMed, openFDA and WHO, spanning 36 topics. It used the deployed retrieval settings and production generation model, with curated evidence only.
+
+| Source | Gold recall@5 | Reference agreement | Faithfulness | Relevance | Citation support |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| PubMed | 97.50% | 97.50% | 100% | 97.50% | 98.75% |
+| openFDA | 95.00% | 98.75% | 100% | 98.75% | 98.75% |
+| WHO | 67.50% | 85.00% | 98.75% | 87.50% | 82.50% |
+| **Overall** | **86.67%** | **93.75%** | **99.58%** | **94.58%** | **93.33%** |
+
+Retrieval achieved **0.751 MRR@5** and **100% citation-index validity and presence**. The judge awarded full reference-agreement credit to 112 answers, partial credit to one, and zero to seven. Six of the seven came from WHO. Nine of the 16 exact-gold retrieval misses had alternative cited evidence supporting the reference answer in a local source spot review.
+
+**Interpretation:** gold recall tracks annotated chunks, not exhaustive evidence coverage. Citation-index validity does not establish claim support. Answer-quality figures are same-model LLM-judge means (0/0.5/1 rubric), not independently verified clinical accuracy or RAGAS scores. Historical RAGAS results use a different generation model.
+
+[Evaluation methodology and failure analysis](docs/evaluation/quality_evaluation.md) | [Benchmark dataset](data/eval/quality_benchmark_v1.json) | [All 120 per-case results](data/eval/quality_results_v1.json)
+
+### Hosted response time (20 December 2026)
+
+| Browser sample | First generated text observed | Complete response observed |
+| --- | ---: | ---: |
+| Type 2 diabetes (new conversation) | 11.23 s | 14.83 s |
+| Hypertension (existing conversation) | 5.10 s | 9.43 s |
+| Metformin (existing conversation) | 5.58 s | 8.39 s |
+
+The warm samples began in approximately five to six seconds. The one-to-two-second first-text target remains unmet. These are three browser observations, not exact server TTFT, controlled before/after results or latency percentiles. See the [latency report](docs/performance/latency_optimization.md) and [earlier performance measurements](docs/performance/performance_report.md).
+
+### Software testing and deployment
+
+| Release check | Verified result |
+| --- | --- |
+| Unit/API/interface and evaluation tests | 429 passed in Docker; six additional budget-control tests passed separately |
+| Isolated database and startup integration tests | 62 passed |
+| Browser authentication-script tests | 10 passed |
+| Earlier combined Python coverage run | 90.51% (85% CI gate) |
+| Hosted authentication smoke test | Real verification email, pre-confirmation login denial, verified username/email login, chat restoration and sign-out |
+| Hosted dependencies | Qdrant, Neo4j and PostgreSQL reported healthy |
+
+The latest manual live deployment was verified on 20 December 2026. The combined coverage figure precedes the six additional budgeted-evaluation tests; the final GitHub CI run must verify the revision after push. GitHub Actions runs offline dataset validation, tests, container builds and packaged startup checks. An opt-in CD job deploys the tested `main` commit to the existing Modal app after CI succeeds and runs read-only hosted health checks. It remains disabled until the deployment secrets and `ENABLE_MODAL_DEPLOY` variable are configured; the first automated run is pending. See the [CI/CD setup and safeguards](docs/deployment/continuous_deployment.md).
+
+## Run locally with Docker
+
+Prerequisites: Docker Desktop with Linux containers (or Docker Engine with Compose), an OpenAI API key and internet access for the first build/model downloads. API requests may incur charges.
 
 ```powershell
 git clone https://github.com/moizishere-droid/medrag.git
@@ -59,87 +101,66 @@ Copy-Item deploy/local.env.example deploy/local.env
 notepad deploy/local.env
 ```
 
-Fill your API key, contact email and two different database passwords (20+ characters recommended). Keep this file private. Then run:
+Set `OPENAI_API_KEY`, `PUBMED_EMAIL`, and different strong passwords for PostgreSQL and Neo4j. Configure the SMTP sender settings in `deploy/local.env` if you want to register a new account; see [email confirmation setup](docs/security/email_confirmation.md). Without SMTP, new registrations fail closed. Keep completed credentials private and do not overwrite an existing configuration.
 
 ```powershell
 docker compose --env-file deploy/local.env -f deploy/compose.local.yml up -d --build
 ```
 
-Open **[http://localhost:8501](http://localhost:8501)**. API docs: **[http://localhost:8501/api/docs](http://localhost:8501/api/docs)**.
-
-Docker starts the API, UI and databases, and initializes the curated corpus from the repository's saved chunks, embeddings and prepared graph. First startup can take several minutes. Later starts reuse persistent data and model caches. If port 8501 is occupied, set `MEDRAG_LOCAL_PORT=8503` in `deploy/local.env` and open `http://localhost:8503`.
+Open **[http://localhost:8501](http://localhost:8501)**. API documentation: **[http://localhost:8501/api/docs](http://localhost:8501/api/docs)**. Docker initializes the curated corpus using saved chunks, embeddings and graph artifacts. First startup can take several minutes; later starts reuse persistent data and model caches. If port 8501 is occupied, set `MEDRAG_LOCAL_PORT=8503` and open `http://localhost:8503` instead.
 
 ```powershell
 # Check status and startup progress
 docker compose --env-file deploy/local.env -f deploy/compose.local.yml ps -a
 docker compose --env-file deploy/local.env -f deploy/compose.local.yml logs --tail=100 bootstrap api ui proxy
 
-# Stop while retaining data
+# Stop without deleting persistent data
 docker compose --env-file deploy/local.env -f deploy/compose.local.yml down
 ```
 
-Do not add `-v` unless you intend to delete this stack's data. Images are built locally from source; published registry images are not yet verified. Root `docker-compose.yml` starts only development databases.
+Do not add `-v` unless you intend to delete the stack's persistent volumes. The root `docker-compose.yml` starts development databases only.
 
-Details: [Docker quickstart](deploy/README.local.md) · [manual development](deploy/README.development.md) · [public HTTPS hosting](deploy/README.md).
+[Docker quickstart](deploy/README.local.md) | [Manual development](deploy/README.development.md) | [Portable HTTPS hosting](deploy/README.md) | [Modal deployment guide](deploy/README.modal.md)
 
-## Repository guide
+## Repository structure
 
-| Folder | Purpose |
-|---|---|
-| `backend/` | Retrieval, generation, API, ingestion and storage |
-| `frontend/` | Streamlit interface |
-| `data/` | Prepared corpus and source assets |
-| `notebooks/` | Experiments before source implementation |
-| `tests/` | Unit, API, frontend and integration checks |
-| `deploy/` | Docker packaging and verification tools |
-| `docs/` | Phase reports, decisions and evidence |
-| `.github/` | CI checks and image release workflow |
+```text
+medrag/
+├── backend/      API, retrieval, generation, ingestion and storage
+├── frontend/     Streamlit interface and authentication bridge
+├── data/         Curated corpus, saved embeddings, graph and evaluation
+├── notebooks/    Experiments and development research
+├── tests/        Unit, API, frontend and integration tests
+├── deploy/       Docker, Modal and deployment verification
+├── docs/         Organized technical documentation and phase reports
+└── .github/      GitHub Actions CI/CD
+```
 
-## Project phases
+## Documentation
 
-| Phases | Reports |
-|---|---|
-| 00-01: architecture/environment | [00](docs/phase00_report.md), [01](docs/phase01_report.md) |
-| 02-04: source ingestion/WHO processing | [02](docs/phase02_report.md), [03](docs/phase03_report.md), [04](docs/phase04_report.md) |
-| 05-07: chunking/text/image embeddings | [05](docs/phase05_report.md), [06](docs/phase06_report.md), [07](docs/phase07_report.md) |
-| 08-11: storage/sparse/hybrid/reranking | [08](docs/phase08_report.md), [09](docs/phase09_report.md), [10](docs/phase10_report.md), [11](docs/phase11_report.md) |
-| 12-13: entities/knowledge graph | [12](docs/phase12_report.md), [13](docs/phase13_report.md) |
-| 14-17: generation/citations/memory/evaluation | [14](docs/phase14_report.md), [15](docs/phase15_report.md), [16](docs/phase16_report.md), [17](docs/phase17_report.md) |
-| 18-20: API/uploads/frontend | [18](docs/phase18_report.md), [19](docs/phase19_report.md), [20](docs/phase20_report.md) |
-| 21: testing/UI/performance | [21](docs/phase21_report.md), [UI follow-up](docs/phase21_report.md#ui-follow-up), [performance](docs/performance_report.md) |
-| 22: CI/release delivery | [22](docs/phase22_report.md) |
-| Cross-phase reviews | [Project audit](docs/phase21_report.md#project-audit), [deployment readiness](docs/deployment_preparation_report.md#historical-readiness) |
+All **23 development phase reports (00-22)** are preserved. The [complete documentation index](docs/README.md) links every report and explains the maintenance convention.
 
-Reports preserve historical snapshots. Current evidence: [deployment preparation](docs/deployment_preparation_report.md). Specific contracts: [retrieval isolation](docs/retrieval_isolation.md), [source visuals](docs/source_visuals.md), [performance](docs/performance_report.md).
+| Area | Key documents |
+| --- | --- |
+| Development history | [All 23 phase reports](docs/phases/) |
+| Deployment | [Preparation](docs/deployment/deployment_preparation_report.md), [hosted review](docs/deployment/hosted_review.md), [CI/CD](docs/deployment/continuous_deployment.md) |
+| Authentication and security | [Email confirmation](docs/security/email_confirmation.md), [retrieval isolation](docs/security/retrieval_isolation.md) |
+| Interface | [Frontend redesign](docs/interface/interface_redesign.md), [source visuals](docs/interface/source_visuals.md), [streaming](docs/interface/streaming.md) |
+| Performance | [Latency optimization](docs/performance/latency_optimization.md), [performance review](docs/performance/performance_report.md), [benchmark data](docs/performance/performance_benchmark.json) |
+| Evaluation | [120-question quality report](docs/evaluation/quality_evaluation.md), [results JSON](data/eval/quality_results_v1.json) |
+| Engineering review | [Project findings](docs/reviews/project_review.md), [historical audit inventory](docs/audit/inventory.json) |
 
-## Testing and deployment status
+Dated phase reports and audit artifacts preserve historical decisions, experiments and evidence; the current evaluation and verification sections summarize the latest measured results.
 
-The included GitHub Actions workflow runs tests, coverage checks, container builds and packaged startup checks. Modal deployment is a separate, manual action using the commands in its deployment guide. This checkout does not include a registry publication workflow.
+## Known limitations and future work
 
-The 5 November 2026 review passed **401 unit/API/interface tests, 57 isolated integration tests and 5 browser-script tests**, with **90.22% combined Python statement coverage**. Backend/frontend builds and local proxy/authentication checks passed. These are local checks of this checkout; GitHub CI must verify the revision after it is pushed. Software tests do not establish clinical accuracy.
-
-Current review: [findings and your verification checklist](docs/project_review.md) · [hosted user-flow review](docs/hosted_review.md) · [streaming behavior](docs/streaming.md). Warm direct-pipeline samples took **3.80-5.38 seconds**; a universal four-second response limit has not been demonstrated. See the [performance review](docs/performance_report.md) for measurement boundaries.
-
-Hosted streaming was verified on 6 November 2026: progressive text arrived before completion, final citations were saved, and refresh restored the conversation. One live sample delivered first text at 7.99 seconds and completed at 9.52 seconds; streaming does not remove retrieval latency.
-
-**Deployment:** the application is deployed on [Modal](https://moizishere-droid--medrag.modal.run/). Qdrant Cloud stores searchable evidence, Neo4j Aura stores graph relationships, and Neon PostgreSQL stores accounts and conversations. Docker remains available for local and portable setup; the Modal target uses its own image build.
-
-The hosted demo scales down during inactivity. A startup page checks readiness before opening the chat. Cloud database availability is separate from Modal startup: paused free-tier databases may require manual resumption. Deployment does not guarantee continuous availability or clinical accuracy.
-
-Setup details: [Modal deployment guide](deploy/README.modal.md).
-
-## Project links
-
-| Resource | Link |
-|---|---|
-| Repository | [GitHub](https://github.com/moizishere-droid/medrag) |
-| CI | [GitHub Actions](https://github.com/moizishere-droid/medrag/actions) |
-| Live demo | [Live Demo](https://moizishere-droid--medrag.modal.run/) |
+- WHO retrieval is weaker than PubMed and openFDA; improve guideline retrieval and annotation of alternative supporting chunks.
+- The one-to-two-second first-text latency target has not been demonstrated; run matched hosted stage-timing and load comparisons before changing resources.
+- Quality scores rely on a same-model judge and limited source review. Independent domain validation, multilingual and multi-turn evaluation, and expanded abstention checks remain future work.
+- The curated corpus is a saved snapshot, not a continuously refreshed medical knowledge base. Source freshness and clinical correctness are not established.
 
 ## Author and licensing
 
-**Abdul Moiz** · [GitHub](https://github.com/moizishere-droid)
+**Abdul Moiz** | [GitHub](https://github.com/moizishere-droid)
 
-A project code license has not been selected. Source documents, datasets and model weights retain their original terms and attribution.
-
-Source attribution does not replace permission: check each provider's terms before reusing or redistributing documents, datasets or model weights.
+The original MedRAG project code and associated project documentation are licensed under the [MIT License](LICENSE). Third-party source documents, datasets, figures, dependencies and model weights retain their original terms and attribution; the MIT license does not grant additional rights to those materials. Check the providers' terms before reusing or redistributing them.

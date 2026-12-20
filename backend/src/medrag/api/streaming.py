@@ -25,7 +25,7 @@ def chat_stream_response(request, work, public_error):
         while not cancelled.is_set():
             try:
                 queue.put(event, timeout=0.1)
-                if event["type"] == "delta" and not first_token:
+                if event["type"] == "delta" and event.get("text", "").strip() and not first_token:
                     first_token = True
                     logger.info("Chat stream first text ready in %.3f seconds", monotonic() - started)
                 return

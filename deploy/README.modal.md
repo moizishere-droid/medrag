@@ -54,6 +54,15 @@ Starter currently includes $30/month compute credit shared by apps in the worksp
 
 No GPU is requested. Model files are cached in a Modal Volume; these are caches, not chat storage. Persistent user data remains in the external databases. OpenAI and database-provider charges are separate. Keep usage within the available credits; this setup is not a guarantee of zero cost. No automatic background keepalive is configured.
 
+## GitHub Actions deployment (opt-in)
+
+After a successful manual deployment and one-time database provisioning,
+the CI/CD workflow can deploy the existing app after verified `main` pushes.
+Configure `MODAL_TOKEN_ID`, `MODAL_TOKEN_SECRET`, and the opt-in repository
+variable as described in the [CI/CD guide](../docs/deployment/continuous_deployment.md).
+The workflow never runs provisioning or paid quality evaluation and is disabled
+until enabled explicitly. The manual commands above remain available.
+
 ## Status
 
 Source/configuration can be verified locally. A real deployment, cloud corpus import, hosted cookie behavior and measured credit consumption require the cloud endpoints and Secret. Do not claim the demo is live until those checks pass.

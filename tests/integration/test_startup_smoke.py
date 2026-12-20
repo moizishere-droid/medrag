@@ -18,12 +18,21 @@ def test_real_startup_health_and_authenticated_session(pg_conn, monkeypatch):
     assert dbname == "medrag_chat_test"
     monkeypatch.setattr(settings, "postgres_db", dbname)
     monkeypatch.setattr(settings, "auth_required", True)
+    tokens = []
+    monkeypatch.setattr(main.email_verification, "configured", lambda settings: True)
+    monkeypatch.setattr(main.email_verification, "send_confirmation",
+                        lambda settings, email, token: tokens.append(token))
     with pg_conn.cursor() as cur:
         cur.execute("DELETE FROM request_limits")
     with TestClient(main.app) as client:
         assert client.get("/health").json()["status"] == "ok"
         assert client.get("/sessions").status_code == 401
-        response = client.post("/auth/register", json={"username": "smoke_" + uuid.uuid4().hex[:12], "password": "Long-test-password-123!"})
+        username = "smoke_" + uuid.uuid4().hex[:12]
+        password = "Long-test-password-123!"
+        response = client.post("/auth/register", json={"username": username, "email": username + "@example.com", "password": password})
+        assert response.status_code == 202
+        assert client.post("/auth/verify-email", json={"token": tokens[-1]}).status_code == 200
+        response = client.post("/auth/login", json={"username": username, "password": password})
         assert response.status_code == 200
         headers = {"Authorization": f"Bearer {response.json()['access_token']}"}
         created = client.post("/sessions", json={"title": "Startup smoke"}, headers=headers)

@@ -26,6 +26,7 @@ reference.
 
 import logging
 import re
+from threading import Lock
 from pathlib import Path
 from typing import List, Optional
 
@@ -64,6 +65,7 @@ Context:
 
 _known_drug_names_cache: Optional[List[str]] = None
 _known_drug_names_cache_driver = None
+_known_drug_names_lock = Lock()
 
 
 def format_context(results: List[dict], visual_catalog=None) -> str:
@@ -102,16 +104,17 @@ def get_all_known_drug_names(neo4j_driver: Driver, use_cache: bool = True) -> Li
     use_cache=False to force a fresh read (e.g. after re-running graph
     ingestion in the same process)."""
     global _known_drug_names_cache, _known_drug_names_cache_driver
-    if use_cache and _known_drug_names_cache is not None and _known_drug_names_cache_driver is neo4j_driver:
-        return _known_drug_names_cache
+    with _known_drug_names_lock:
+        if use_cache and _known_drug_names_cache is not None and _known_drug_names_cache_driver is neo4j_driver:
+            return _known_drug_names_cache
 
-    with neo4j_driver.session() as session:
-        result = session.run("MATCH (d:Drug) RETURN d.name AS name")
-        names = [record["name"] for record in result]
+        with neo4j_driver.session() as session:
+            result = session.run("MATCH (d:Drug) RETURN d.name AS name")
+            names = [record["name"] for record in result]
 
-    _known_drug_names_cache = names
-    _known_drug_names_cache_driver = neo4j_driver
-    return names
+        _known_drug_names_cache = names
+        _known_drug_names_cache_driver = neo4j_driver
+        return names
 
 
 def find_mentioned_drug(query: str, known_drug_names: List[str]) -> Optional[str]:

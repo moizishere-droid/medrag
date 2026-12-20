@@ -1,0 +1,2178 @@
+{
+  "version": "quality-benchmark-v1",
+  "created_date": "2026-12-20",
+  "review_status": "Locally source-linked answerable benchmark; excerpts verified against the saved curated corpus, reference answers authored from the excerpts, not independently clinician-validated or exhaustively relevance-judged. Source scope is the archived corpus, not current clinical guidance.",
+  "coverage_contract": {
+    "case_count": 120,
+    "answerable_count": 120,
+    "source_case_counts": {
+      "pubmed": 40,
+      "openfda": 40,
+      "who": 40
+    },
+    "distinct_topics": 36,
+    "distinct_evidence_chunks": 120
+  },
+  "cases": [
+    {
+      "id": "pubmed-001",
+      "question": "Which laboratory tests did the Egyptian perinatal iron-deficiency anemia consensus emphasize for screening at-risk women?",
+      "answerability": "answerable",
+      "reference": "Regular hemoglobin and ferritin tests were emphasized.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "pubmed",
+            "topic": "anemia_in_pregnancy",
+            "chunk_id": "42476909_pubmed_0",
+            "source_id": "42476909",
+            "source_title": "Expert consensus on the screening, diagnosis, and management of perinatal iron deficiency anemia in Egypt.",
+            "excerpt": "The consensus emphasized the importance of early screening of at-risk women through regular hemoglobin (Hb) and ferritin tests"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "pubmed-002",
+      "question": "What pattern of treated affective disorders did the nationwide endogenous Cushing syndrome cohort report during follow-up?",
+      "answerability": "answerable",
+      "reference": "The cohort found a persistently increased risk at diagnosis and throughout long-term follow-up.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "pubmed",
+            "topic": "anxiety_disorder",
+            "chunk_id": "42478884_pubmed_0",
+            "source_id": "42478884",
+            "source_title": "Depression and Anxiety in Patients with Endogenous Cushing Syndrome: A Nationwide Matched Cohort Study Using Affective Drug Dispensations.",
+            "excerpt": "Endogenous CS is associated with a persistently increased risk of treated affective disorders at diagnosis and throughout long-term follow-up"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "pubmed-003",
+      "question": "Why could the Taiwan arrhythmia and thyroid genetic susceptibility study not establish causality across the two cohorts?",
+      "answerability": "answerable",
+      "reference": "The nationwide cohort and biobank cohort were not individually linked.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "pubmed",
+            "topic": "arrhythmia",
+            "chunk_id": "42467501_pubmed_0",
+            "source_id": "42467501",
+            "source_title": "Arrhythmia and Cardiomyopathy Risk in Taiwan with Complementary Biobank Evidence on Thyroid Genetic Susceptibility: An Integrative Population-Based Framework.",
+            "excerpt": "Because the two cohorts were not individually linked, causal inference cannot be established."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "pubmed-004",
+      "question": "What evidence of feasibility did the pediatric acute asthma sham bilevel positive airway pressure trial report?",
+      "answerability": "answerable",
+      "reference": "The sham system attenuated pressures, preserved blinding and was not associated with an increased adverse-event rate.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "pubmed",
+            "topic": "asthma",
+            "chunk_id": "42480031_pubmed_0",
+            "source_id": "42480031",
+            "source_title": "Feasibility and Blinding Validation of a Sham Bilevel Positive Airway Pressure System in Pediatric Acute Asthma.",
+            "excerpt": "The described sBPAP demonstrated feasibility in that it successfully attenuated pressures, preserved blinding, and was not associated with an increased rate of adverse events in the clinical setting."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "pubmed-005",
+      "question": "In the digital mental health intervention trial of breast cancer survivors, which symptom improvement was greater than the patient education control?",
+      "answerability": "answerable",
+      "reference": "Anxiety symptoms improved significantly more, but the difference for depression was not significant.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "pubmed",
+            "topic": "breast_cancer",
+            "chunk_id": "42475097_pubmed_1",
+            "source_id": "42475097",
+            "source_title": "Digital Mental Health Treatment and Symptoms of Depression and Anxiety in Breast Cancer Survivors: A Randomized Clinical Trial.",
+            "excerpt": "Compared with participants in the patient education group, those in the DMHT group showed significantly greater reductions in symptoms of anxiety (average marginal effect [AME] = -1.43; z = -2.65 [95% CI, -2.49 to -0.38]; P = .01) but not for symptoms of depression (AME = -0.98; z = -1.89 [95% CI, -1.99 to 0.04]; P = .06)."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "pubmed-006",
+      "question": "How did incident chronic kidney disease compare between SGLT2 inhibitor users and non-users in the SingHealth diabetes registry cohort?",
+      "answerability": "answerable",
+      "reference": "Users had lower observed CKD incidence; the reported odds ratio was 0.36 (95% CI 0.31–0.42). This was an observational association.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "pubmed",
+            "topic": "chronic_kidney_disease",
+            "chunk_id": "42476952_pubmed_0",
+            "source_id": "42476952",
+            "source_title": "A Real-World Cohort Study on the Association of the Use of Sodium-Glucose Cotransporter-2 Inhibitor With the Incidence of Chronic Kidney Disease (CKD) in Patients With Type 2 Diabetes Mellitus Without CKD Using the SingHealth Diabetes Registry.",
+            "excerpt": "SGLT2i users had lower CKD incidence (OR 0.36, 95% CI 0.31-0.42; p < 0.001) compared to non-users."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "pubmed-007",
+      "question": "What proportion of the severe COPD population in the CLAVE post-hoc analysis was non-adherent to inhaled therapy?",
+      "answerability": "answerable",
+      "reference": "Non-adherence was reported in 39% of the population.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "pubmed",
+            "topic": "copd",
+            "chunk_id": "42476840_pubmed_0",
+            "source_id": "42476840",
+            "source_title": "Insights into Poor Adherence with COPD Inhaled Therapy: A Post Hoc Analysis of 4537 Patients from the CLAVE Study.",
+            "excerpt": "Non-adherence to inhaled therapy was found in 39% of patients with severe COPD attended in real-life conditions."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "pubmed-008",
+      "question": "In the coronary CT angiography prognostic study of type 2 diabetes with stable CAD, which model achieved the highest reported C-index?",
+      "answerability": "answerable",
+      "reference": "The combined model achieved a C-index of 0.755.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "pubmed",
+            "topic": "coronary_artery_disease",
+            "chunk_id": "42479556_pubmed_0",
+            "source_id": "42479556",
+            "source_title": "Prognostic Value of Anatomic and Hemodynamic Analysis Based on Coronary Computed Tomography Angiography in Type 2 Diabetes Mellitus Patients With Stable Coronary Artery Disease.",
+            "excerpt": "The combined model obtained the highest C-index of 0.755 (95% CI, 0.562-0.849)."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "pubmed-009",
+      "question": "Which metabolic comorbidities were associated with the greatest declines in circulating adiponectin in the COVID-19 review?",
+      "answerability": "answerable",
+      "reference": "Obesity, diabetes and metabolic syndrome.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "pubmed",
+            "topic": "covid-19",
+            "chunk_id": "42480062_pubmed_0",
+            "source_id": "42480062",
+            "source_title": "Adiponectin Signaling as an Immunometabolic Regulator in COVID-19: Mechanistic Insights and Therapeutic Potential.",
+            "excerpt": "COVID-19 is consistently associated with reduced circulating adiponectin, with the greatest declines observed in obesity, diabetes, and metabolic syndrome."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "pubmed-010",
+      "question": "What three most common symptoms were reported in the seven-patient Edo State dengue outbreak case series?",
+      "answerability": "answerable",
+      "reference": "General weakness (85.7%), headache (71.4%) and vomiting (71.4%). These are case-series observations.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "pubmed",
+            "topic": "dengue_fever",
+            "chunk_id": "42471893_pubmed_0",
+            "source_id": "42471893",
+            "source_title": "Outbreak of Dengue fever in Edo State, South-South, Nigeria: Case Series.",
+            "excerpt": "The most common symptoms were general weakness (85.7%), headache (71.4%), and vomiting (71.4%)"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "pubmed-011",
+      "question": "How did outpatient visits change at 12 months in the integrated-care trial for diabetes with depression?",
+      "answerability": "answerable",
+      "reference": "Integrated care had more outpatient visits than usual care, with a mean difference of 1.35 visits.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "pubmed",
+            "topic": "depression",
+            "chunk_id": "42476944_pubmed_0",
+            "source_id": "42476944",
+            "source_title": "Effects of the integrated care on healthcare utilization and costs among patients with diabetes and depression: a cluster randomized controlled trial.",
+            "excerpt": "integrated care participants had more outpatient visits at 12 months (mean difference: 1.35; 95% CI, 0.45-2.24; P = 0.003)"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "pubmed-012",
+      "question": "What barriers to childhood type 1 diabetes screening were found in the family-centered qualitative study in China?",
+      "answerability": "answerable",
+      "reference": "Limited awareness, misconceptions, cost, restricted medical resources, insufficient publicity and anxiety.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "pubmed",
+            "topic": "diabetes",
+            "chunk_id": "42480168_pubmed_0",
+            "source_id": "42480168",
+            "source_title": "Determinants and promotion strategies for type 1 diabetes screening in children: A qualitative study from a parental perspective.",
+            "excerpt": "Key barriers included limited awareness, misconceptions, cost, restricted medical resources, insufficient publicity, and anxiety"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "pubmed-013",
+      "question": "What diagnostic lesson did the tachy-brady syndrome and possible focal epilepsy case report draw about transient loss of consciousness?",
+      "answerability": "answerable",
+      "reference": "Identifying a cardiac rhythm disorder does not exclude a coexisting epileptic process, or vice versa.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "pubmed",
+            "topic": "epilepsy",
+            "chunk_id": "42465701_pubmed_0",
+            "source_id": "42465701",
+            "source_title": "Beyond a Single Etiology: Tachy-Brady Syndrome and Possible Coexisting Focal Epilepsy Presenting as Transient Loss of Consciousness.",
+            "excerpt": "This case illustrates that a cardiac rhythm disorder and a possible coexisting epileptic process can occur together and that identifying one etiology should not preclude investigation of the other."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "pubmed-014",
+      "question": "How did phenotype-specific mortality risk profiles differ between reduced and preserved ejection fraction heart failure in the explainable ICU model study?",
+      "answerability": "answerable",
+      "reference": "HFrEF showed hemodynamic instability, impaired tissue perfusion and electrolyte disturbances, while HFpEF showed metabolic-inflammatory dysregulation and coagulopathy.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "pubmed",
+            "topic": "heart_failure",
+            "chunk_id": "42477630_pubmed_0",
+            "source_id": "42477630",
+            "source_title": "Explainable machine learning model for early prediction of ICU death in chronic heart failure with pulmonary infection.",
+            "excerpt": "HFrEF predominantly exhibited hemodynamic instability, impaired tissue perfusion, and electrolyte disturbances; in contrast, HFpEF were more frequently associated with chronic metabolic-inflammatory dysregulation and coagulopathy."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "pubmed-015",
+      "question": "What did the ALLIANCE open-label extension report about HIV-1 and HBV suppression in the continuous and switch B/F/TAF groups?",
+      "answerability": "answerable",
+      "reference": "Suppression was maintained in both groups during the reported follow-up.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "pubmed",
+            "topic": "hepatitis_b",
+            "chunk_id": "42464361_pubmed_0",
+            "source_id": "42464361",
+            "source_title": "B/F/TAF in people with both HIV-1 and hepatitis B: outcomes from the ALLIANCE open-label extension phase.",
+            "excerpt": "HIV-1 and HBV suppression rates (missing = excluded) were maintained in both groups"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "pubmed-016",
+      "question": "What happened to the apparent association between untreated HCV viremia and eGFR decline after adjustment in the hospital referral study?",
+      "answerability": "answerable",
+      "reference": "It was attenuated after adjusting for age and HbA1c.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "pubmed",
+            "topic": "hepatitis_c",
+            "chunk_id": "42478039_pubmed_0",
+            "source_id": "42478039",
+            "source_title": "An in-hospital referral program for hepatitis c virus elimination in patients with type 2 diabetes mellitus.",
+            "excerpt": "While untreated viremia initially appeared to accelerate eGFR decline, this effect was attenuated after adjusting for age and HbA1c."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "pubmed-017",
+      "question": "Which factors were linked to myocardial infarction in the subgroup analysis of the HIV cardiovascular event meta-analysis?",
+      "answerability": "answerable",
+      "reference": "Smoking, antiretroviral therapy and dyslipidemia were linked to myocardial infarction; these are associations.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "pubmed",
+            "topic": "hiv_aids",
+            "chunk_id": "42478138_pubmed_0",
+            "source_id": "42478138",
+            "source_title": "Prevalence and risk of cardiovascular events among people living with HIV: a meta-analysis.",
+            "excerpt": "Subgroup analyses showed that smoking, antiretroviral therapy and dyslipidemia were linked to myocardial infarction"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "pubmed-018",
+      "question": "In what severity range was the observed metabolic syndrome survival association mainly found in the sepsis cohort?",
+      "answerability": "answerable",
+      "reference": "It was mainly confined to mild-to-moderate sepsis and appeared primarily driven by overweight and hyperlipidemia.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "pubmed",
+            "topic": "hyperlipidemia",
+            "chunk_id": "42474243_pubmed_0",
+            "source_id": "42474243",
+            "source_title": "Metabolic Syndrome and In-Hospital Mortality in Sepsis: A Multicenter Cohort Study Revealing a Severity-Dependent Survival Advantage Driven by Overweight and Hyperlipidemia.",
+            "excerpt": "The survival advantage of MetS was mainly confined to patients with mild-to-moderate sepsis and was primarily driven by overweight and hyperlipidemia."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "pubmed-019",
+      "question": "Which independent predictors of hypertension were identified in the Bikaner adolescent schoolchildren cross-sectional study?",
+      "answerability": "answerable",
+      "reference": "Age, male sex, central obesity, increasing BMI and dipstick proteinuria.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "pubmed",
+            "topic": "hypertension",
+            "chunk_id": "42478611_pubmed_0",
+            "source_id": "42478611",
+            "source_title": "Prevalence of hypertension and its predictors among adolescent school children in Bikaner, India: a cross-sectional study.",
+            "excerpt": "Multivariable analysis identified age, male sex, central obesity, increasing BMI, and dipstick proteinuria as independent predictors of hypertension."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "pubmed-020",
+      "question": "What thyroid-status distribution was observed six months after radioactive iodine in the retrospective hyperthyroidism cohort?",
+      "answerability": "answerable",
+      "reference": "44.0% developed hypothyroidism, 41.7% were euthyroid and 14.3% remained hyperthyroid.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "pubmed",
+            "topic": "hyperthyroidism",
+            "chunk_id": "42369934_pubmed_0",
+            "source_id": "42369934",
+            "source_title": "Pre- and Post-Radioactive Iodine Therapy Hormonal Changes and Clinical Outcomes in Hyperthyroid Patients: A Retrospective Cohort Study.",
+            "excerpt": "At six months post-RAI therapy, 44.0% developed hypothyroidism, 41.7% became euthyroid, and 14.3% remained hyperthyroid."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "pubmed-021",
+      "question": "Which laboratory measures were higher in obese diabetic patients than in the comparison groups in the coexisting hypothyroidism study?",
+      "answerability": "answerable",
+      "reference": "Fasting blood glucose, HbA1c, cholesterol and triglycerides were higher.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "pubmed",
+            "topic": "hypothyroidism",
+            "chunk_id": "42478109_pubmed_0",
+            "source_id": "42478109",
+            "source_title": "Correlation Between Obesity and Lipid Profile in Patients With Type 2 Diabetes Mellitus and Hypothyroidism.",
+            "excerpt": "diabetic patients with obesity showed higher levels of FBG, HbA1c, cholesterol, triglycerides"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "pubmed-022",
+      "question": "Did any of the four dietary approaches in the IBS randomized trial demonstrate a clear advantage in quality of life between groups?",
+      "answerability": "answerable",
+      "reference": "No; all approaches improved quality of life within groups, with no significant between-group difference.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "pubmed",
+            "topic": "irritable_bowel_syndrome",
+            "chunk_id": "42474623_pubmed_0",
+            "source_id": "42474623",
+            "source_title": "Comparative Effects of Four Dietary Approaches on Symptom Severity and Quality of Life in Irritable Bowel Syndrome: A Randomized Controlled Trial.",
+            "excerpt": "all dietary approaches yielded significant within-group improvements in quality of life, with no significant between-group difference detected"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "pubmed-023",
+      "question": "Which baseline factors primarily explained deviations from established stage IIIA non-small-cell lung cancer treatment guidelines in the Australian study?",
+      "answerability": "answerable",
+      "reference": "Advanced age, comorbidities and respiratory impairment at baseline.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "pubmed",
+            "topic": "lung_cancer",
+            "chunk_id": "42475143_pubmed_0",
+            "source_id": "42475143",
+            "source_title": "Guideline concordance of stage IIIA non-small-cell lung cancer treatment in the Australian setting.",
+            "excerpt": "This deviation primarily arose from factors such as advanced age, comorbidities and respiratory impairment at baseline."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "pubmed-024",
+      "question": "How did livestock keeping affect malaria vector feeding in the northwestern Tanzania field study?",
+      "answerability": "answerable",
+      "reference": "It shifted feeding toward animals and increased outdoor activity, but did not eliminate human feeding.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "pubmed",
+            "topic": "malaria",
+            "chunk_id": "42478192_pubmed_0",
+            "source_id": "42478192",
+            "source_title": "Influence of livestock keeping on feeding behavior, host choice, and spatial distribution of malaria vectors in rural northwestern Tanzania.",
+            "excerpt": "Livestock shifts feeding toward animals and increases outdoor activity but does not eliminate human feeding"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "pubmed-025",
+      "question": "Which independent factors were associated with malnutrition in the study of elderly patients with chronic heart failure?",
+      "answerability": "answerable",
+      "reference": "Older age, lower BMI, higher NYHA class, elevated CRP, COPD, reduced eGFR and higher NT-proBNP.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "pubmed",
+            "topic": "malnutrition",
+            "chunk_id": "42470052_pubmed_0",
+            "source_id": "42470052",
+            "source_title": "Risk factors associated with malnutrition in elderly patients with chronic heart failure.",
+            "excerpt": "older age, lower body mass index, higher New York Heart Association class, elevated C-reactive protein, presence of chronic obstructive pulmonary disease, reduced estimated glomerular filtration rate, and higher N-terminal pro-B-type natriuretic peptide remained independently associated with malnutrition."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "pubmed-026",
+      "question": "What association with having any births did the Swedish health registry migraine cohort report?",
+      "answerability": "answerable",
+      "reference": "Women with a migraine diagnosis had a higher observed likelihood of having any births (adjusted OR 1.21).",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "pubmed",
+            "topic": "migraine",
+            "chunk_id": "42478156_pubmed_0",
+            "source_id": "42478156",
+            "source_title": "The Impact of migraine on fertility and family planning in the Nationwide Swedish Health Care Registry.",
+            "excerpt": "women with any diagnosis of migraine in the study window had an increased likelihood of having any births relative to women without migraine (adjusted odds ratio = 1.21"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "pubmed-027",
+      "question": "What was reported about total medical costs and healthcare utilization in the Medicare obesity and cardiovascular disease study?",
+      "answerability": "answerable",
+      "reference": "Costs were higher in the obesity groups, driven by high outpatient and inpatient utilization.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "pubmed",
+            "topic": "obesity",
+            "chunk_id": "42479417_pubmed_0",
+            "source_id": "42479417",
+            "source_title": "Clinical and Economic Burden of Obesity and Cardiovascular Disease Among Medicare Fee-For-Service Beneficiaries.",
+            "excerpt": "Total costs (per-patient per-month $; cost ratio) were higher among those with obesity class ≥ 1 ($4113 vs. $2876; 1.43), and obesity class ≥ 3 ($5319 vs. $2929; 1.82), driven by high outpatient and inpatient utilisation."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "pubmed-028",
+      "question": "What share of initial platelet-rich plasma injections met the responder definition in the symptomatic knee osteoarthritis cohort?",
+      "answerability": "answerable",
+      "reference": "85 of 209 injections, or 41%, were classified as responders.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "pubmed",
+            "topic": "osteoarthritis",
+            "chunk_id": "42473805_pubmed_0",
+            "source_id": "42473805",
+            "source_title": "Fewer lifestyle-related chronic diseases and higher out-of-pocket costs are predictive of favorable response to intra-articular platelet-rich plasma injections in the treatment of knee osteoarthritis.",
+            "excerpt": "Of the 209 injections, 85 (41% [95% confidence interval (CI): 34%-48%]) were classified as responders."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "pubmed-029",
+      "question": "What unusual vascular finding was seen on CT in the juvenile osteoporosis case involving long-standing spinal deformity?",
+      "answerability": "answerable",
+      "reference": "Marked elongation and deviation of the thoracoabdominal aorta secondary to the spinal deformity.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "pubmed",
+            "topic": "osteoporosis",
+            "chunk_id": "42465183_pubmed_0",
+            "source_id": "42465183",
+            "source_title": "When Bone Deforms the Aorta: Long-Term Vascular Remodeling Secondary to Juvenile Osteoporosis.",
+            "excerpt": "revealed marked elongation and deviation of the thoracoabdominal aorta secondary to the underlying spinal deformity."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "pubmed-030",
+      "question": "How much additional variance in health-related quality of life was explained by illness consequences and catastrophising in the Parkinson's cross-sectional study?",
+      "answerability": "answerable",
+      "reference": "They explained a further 4.1% after prior covariates.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "pubmed",
+            "topic": "parkinson's_disease",
+            "chunk_id": "42468403_pubmed_0",
+            "source_id": "42468403",
+            "source_title": "Perceived consequences and catastrophising help explain health-related quality of life in Parkinson's disease. A cross-sectional study.",
+            "excerpt": "Subsequent inclusion of illness consequences (IPQ-R) and catastrophising (CBRQ) explained a further 4.1%"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "pubmed-031",
+      "question": "Did the nationwide matched cohort find a significant association between peptic ulcer and subsequent Parkinson's disease risk?",
+      "answerability": "answerable",
+      "reference": "No, the reported hazard ratio was 1.08 with 95% CI 0.98–1.19.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "pubmed",
+            "topic": "peptic_ulcer_disease",
+            "chunk_id": "42455020_pubmed_0",
+            "source_id": "42455020",
+            "source_title": "<i>Helicobacter pylori</i> infection, peptic ulcer, gastritis and risk of Parkinson's disease: A nationwide matched cohort study.",
+            "excerpt": "we found no significant association in peptic ulcer (HR: 1.08, 95% CI: 0.98-1.19)."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "pubmed-032",
+      "question": "Which combination improved discrimination between bacterial and viral community-acquired pneumonia over CRP-based models in the alpha-1 antitrypsin study?",
+      "answerability": "answerable",
+      "reference": "Circulating alpha-1 antitrypsin combined with age and leukocyte count.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "pubmed",
+            "topic": "pneumonia",
+            "chunk_id": "42477702_pubmed_0",
+            "source_id": "42477702",
+            "source_title": "Circulating alpha-1 antitrypsin and its c-terminal peptides differentiate bacterial from viral community-acquired pneumonia.",
+            "excerpt": "Circulating AAT independently discriminates bacterial from viral CAP and, when combined with age and leukocyte count, show improved discriminatory performance compared with CRP-based models."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "pubmed-033",
+      "question": "What did contrast-enhanced pelvic CT show in the rheumatoid arthritis patient presenting with groin pain in the pubic osteomyelitis case report?",
+      "answerability": "answerable",
+      "reference": "An abscess involving the pubic symphysis with reactive osteitis.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "pubmed",
+            "topic": "rheumatoid_arthritis",
+            "chunk_id": "42477559_pubmed_0",
+            "source_id": "42477559",
+            "source_title": "Pubic symphysis osteomyelitis presenting as groin pain in a patient with rheumatoid arthritis: a case report.",
+            "excerpt": "of the pelvis demonstrated an abscess involving the pubic symphysis associated with reactive osteitis."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "pubmed-034",
+      "question": "How was increased blood-cell senescence associated with stroke outcomes in the 90-day gene expression study?",
+      "answerability": "answerable",
+      "reference": "Increased senescence was associated with worse stroke outcome.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "pubmed",
+            "topic": "stroke",
+            "chunk_id": "42479998_pubmed_0",
+            "source_id": "42479998",
+            "source_title": "Senescence Gene Expression Profiles and 90-Day Outcome in Stroke Patients.",
+            "excerpt": "Increased senescence was associated with worse stroke outcome."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "pubmed-035",
+      "question": "Which microbial enrichment and functional pathway were reported in the poor treatment-efficacy group in the pulmonary TB metagenomic study?",
+      "answerability": "answerable",
+      "reference": "Microbacterium enrichment and pathways associated with biofilm formation.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "pubmed",
+            "topic": "tuberculosis",
+            "chunk_id": "42477662_pubmed_0",
+            "source_id": "42477662",
+            "source_title": "Exploring differences in alveolar microbiome between pulmonary tuberculosis patients with different treatment outcomes: a metagenomic study from China.",
+            "excerpt": "the poor efficacy group was characterised by enrichment of Microbacterium and activation of functional pathways associated with biofilm formation."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "pubmed-036",
+      "question": "What integrated public-health measures did the Ghana typhoid resurgence scoping review identify as priorities?",
+      "answerability": "answerable",
+      "reference": "Strengthen diagnostic capacity, antimicrobial stewardship, typhoid conjugate vaccine implementation and WASH infrastructure.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "pubmed",
+            "topic": "typhoid",
+            "chunk_id": "42413857_pubmed_0",
+            "source_id": "42413857",
+            "source_title": "Resurgence of Typhoid Fever in Ghana: A Scoping Review of Epidemiology, Antimicrobial Resistance Patterns, Geographic Distribution, and Public Health Interventions.",
+            "excerpt": "Addressing this challenge requires strengthening diagnostic capacity, enforcing antimicrobial stewardship, accelerating TCV implementation, and making sustained investments in WASH infrastructure"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "pubmed-037",
+      "question": "How did affective touch influence pleasantness and heart rate in adolescents with and without type 1 diabetes in the emotion-regulation study?",
+      "answerability": "answerable",
+      "reference": "It was perceived as more pleasant than non-affective touch and associated with reduced heart rate in both groups.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "pubmed",
+            "topic": "diabetes",
+            "chunk_id": "42479963_pubmed_0",
+            "source_id": "42479963",
+            "source_title": "Emotion regulation by Affective Touch in individuals with Type 1 Diabetes Mellitus.",
+            "excerpt": "was perceived as more pleasant than non-Affective Touch and was associated with reduced heart rate, indicating a comparable calming effect in adolescents with and without T1DM."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "pubmed-038",
+      "question": "What asthma management challenges did the retrospective Chinese ICS or ICS/LABA analysis identify?",
+      "answerability": "answerable",
+      "reference": "Insufficient assessment of type 2 inflammation and suboptimal treatment patterns.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "pubmed",
+            "topic": "asthma",
+            "chunk_id": "42479096_pubmed_0",
+            "source_id": "42479096",
+            "source_title": "Uncontrolled Status, Disease Burden, and Associated Risk Factors Among Patients with Asthma Receiving Medium-to-High Dose ICS or ICS/LABA: A Retrospective Analysis.",
+            "excerpt": "Insufficient assessment of T2 inflammation and suboptimal treatment patterns represent the challenges in asthma management in China"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "pubmed-039",
+      "question": "Which angiogenic signatures did the breast-cancer tumor angiogenesis review discuss?",
+      "answerability": "answerable",
+      "reference": "VEGF, miR-20a and ANGPTL4.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "pubmed",
+            "topic": "breast_cancer",
+            "chunk_id": "42480177_pubmed_0",
+            "source_id": "42480177",
+            "source_title": "Reprogramming tumor angiogenesis in breast cancer: Mechanisms, challenges, and future directions.",
+            "excerpt": "hypoxia- and inflammation-driven angiogenic signatures such as VEGF, miR-20a, and ANGPTL4"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "pubmed-040",
+      "question": "What approximate incidence of hemorrhagic conversion after mechanical thrombectomy was reported in the comprehensive stroke-center study?",
+      "answerability": "answerable",
+      "reference": "Approximately one-third of patients undergoing mechanical thrombectomy.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "pubmed",
+            "topic": "stroke",
+            "chunk_id": "42479533_pubmed_0",
+            "source_id": "42479533",
+            "source_title": "Incidence and Predictors of Hemorrhagic Conversion After Mechanical Thrombectomy, Experience from a Large Comprehensive Stroke Center.",
+            "excerpt": "HC occurs in approximately one-third of patients undergoing MT"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "openfda-001",
+      "question": "Why does the prochlorperazine label say it is not the first choice for most patients with non-psychotic anxiety?",
+      "answerability": "answerable",
+      "reference": "It has certain risks not shared by common alternative treatments.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "openfda",
+            "topic": "anxiety_disorder",
+            "chunk_id": "Prochlorperazine Maleate_openfda_0",
+            "source_id": "Prochlorperazine Maleate",
+            "source_title": "Prochlorperazine Maleate",
+            "excerpt": "prochlorperazine is not the first drug to be used in therapy for most patients with non-psychotic anxiety, because certain risks associated with its use are not shared by common alternative treatments"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "openfda-002",
+      "question": "Has Sotylize been shown to improve survival in people with life-threatening ventricular arrhythmias according to its label?",
+      "answerability": "answerable",
+      "reference": "No, the label says that survival enhancement has not been demonstrated.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "openfda",
+            "topic": "arrhythmia",
+            "chunk_id": "SOTYLIZE_openfda_0",
+            "source_id": "SOTYLIZE",
+            "source_title": "SOTYLIZE",
+            "excerpt": "SOTYLIZE has not been shown to enhance survival in patients with life threatening ventricular arrhythmias"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "openfda-003",
+      "question": "Does the Flovent Diskus label indicate it for acute bronchospasm relief?",
+      "answerability": "answerable",
+      "reference": "No. Its indication is asthma maintenance, not acute bronchospasm relief.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "openfda",
+            "topic": "asthma",
+            "chunk_id": "FLOVENT DISKUS_openfda_0",
+            "source_id": "FLOVENT DISKUS",
+            "source_title": "FLOVENT DISKUS",
+            "excerpt": "FLOVENT DISKUS is NOT indicated for the relief of acute bronchospasm."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "openfda-004",
+      "question": "Can technetium Tc 99m sestamibi breast imaging replace biopsy or be used for breast cancer screening according to the kit label?",
+      "answerability": "answerable",
+      "reference": "No; the label excludes screening, confirmation of malignancy and use as an alternative to biopsy.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "openfda",
+            "topic": "breast_cancer",
+            "chunk_id": "TECHNETIUM TC 99M SESTAMIBI_openfda_0",
+            "source_id": "TECHNETIUM TC 99M SESTAMIBI",
+            "source_title": "TECHNETIUM TC 99M SESTAMIBI",
+            "excerpt": "Kit for the preparation of Technetium Tc 99m Sestamibi Injection is not indicated for breast cancer screening, to confirm the presence or absence of malignancy, and it is not an alternative to biopsy."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "openfda-005",
+      "question": "Which kidney and cardiovascular outcomes does the Farxiga label specify for adults with progressive CKD risk?",
+      "answerability": "answerable",
+      "reference": "Reduction of sustained eGFR decline, end-stage kidney disease, cardiovascular death and heart-failure hospitalization risk.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "openfda",
+            "topic": "chronic_kidney_disease",
+            "chunk_id": "FARXIGA_openfda_0",
+            "source_id": "FARXIGA",
+            "source_title": "FARXIGA",
+            "excerpt": "To reduce the risk of sustained eGFR decline, end-stage kidney disease, cardiovascular (CV) death, and hospitalization for heart failure in adults with chronic kidney disease at risk of progression."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "openfda-006",
+      "question": "Which two uses are explicitly excluded from the Stiolto Respimat maintenance-treatment label?",
+      "answerability": "answerable",
+      "reference": "Acute deterioration of COPD and asthma treatment.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "openfda",
+            "topic": "copd",
+            "chunk_id": "Stiolto Respimat_openfda_0",
+            "source_id": "Stiolto Respimat",
+            "source_title": "Stiolto Respimat",
+            "excerpt": "STIOLTO RESPIMAT is NOT indicated to treat acute deterioration of COPD. ( 1.1 ) STIOLTO RESPIMAT is NOT indicated to treat asthma."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "openfda-007",
+      "question": "Which two types of angina are listed in amlodipine besylate's coronary artery disease indications?",
+      "answerability": "answerable",
+      "reference": "Chronic stable angina and vasospastic angina (Prinzmetal or variant angina).",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "openfda",
+            "topic": "coronary_artery_disease",
+            "chunk_id": "Amlodipine Besylate_openfda_0",
+            "source_id": "Amlodipine Besylate",
+            "source_title": "Amlodipine Besylate",
+            "excerpt": "Chronic Stable Angina о Vasospastic Angina (Prinzmetal's or Variant Angina)"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "openfda-008",
+      "question": "What respiratory-support criteria are included in the Tofidence label for hospitalized adults with COVID-19 receiving systemic corticosteroids?",
+      "answerability": "answerable",
+      "reference": "Supplemental oxygen, non-invasive or invasive mechanical ventilation, or extracorporeal membrane oxygenation (ECMO).",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "openfda",
+            "topic": "covid-19",
+            "chunk_id": "Tofidence_openfda_0",
+            "source_id": "Tofidence",
+            "source_title": "Tofidence",
+            "excerpt": "Hospitalized adult patients with coronavirus disease 2019 (COVID-19) who are receiving systemic corticosteroids and require supplemental oxygen, non-invasive or invasive mechanical ventilation, or extracorporeal membrane oxygenation (ECMO)."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "openfda-009",
+      "question": "In which combination was efficacy for treatment-resistant depression established according to the olanzapine label?",
+      "answerability": "answerable",
+      "reference": "Olanzapine plus fluoxetine in the Symbyax product.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "openfda",
+            "topic": "depression",
+            "chunk_id": "Olanzapine_openfda_1",
+            "source_id": "Olanzapine",
+            "source_title": "Olanzapine",
+            "excerpt": "Treatment of treatment resistant depression. ( 1.6 ) Efficacy was established with Symbyax (olanzapine and fluoxetine in combination) in adults"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "openfda-010",
+      "question": "Which two diabetes-related conditions are explicitly excluded by the glimepiride tablet label?",
+      "answerability": "answerable",
+      "reference": "Type 1 diabetes mellitus and diabetic ketoacidosis.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "openfda",
+            "topic": "diabetes",
+            "chunk_id": "Glimepiride_openfda_0",
+            "source_id": "Glimepiride",
+            "source_title": "Glimepiride",
+            "excerpt": "Glimepiride tablets should not be used for the treatment of type 1 diabetes mellitus or diabetic ketoacidosis"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "openfda-011",
+      "question": "Which seizure categories are listed for adjunctive therapy with lamotrigine orally disintegrating tablets?",
+      "answerability": "answerable",
+      "reference": "Partial-onset seizures, primary generalized tonic-clonic seizures and generalized seizures of Lennox-Gastaut syndrome.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "openfda",
+            "topic": "epilepsy",
+            "chunk_id": "Lamotrigine_openfda_0",
+            "source_id": "Lamotrigine",
+            "source_title": "Lamotrigine",
+            "excerpt": "partial-onset seizures. primary generalized tonic-clonic (PGTC) seizures. generalized seizures of Lennox-Gastaut syndrome."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "openfda-012",
+      "question": "What adult heart-failure outcomes and ejection-fraction subgroup are described in the Entresto indication?",
+      "answerability": "answerable",
+      "reference": "Reduced risk of cardiovascular death and heart-failure hospitalization, with benefits most clearly evident when LVEF is below normal.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "openfda",
+            "topic": "heart_failure",
+            "chunk_id": "ENTRESTO_openfda_0",
+            "source_id": "ENTRESTO",
+            "source_title": "ENTRESTO",
+            "excerpt": "to reduce the risk of cardiovascular death and hospitalization for heart failure in adult patients with chronic heart failure. Benefits are most clearly evident in patients with left ventricular ejection fraction (LVEF) below normal."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "openfda-013",
+      "question": "Which age group is named for chronic hepatitis B in the tenofovir disoproxil fumarate tablet indication?",
+      "answerability": "answerable",
+      "reference": "Adults and pediatric patients aged 12 years and older.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "openfda",
+            "topic": "hepatitis_b",
+            "chunk_id": "Tenofovir Disoproxil Fumarate_openfda_0",
+            "source_id": "Tenofovir Disoproxil Fumarate",
+            "source_title": "Tenofovir Disoproxil Fumarate",
+            "excerpt": "Tenofovir disoproxil fumarate tablets are indicated for the treatment of chronic hepatitis B in adults and pediatric patients 12 years of age and older."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "openfda-014",
+      "question": "What restriction does the Pegasys label place on monotherapy for chronic hepatitis C in adults?",
+      "answerability": "answerable",
+      "reference": "Monotherapy is indicated only when other HCV drugs are contraindicated or significantly intolerable.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "openfda",
+            "topic": "hepatitis_c",
+            "chunk_id": "Pegasys_openfda_0",
+            "source_id": "Pegasys",
+            "source_title": "Pegasys",
+            "excerpt": "PEGASYS monotherapy is indicated only if patient has contraindication or significant intolerance to other HCV drugs."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "openfda-015",
+      "question": "Does the lamivudine-zidovudine combination tablet label describe its HIV-1 treatment use alone or with other agents?",
+      "answerability": "answerable",
+      "reference": "In combination with other antiretroviral agents.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "openfda",
+            "topic": "hiv_aids",
+            "chunk_id": "LAMIVUDINE and ZIDOVUDINE_openfda_0",
+            "source_id": "LAMIVUDINE and ZIDOVUDINE",
+            "source_title": "LAMIVUDINE and ZIDOVUDINE",
+            "excerpt": "are indicated in combination with other antiretroviral agents for the treatment of HIV-1 infection."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "openfda-016",
+      "question": "Which familial hypercholesterolemia population is described for simvastatin as an adjunct to other LDL-C-lowering therapies?",
+      "answerability": "answerable",
+      "reference": "Adults with homozygous familial hypercholesterolemia.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "openfda",
+            "topic": "hyperlipidemia",
+            "chunk_id": "SIMVASTATIN_openfda_0",
+            "source_id": "SIMVASTATIN",
+            "source_title": "SIMVASTATIN",
+            "excerpt": "As an adjunct to other LDL-C-lowering therapies to reduce LDL-C in adults with homozygous familial hypercholesterolemia (HoFH)."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "openfda-017",
+      "question": "What class and hypertension indication are stated in the metoprolol tartrate label?",
+      "answerability": "answerable",
+      "reference": "A beta-adrenergic blocker indicated for hypertension to reduce blood pressure.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "openfda",
+            "topic": "hypertension",
+            "chunk_id": "METOPROLOL TARTRATE_openfda_0",
+            "source_id": "METOPROLOL TARTRATE",
+            "source_title": "METOPROLOL TARTRATE",
+            "excerpt": "Metoprolol tartrate tablet is a beta-adrenergic blocker indicated for the treatment of: • Hypertension, to lower blood pressure."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "openfda-018",
+      "question": "Which two hyperthyroid conditions does the methimazole label name when surgery or radioactive iodine is not appropriate?",
+      "answerability": "answerable",
+      "reference": "Graves' disease with hyperthyroidism and toxic multinodular goiter.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "openfda",
+            "topic": "hyperthyroidism",
+            "chunk_id": "Methimazole_openfda_0",
+            "source_id": "Methimazole",
+            "source_title": "Methimazole",
+            "excerpt": "In patients with Graves’ disease with hyperthyroidism or toxic multinodular goiter for whom surgery or radioactive iodine therapy is not an appropriate treatment option."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "openfda-019",
+      "question": "Which hypothyroidism origins are included in the levothyroxine sodium replacement-therapy indication?",
+      "answerability": "answerable",
+      "reference": "Primary (thyroidal), secondary (pituitary) and tertiary (hypothalamic), congenital or acquired.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "openfda",
+            "topic": "hypothyroidism",
+            "chunk_id": "Levothyroxine sodium_openfda_0",
+            "source_id": "Levothyroxine sodium",
+            "source_title": "Levothyroxine sodium",
+            "excerpt": "as a replacement therapy in primary (thyroidal), secondary (pituitary), and tertiary (hypothalamic) congenital or acquired hypothyroidism."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "openfda-020",
+      "question": "What gastrointestinal conditions are named for adjunctive therapy by the chlordiazepoxide-clidinium label?",
+      "answerability": "answerable",
+      "reference": "Peptic ulcer, irritable bowel syndrome and acute enterocolitis.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "openfda",
+            "topic": "irritable_bowel_syndrome",
+            "chunk_id": "Chlordiazepoxide Hydrochloride and Clidinium Bromide_openfda_0",
+            "source_id": "Chlordiazepoxide Hydrochloride and Clidinium Bromide",
+            "source_title": "Chlordiazepoxide Hydrochloride and Clidinium Bromide",
+            "excerpt": "may also be used as adjunctive therapy in the treatment of peptic ulcer and in the treatment of the irritable bowel syndrome (irritable colon, spastic colon, mucous colitis) and acute enterocolitis."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "openfda-021",
+      "question": "What genomic tumor restriction is stated in the Keytruda Qlex label for its pemetrexed and platinum chemotherapy combination in metastatic nonsquamous NSCLC?",
+      "answerability": "answerable",
+      "reference": "No EGFR or ALK genomic tumor aberrations.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "openfda",
+            "topic": "lung_cancer",
+            "chunk_id": "KEYTRUDA QLEX_openfda_0",
+            "source_id": "KEYTRUDA QLEX",
+            "source_title": "KEYTRUDA QLEX",
+            "excerpt": "in combination with pemetrexed and platinum chemotherapy, as first-line treatment of adult patients with metastatic nonsquamous NSCLC, with no EGFR or ALK genomic tumor aberrations."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "openfda-022",
+      "question": "Which malaria species and traveler population are named in the doxycycline prophylaxis label?",
+      "answerability": "answerable",
+      "reference": "Plasmodium falciparum in short-term travelers to areas with chloroquine or pyrimethamine-sulfadoxine resistant strains.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "openfda",
+            "topic": "malaria",
+            "chunk_id": "doxycycline_openfda_3",
+            "source_id": "doxycycline",
+            "source_title": "doxycycline",
+            "excerpt": "Doxycycline is indicated for the prophylaxis of malaria due to Plasmodium falciparum in short-term travelers (< 4 months) to areas with chloroquine and/or pyrimethamine-sulfadoxine resistant strains."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "openfda-023",
+      "question": "What patient risk factors does the acetylcysteine label mention when discussing potential underestimation of hepatotoxicity risk?",
+      "answerability": "answerable",
+      "reference": "Chronic alcoholism, malnutrition and CYP2E1 enzyme-inducing drugs such as isoniazid.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "openfda",
+            "topic": "malnutrition",
+            "chunk_id": "Acetylcysteine_openfda_3",
+            "source_id": "Acetylcysteine",
+            "source_title": "Acetylcysteine",
+            "excerpt": "risk for hepatotoxicity in some patients with risk factors such as chronic alcoholism, malnutrition, or CYP2E1 enzyme inducing drugs (e.g., isoniazid)."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "openfda-024",
+      "question": "Does the propranolol label establish efficacy for treating a migraine attack that has already started?",
+      "answerability": "answerable",
+      "reference": "No, efficacy for an attack that has started is not established and it is not indicated for such use.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "openfda",
+            "topic": "migraine",
+            "chunk_id": "Propranolol Hydrochloride_openfda_0",
+            "source_id": "Propranolol Hydrochloride",
+            "source_title": "Propranolol Hydrochloride",
+            "excerpt": "The efficacy of propranolol in the treatment of a migraine attack that has started has not been established, and propranolol is not indicated for such use."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "openfda-025",
+      "question": "Which examples of cardiovascular history appear in the contraindications section of the phentermine hydrochloride label?",
+      "answerability": "answerable",
+      "reference": "Coronary artery disease, stroke, arrhythmias, congestive heart failure and uncontrolled hypertension; the label lists these as contraindications.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "openfda",
+            "topic": "obesity",
+            "chunk_id": "Phentermine Hydrochloride_openfda_4",
+            "source_id": "Phentermine Hydrochloride",
+            "source_title": "Phentermine Hydrochloride",
+            "excerpt": "History of cardiovascular disease (e.g., coronary artery disease, stroke, arrhythmias, congestive heart failure, uncontrolled hypertension)"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "openfda-026",
+      "question": "What is the scope of celecoxib's osteoarthritis indication in the label?",
+      "answerability": "answerable",
+      "reference": "Management of the signs and symptoms of osteoarthritis.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "openfda",
+            "topic": "osteoarthritis",
+            "chunk_id": "CELECOXIB_openfda_0",
+            "source_id": "CELECOXIB",
+            "source_title": "CELECOXIB",
+            "excerpt": "For the management of the signs and symptoms of OA"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "openfda-027",
+      "question": "Has the optimal duration of alendronate sodium use been established according to the product label?",
+      "answerability": "answerable",
+      "reference": "No; the optimal duration has not been determined.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "openfda",
+            "topic": "osteoporosis",
+            "chunk_id": "ALENDRONATE SODIUM_openfda_0",
+            "source_id": "ALENDRONATE SODIUM",
+            "source_title": "ALENDRONATE SODIUM",
+            "excerpt": "Optimal duration of use has not been determined."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "openfda-028",
+      "question": "Besides Parkinson's disease, which other forms of parkinsonism are explicitly named in the carbidopa-levodopa tablet label?",
+      "answerability": "answerable",
+      "reference": "Post-encephalitic parkinsonism and symptomatic parkinsonism after carbon monoxide or manganese intoxication.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "openfda",
+            "topic": "parkinson's_disease",
+            "chunk_id": "Carbidopa and Levodopa_openfda_0",
+            "source_id": "Carbidopa and Levodopa",
+            "source_title": "Carbidopa and Levodopa",
+            "excerpt": "post-encephalitic parkinsonism, and symptomatic parkinsonism that may follow carbon monoxide intoxication or manganese intoxication."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "openfda-029",
+      "question": "Which active ulcer conditions are included in the adult famotidine oral-suspension indication?",
+      "answerability": "answerable",
+      "reference": "Active duodenal ulcer and active gastric ulcer.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "openfda",
+            "topic": "peptic_ulcer_disease",
+            "chunk_id": "Famotidine_openfda_0",
+            "source_id": "Famotidine",
+            "source_title": "Famotidine",
+            "excerpt": "active duodenal ulcer (DU). active gastric ulcer (GU)."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "openfda-030",
+      "question": "Is daptomycin injection indicated for treating pneumonia according to its limitations of use?",
+      "answerability": "answerable",
+      "reference": "No, pneumonia is explicitly excluded.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "openfda",
+            "topic": "pneumonia",
+            "chunk_id": "Daptomycin_openfda_0",
+            "source_id": "Daptomycin",
+            "source_title": "Daptomycin",
+            "excerpt": "Daptomycin for injection is not indicated for the treatment of pneumonia."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "openfda-031",
+      "question": "Which autoimmune diseases are named in the adult hydroxychloroquine sulfate indications besides rheumatoid arthritis?",
+      "answerability": "answerable",
+      "reference": "Systemic lupus erythematosus and chronic discoid lupus erythematosus.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "openfda",
+            "topic": "rheumatoid_arthritis",
+            "chunk_id": "HYDROXYCHLOROQUINE SULFATE_openfda_0",
+            "source_id": "HYDROXYCHLOROQUINE SULFATE",
+            "source_title": "HYDROXYCHLOROQUINE SULFATE",
+            "excerpt": "Treatment of rheumatoid arthritis in adults. ( 1.2 ) Treatment of systemic lupus erythematosus in adults. ( 1.3 ) Treatment of chronic discoid lupus erythematosus in adults."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "openfda-032",
+      "question": "Which cardiovascular events does the clopidogrel label say are reduced in patients with recent MI, recent stroke or established peripheral arterial disease?",
+      "answerability": "answerable",
+      "reference": "Myocardial infarction and stroke.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "openfda",
+            "topic": "stroke",
+            "chunk_id": "Clopidogrel_openfda_0",
+            "source_id": "Clopidogrel",
+            "source_title": "Clopidogrel",
+            "excerpt": "Recent MI, recent stroke, or established peripheral arterial disease. Clopidogrel tablets have been shown to reduce the rate of MI and stroke."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "openfda-033",
+      "question": "Why does the isoniazid label state that single-drug therapy for active tuberculosis is inadequate?",
+      "answerability": "answerable",
+      "reference": "Multiple concomitant anti-TB medications are needed to prevent emergence of drug resistance.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "openfda",
+            "topic": "tuberculosis",
+            "chunk_id": "Isoniazid_openfda_0",
+            "source_id": "Isoniazid",
+            "source_title": "Isoniazid",
+            "excerpt": "active tuberculosis must be treated with multiple concomitant anti-tuberculosis medications to prevent the emergence of drug resistance. Single-drug treatment of active tuberculosis with isoniazid or any other medication, is inadequate therapy."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "openfda-034",
+      "question": "Which testing does the ampicillin label describe for gastrointestinal infections including Salmonella Typhi?",
+      "answerability": "answerable",
+      "reference": "Bacteriology studies to determine the causative organism and its susceptibility to ampicillin.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "openfda",
+            "topic": "typhoid",
+            "chunk_id": "Ampicillin_openfda_1",
+            "source_id": "Ampicillin",
+            "source_title": "Ampicillin",
+            "excerpt": "Bacteriology studies to determine the causative organisms and their susceptibility to ampicillin should be performed."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "openfda-035",
+      "question": "For which severe-asthma phenotype is Cinqair labeled as add-on maintenance therapy?",
+      "answerability": "answerable",
+      "reference": "Adults with an eosinophilic phenotype.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "openfda",
+            "topic": "asthma",
+            "chunk_id": "CINQAIR_openfda_0",
+            "source_id": "CINQAIR",
+            "source_title": "CINQAIR",
+            "excerpt": "add-on maintenance treatment of patients with severe asthma aged 18 years and older with an eosinophilic phenotype"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "openfda-036",
+      "question": "What COPD phenotype and history are specified in the roflumilast indication for lowering exacerbation risk?",
+      "answerability": "answerable",
+      "reference": "Severe COPD associated with chronic bronchitis and a history of exacerbations.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "openfda",
+            "topic": "copd",
+            "chunk_id": "Roflumilast_openfda_0",
+            "source_id": "Roflumilast",
+            "source_title": "Roflumilast",
+            "excerpt": "to reduce the risk of COPD exacerbations in patients with severe COPD associated with chronic bronchitis and a history of exacerbations."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "openfda-037",
+      "question": "What broad contraindication categories are listed for metformin hydrochloride tablets?",
+      "answerability": "answerable",
+      "reference": "Severe renal impairment, metformin hypersensitivity and acute or chronic metabolic acidosis including diabetic ketoacidosis.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "openfda",
+            "topic": "diabetes",
+            "chunk_id": "Metformin Hydrochloride_openfda_4",
+            "source_id": "Metformin Hydrochloride",
+            "source_title": "Metformin Hydrochloride",
+            "excerpt": "Severe renal impairment (eGFR below 30 mL/min/1.73 m 2 ) [ see Warnings and Precautions (5.1) ]. Hypersensitivity to metformin. Acute or chronic metabolic acidosis, including diabetic ketoacidosis, with or without coma."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "openfda-038",
+      "question": "Which post-infarction condition is specifically listed in the carvedilol indication?",
+      "answerability": "answerable",
+      "reference": "Left ventricular dysfunction following myocardial infarction in clinically stable patients.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "openfda",
+            "topic": "heart_failure",
+            "chunk_id": "Carvedilol_openfda_0",
+            "source_id": "Carvedilol",
+            "source_title": "Carvedilol",
+            "excerpt": "left ventricular dysfunction following myocardial infarction in clinically stable patients"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "openfda-039",
+      "question": "Which two seizure types are named for adjunctive levetiracetam therapy in its label?",
+      "answerability": "answerable",
+      "reference": "Myoclonic seizures in juvenile myoclonic epilepsy and primary generalized tonic-clonic seizures in idiopathic generalized epilepsy.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "openfda",
+            "topic": "epilepsy",
+            "chunk_id": "Levetiracetam_openfda_0",
+            "source_id": "Levetiracetam",
+            "source_title": "Levetiracetam",
+            "excerpt": "Myoclonic seizures in patients 12 years of age and older with juvenile myoclonic epilepsy (1.2) Primary generalized tonic-clonic seizures in patients 6 years of age and older with idiopathic generalized epilepsy (1.3)"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "openfda-040",
+      "question": "Which electrolyte and kidney-function problems are listed in the zoledronic acid injection contraindications?",
+      "answerability": "answerable",
+      "reference": "Hypocalcemia, creatinine clearance below 35 mL/min or evidence of acute renal impairment.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "openfda",
+            "topic": "osteoporosis",
+            "chunk_id": "zoledronic acid_openfda_8",
+            "source_id": "zoledronic acid",
+            "source_title": "zoledronic acid",
+            "excerpt": "Hypocalcemia [see Warnings and Precautions ( 5.2 )]. Creatinine clearance less than 35 mL/min and in those with evidence of acute renal impairment"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "who-001",
+      "question": "What sample type, analyzer and quality measures are recommended by the WHO guideline on haemoglobin cutoffs for measuring haemoglobin?",
+      "answerability": "answerable",
+      "reference": "Venous blood, automated haematology analyzers and high-quality control measures.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "who",
+            "topic": "anemia_in_pregnancy",
+            "chunk_id": "anemia in pregnancy_who_text_27",
+            "source_id": "anemia in pregnancy",
+            "source_title": "WHO guideline on anaemia",
+            "excerpt": "Use of venous blood, automated haematology analysers and high-quality control measures are recommended to measure haemoglobin concentration in individuals and populations."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "who-002",
+      "question": "Which equity principles underpin the stated purpose of the WHO guideline on anaemia assessment?",
+      "answerability": "answerable",
+      "reference": "Gender, equity and human rights approaches, with the goal of leaving no one behind.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "who",
+            "topic": "anemia_in_pregnancy",
+            "chunk_id": "anemia in pregnancy_who_text_12",
+            "source_id": "anemia in pregnancy",
+            "source_title": "WHO guideline on anaemia",
+            "excerpt": "The purpose of the guideline is to improve the diagnosis of anaemia, grounded in gender, equity and human rights approaches, with the aim of leaving no one behind"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "who-003",
+      "question": "Which psychological and caregiver interventions does the 2015 mhGAP child and adolescent emotional-disorder recommendation mention?",
+      "answerability": "answerable",
+      "reference": "Cognitive behavioural therapy, interpersonal psychotherapy and caregiver skills training.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "who",
+            "topic": "anxiety_disorder",
+            "chunk_id": "anxiety disorder+depression+epilepsy_who_text_18",
+            "source_id": "anxiety disorder+depression+epilepsy",
+            "source_title": "mhGAP guideline for mental, neurological and substance use disorders",
+            "excerpt": "Psychological interventions, such as cognitive behavioural therapy (CBT), interpersonal psychotherapy (IPT) for children and adolescents, and caregiver skills training focused on their caregivers, may be offered for the treatment of emotional disorders."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "who-004",
+      "question": "What time pattern of symptoms is described in the WHO PEN bronchial asthma section?",
+      "answerability": "answerable",
+      "reference": "Symptoms are episodic or seasonal, vary over time and intensity, and are worse at night and in the early morning.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "who",
+            "topic": "asthma",
+            "chunk_id": "asthma+copd_who_text_33",
+            "source_id": "asthma+copd",
+            "source_title": "WHO package of essential noncommunicable (PEN) disease interventions",
+            "excerpt": "These symptoms are episodic or seasonal, vary over time and intensity and are worse during night and early morning"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "who-005",
+      "question": "What economic and feasibility conditions does the WHO mammography position paper specify before implementing an organized screening programme?",
+      "answerability": "answerable",
+      "reference": "Demonstrated feasibility, cost-effectiveness and affordability in the relevant setting through pilot studies and modelling.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "who",
+            "topic": "breast_cancer",
+            "chunk_id": "breast cancer_who_text_36",
+            "source_id": "breast cancer",
+            "source_title": "WHO position paper on mammography screening",
+            "excerpt": "demonstrated feasibility, cost-effectiveness and affordability of the screening process in the respective setting through pilot studies and modelling"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "who-006",
+      "question": "Why does the WHO mammography position paper include shared decision-making as a condition of organized screening?",
+      "answerability": "answerable",
+      "reference": "So women's decisions are consistent with their values and preferences.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "who",
+            "topic": "breast_cancer",
+            "chunk_id": "breast cancer_who_text_14",
+            "source_id": "breast cancer",
+            "source_title": "WHO position paper on mammography screening",
+            "excerpt": "shared decision- making strategies are implemented so that women’s decisions are consis- tent with their values and preferences."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "who-007",
+      "question": "Which three symptoms are listed as suggestive of COPD in the WHO PEN chronic respiratory disease section?",
+      "answerability": "answerable",
+      "reference": "Breathlessness, chronic cough and sputum production; these are suggestive symptoms, not a definitive diagnosis.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "who",
+            "topic": "copd",
+            "chunk_id": "asthma+copd_who_text_37",
+            "source_id": "asthma+copd",
+            "source_title": "WHO package of essential noncommunicable (PEN) disease interventions",
+            "excerpt": "SYMPTOMS SUGGESTIVE OF COPD – Breathlessness (or a \"need for air\") – Chronic cough ? – Sputum (mucous) production"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "who-008",
+      "question": "According to WHO's total cardiovascular risk guideline, what trade-off occurs if the treatment threshold is lowered to include moderate-risk individuals?",
+      "answerability": "answerable",
+      "reference": "Potential benefit increases, but costs and potential harm increase as well.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "who",
+            "topic": "coronary_artery_disease",
+            "chunk_id": "coronary artery disease+heart failure+hyperlipidemia+stroke_who_text_25",
+            "source_id": "coronary artery disease+heart failure+hyperlipidemia+stroke",
+            "source_title": "Prevention of cardiovascular disease: guidelines for assessment and management of total cardiovascular risk",
+            "excerpt": "lower- ing the threshold for treatment will increase not only the benefi ts but also the costs and potential harm."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "who-009",
+      "question": "What supporting components accompany home pulse-oximetry monitoring in the WHO COVID-19 clinical management guideline?",
+      "answerability": "answerable",
+      "reference": "Patient and provider education plus appropriate follow-up; the recommendation was conditional with very low certainty evidence.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "who",
+            "topic": "covid-19",
+            "chunk_id": "covid-19_who_text_68",
+            "source_id": "covid-19",
+            "source_title": "Clinical management of COVID-19: living guideline",
+            "excerpt": "pulse oximetry monitoring at home as part of a package of care, including patient and provider education and appropriate follow-up (conditional recommendation, very low certainty evidence)."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "who-010",
+      "question": "What timing of multidisciplinary rehabilitation-team involvement is emphasized for critically ill COVID-19 patients in the guideline?",
+      "answerability": "answerable",
+      "reference": "Early involvement, with the aim of improving short- and long-term outcomes.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "who",
+            "topic": "covid-19",
+            "chunk_id": "covid-19_who_text_101",
+            "source_id": "covid-19",
+            "source_title": "Clinical management of COVID-19: living guideline",
+            "excerpt": "Especially for critically ill patients, the early involvement of the multidisciplinary rehabilitation team is paramount to improve short- and long-term outcomes."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "who-011",
+      "question": "Why does the WHO dengue clinical management handbook emphasize monitoring warning signs and other clinical parameters?",
+      "answerability": "answerable",
+      "reference": "To recognize progression to the critical phase.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "who",
+            "topic": "dengue_fever",
+            "chunk_id": "dengue fever_who_text_12",
+            "source_id": "dengue fever",
+            "source_title": "Handbook for clinical management of dengue",
+            "excerpt": "it is crucial to monitor for warning signs and other clinical parameters (Textbox C) in order to recognize progression to the critical phase."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "who-012",
+      "question": "What two early indications of plasma leakage are described in the WHO dengue handbook?",
+      "answerability": "answerable",
+      "reference": "Persistent vomiting and severe abdominal pain.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "who",
+            "topic": "dengue_fever",
+            "chunk_id": "dengue fever_who_text_15",
+            "source_id": "dengue fever",
+            "source_title": "Handbook for clinical management of dengue",
+            "excerpt": "Persistent vomiting and severe abdominal pain are early indications of plasma leakage"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "who-013",
+      "question": "What two evidence-review topics were listed under depression in the 2015 mhGAP update?",
+      "answerability": "answerable",
+      "reference": "Antidepressants compared with psychological treatment for moderate-severe depression, and comparison of different psychological-treatment formats.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "who",
+            "topic": "depression",
+            "chunk_id": "anxiety disorder+depression+epilepsy_who_text_43",
+            "source_id": "anxiety disorder+depression+epilepsy",
+            "source_title": "mhGAP guideline for mental, neurological and substance use disorders",
+            "excerpt": "Depression DEP1: Antidepressant medication in comparison with psychological treatment for moderate- severe depressive disorder [New 2015] Mental Health GAP Action Programme Guideline Update 2015 26 DEP2: Comparative effectiveness of different formats of psychological treatments for depressive disorder [New 2015]"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "who-014",
+      "question": "What information is included in the WHO diabetes monitoring framework's metadata for each indicator?",
+      "answerability": "answerable",
+      "reference": "Purpose and definition, target population, estimation method, disaggregation variables and data sources.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "who",
+            "topic": "diabetes",
+            "chunk_id": "diabetes_who_text_34",
+            "source_id": "diabetes",
+            "source_title": "Guidance on global monitoring for diabetes prevention and control",
+            "excerpt": "Metadata offers critical details for each indicator, encompassing its purpose and definition, target population, estimation method, variables for disaggregation, and data sources."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "who-015",
+      "question": "Which two measures are used in the framework's listed indicators of glycaemic control among people with diabetes?",
+      "answerability": "answerable",
+      "reference": "Glycated haemoglobin (HbA1c) and fasting plasma glucose.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "who",
+            "topic": "diabetes",
+            "chunk_id": "diabetes_who_text_37",
+            "source_id": "diabetes",
+            "source_title": "Guidance on global monitoring for diabetes prevention and control",
+            "excerpt": "33. Glycaemic control among people with diabetes based on glycated haemoglobin (HbA1c) Indicators and metadata Guidance on global monitoring for diabetes prevention and control: framework, indicators and application 34. Glycaemic control among people with diabetes based on fasting plasma glucose"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "who-016",
+      "question": "Which other WHO guideline was the epilepsy and seizure content of the 2015 mhGAP update intended to link to?",
+      "answerability": "answerable",
+      "reference": "The Paediatric Emergency Triage Assessment and Treatment Guidelines on Fluids, Oxygen therapy and Seizures.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "who",
+            "topic": "epilepsy",
+            "chunk_id": "anxiety disorder+depression+epilepsy_who_text_25",
+            "source_id": "anxiety disorder+depression+epilepsy",
+            "source_title": "mhGAP guideline for mental, neurological and substance use disorders",
+            "excerpt": "Some recommendations from the mhGAP updated guideline on epilepsy and seizures will be linked to Paediatric Emergency Triage Assessment and Treatment Guidelines on Fluids, Oxygen therapy and Seizures"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "who-017",
+      "question": "Which current disease symptoms should a comprehensive cardiovascular clinical history cover according to WHO's risk-management guideline?",
+      "answerability": "answerable",
+      "reference": "Symptoms of coronary heart disease, heart failure, cerebrovascular and peripheral vascular disease, diabetes and renal disease.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "who",
+            "topic": "heart_failure",
+            "chunk_id": "coronary artery disease+heart failure+hyperlipidemia+stroke_who_text_39",
+            "source_id": "coronary artery disease+heart failure+hyperlipidemia+stroke",
+            "source_title": "Prevention of cardiovascular disease: guidelines for assessment and management of total cardiovascular risk",
+            "excerpt": "current symptoms of coronary heart disease, heart failure, cerebrovascular disease, peripheral vascular disease, diabetes, and renal disease"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "who-018",
+      "question": "What blood measurements does the WHO chronic hepatitis B guideline describe as the basis of the non-invasive APRI liver fibrosis index?",
+      "answerability": "answerable",
+      "reference": "Aspartate aminotransferase (AST) and platelet concentrations.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "who",
+            "topic": "hepatitis_b",
+            "chunk_id": "hepatitis b_who_text_18",
+            "source_id": "hepatitis b",
+            "source_title": "Guidelines for the prevention, care and treatment of persons with chronic hepatitis B infection",
+            "excerpt": "Aspartate aminotransferase (AST)-to-platelet ratio index (APRI) is a simple index for estimating hepatic fibrosis based on a formula derived from AST and platelet concentrations."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "who-019",
+      "question": "How does the WHO hepatitis B guideline distinguish secondary antiviral treatment failure in settings with HBV DNA testing?",
+      "answerability": "answerable",
+      "reference": "A rebound of HBV DNA from the nadir of at least one log unit after an initial antiviral treatment effect.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "who",
+            "topic": "hepatitis_b",
+            "chunk_id": "hepatitis b_who_text_16",
+            "source_id": "hepatitis b",
+            "source_title": "Guidelines for the prevention, care and treatment of persons with chronic hepatitis B infection",
+            "excerpt": "Secondary antiviral treatment failure may be defined as a rebound of HBV DNA levels of ≥1 x log IU/mL from 10 the nadir in persons with an initial antiviral treatment effect"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "who-020",
+      "question": "What limitation in study design did the WHO systematic review of immediate treatment of recently acquired HCV identify?",
+      "answerability": "answerable",
+      "reference": "It found no randomized controlled trials or comparative studies; 12 non-comparative studies were included.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "who",
+            "topic": "hepatitis_c",
+            "chunk_id": "hepatitis c_who_text_8",
+            "source_id": "hepatitis c",
+            "source_title": "Guidelines for the care and treatment of persons diagnosed with chronic hepatitis C virus infection",
+            "excerpt": "No randomized controlled trials nor comparative studies were identified in the systematic review. Twelve non-comparative studies were included."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "who-021",
+      "question": "What individual benefit and follow-up concern does the WHO hepatitis C document associate with earlier treatment after diagnosis?",
+      "answerability": "answerable",
+      "reference": "Earlier cure rather than waiting, avoiding the associated risk of loss to follow-up and increasing patient choices.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "who",
+            "topic": "hepatitis_c",
+            "chunk_id": "hepatitis c_who_text_10",
+            "source_id": "hepatitis c",
+            "source_title": "Guidelines for the care and treatment of persons diagnosed with chronic hepatitis C virus infection",
+            "excerpt": "Improved identification and treatment of recently acquired HCV may bring benefits to the individual of being cured as soon as possible after diagnosis, rather than having to wait to access treatment and the associated risk of loss-to-follow-up, and thus would increase patient choices."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "who-022",
+      "question": "In the WHO updated HIV clinical management document, what drug-containing regimens are identified as preferred for initial treatment or after failure of an NNRTI-based regimen?",
+      "answerability": "answerable",
+      "reference": "Dolutegravir-containing regimens.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "who",
+            "topic": "hiv_aids",
+            "chunk_id": "hiv aids_who_text_13",
+            "source_id": "hiv aids",
+            "source_title": "WHO updated recommendations on HIV clinical management",
+            "excerpt": "Dolutegravir (DTG)-containing regimens remain the preferred choice for initial treatment or for those failing a regimen based on a non- nucleoside transcriptase reverse inhibitor (NNRTI)."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "who-023",
+      "question": "What two recommendation attributes does the WHO updated HIV management guideline say are included in its summary of unchanged, updated and new recommendations?",
+      "answerability": "answerable",
+      "reference": "Strength of recommendation and certainty of the evidence.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "who",
+            "topic": "hiv_aids",
+            "chunk_id": "hiv aids_who_text_17",
+            "source_id": "hiv aids",
+            "source_title": "WHO updated recommendations on HIV clinical management",
+            "excerpt": "including the strength of the recommendation and certainty of the evidence."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "who-024",
+      "question": "Why does the WHO cardiovascular risk guideline explain that people with very high baseline cardiovascular risk can avoid more events from a relative risk reduction?",
+      "answerability": "answerable",
+      "reference": "The same relative risk reduction is applied to a higher baseline risk, so more events can be avoided.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "who",
+            "topic": "hyperlipidemia",
+            "chunk_id": "coronary artery disease+heart failure+hyperlipidemia+stroke_who_text_21",
+            "source_id": "coronary artery disease+heart failure+hyperlipidemia+stroke",
+            "source_title": "Prevention of cardiovascular disease: guidelines for assessment and management of total cardiovascular risk",
+            "excerpt": "People at very high CVD risk would benefi t more, in terms of number of events avoided, because the relative risk reduction would be applied to a higher baseline risk"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "who-025",
+      "question": "Which patient population is targeted by the WHO guideline on pharmacological treatment of hypertension in adults?",
+      "answerability": "answerable",
+      "reference": "Adult non-pregnant patients who were appropriately diagnosed with hypertension and counselled about lifestyle modifications.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "who",
+            "topic": "hypertension",
+            "chunk_id": "hypertension_who_text_9",
+            "source_id": "hypertension",
+            "source_title": "Guideline for the pharmacological treatment of hypertension in adults",
+            "excerpt": "The recommendations target adult, non-pregnant patients who were appropriately diagnosed with hypertension and counselled about life-style modifications."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "who-026",
+      "question": "What evidence gap does the WHO hypertension guideline identify when discussing follow-up intervals after starting hypertension medication?",
+      "answerability": "answerable",
+      "reference": "There were very few comparative studies of different follow-up lengths.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "who",
+            "topic": "hypertension",
+            "chunk_id": "hypertension_who_text_49",
+            "source_id": "hypertension",
+            "source_title": "Guideline for the pharmacological treatment of hypertension in adults",
+            "excerpt": "There was a minimal number of comparative studies that evaluated different follow-up lengths after initiation of HTN medications."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "who-027",
+      "question": "In what vector-resistance setting does WHO discuss pyrethroid-PBO nets as an alternative to pyrethroid-only nets?",
+      "answerability": "answerable",
+      "reference": "Areas with ongoing malaria transmission where the principal malaria vectors have pyrethroid resistance.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "who",
+            "topic": "malaria",
+            "chunk_id": "malaria_who_text_8",
+            "source_id": "malaria",
+            "source_title": "WHO guidelines for malaria",
+            "excerpt": "areas with ongoing malaria transmission where the principal malaria vector(s) exhibit pyrethroid resistance."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "who-028",
+      "question": "What budget and coverage trade-off does the WHO malaria guideline identify for deployment of pyrethroid-PBO nets?",
+      "answerability": "answerable",
+      "reference": "Ensure resources cover the extra cost without affecting coverage of populations at risk.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "who",
+            "topic": "malaria",
+            "chunk_id": "malaria_who_text_9",
+            "source_id": "malaria",
+            "source_title": "WHO guidelines for malaria",
+            "excerpt": "determine whether resources are adequate to cover the extra cost of pyrethroid-PBO ITNs, while ensuring that coverage of populations at risk of malaria is not affected"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "who-029",
+      "question": "What geographical importation-risk condition is identified in the WHO malaria guideline when considering mass drug administration programmes?",
+      "answerability": "answerable",
+      "reference": "Limited risk of malaria importation from adjacent communities or travel to endemic areas.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "who",
+            "topic": "malaria",
+            "chunk_id": "malaria_who_text_29",
+            "source_id": "malaria",
+            "source_title": "WHO guidelines for malaria",
+            "excerpt": "MDA should be considered only for geographical areas where there is limited risk of importation of malaria either from adjacent communities or through travel of the population to endemic areas."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "who-030",
+      "question": "Which two assessment methods does the WHO severe acute malnutrition guideline describe for community screening of children aged 6–59 months?",
+      "answerability": "answerable",
+      "reference": "Measurement of mid-upper arm circumference and examination for bilateral pitting oedema.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "who",
+            "topic": "malnutrition",
+            "chunk_id": "malnutrition_who_text_9",
+            "source_id": "malnutrition",
+            "source_title": "Guideline: updates on the management of severe acute malnutrition in infants and children",
+            "excerpt": "measure the mid-upper arm circumference of infants and children who are 6–59 months of age and examine them for bilateral pitting oedema."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "who-031",
+      "question": "What clinical conditions does WHO describe for transferring a hospitalized child with severe acute malnutrition to outpatient care?",
+      "answerability": "answerable",
+      "reference": "Resolving medical complications including oedema, good appetite, and being clinically well and alert.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "who",
+            "topic": "malnutrition",
+            "chunk_id": "malnutrition_who_text_11",
+            "source_id": "malnutrition",
+            "source_title": "Guideline: updates on the management of severe acute malnutrition in infants and children",
+            "excerpt": "when their medical complications, including oedema, are resolving and they have a good appetite, and are clinically well and alert."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "who-032",
+      "question": "What governance safeguards does WHO's 2021 obesity discussion paper propose for a whole-of-government and whole-of-society approach?",
+      "answerability": "answerable",
+      "reference": "Safeguards against conflicts of interest and active inclusion of representatives of at-risk and marginalized populations.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "who",
+            "topic": "obesity",
+            "chunk_id": "obesity_who_text_13",
+            "source_id": "obesity",
+            "source_title": "WHO discussion paper on obesity",
+            "excerpt": "Whole-of-government and whole-of-society approach, with adequate safeguards against conflicts of interest and actively including representatives of at risk and marginalized populations."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "who-033",
+      "question": "What social-protection goals are proposed in WHO's 2021 obesity discussion paper?",
+      "answerability": "answerable",
+      "reference": "Improving access to healthy diets and promoting sustainability and socioeconomic equity through social protection programmes.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "who",
+            "topic": "obesity",
+            "chunk_id": "obesity_who_text_18",
+            "source_id": "obesity",
+            "source_title": "WHO discussion paper on obesity",
+            "excerpt": "Design social protection programmes (including cash transfers) that facilitate the access to healthy diets and promote sustainability and socioeconomic equity."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "who-034",
+      "question": "What simple clinical signs are used in WHO's revised childhood pneumonia severity classification?",
+      "answerability": "answerable",
+      "reference": "Fast breathing, chest indrawing and general danger signs.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "who",
+            "topic": "pneumonia",
+            "chunk_id": "pneumonia_who_text_10",
+            "source_id": "pneumonia",
+            "source_title": "Revised WHO classification and treatment of childhood pneumonia at health facilities",
+            "excerpt": "classifying the severity of illness using simple clinical signs such as fast breathing, chest indrawing and general danger signs"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "who-035",
+      "question": "Which two child population groups were covered by the two expert consultations for the WHO revised childhood pneumonia recommendations?",
+      "answerability": "answerable",
+      "reference": "HIV-infected or HIV-exposed infants and children, and non-HIV-affected infants and children.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "who",
+            "topic": "pneumonia",
+            "chunk_id": "pneumonia_who_text_12",
+            "source_id": "pneumonia",
+            "source_title": "Revised WHO classification and treatment of childhood pneumonia at health facilities",
+            "excerpt": "preventing and managing pneu- monia in HIV-infected and -exposed infants and children (9) and 2) for managing pneumonia in non-HIV-affected infants and children (5)."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "who-036",
+      "question": "What does the WHO total cardiovascular risk guideline say its accompanying charts enable?",
+      "answerability": "answerable",
+      "reference": "Targeting treatment according to simple predictions of absolute cardiovascular risk.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "who",
+            "topic": "stroke",
+            "chunk_id": "coronary artery disease+heart failure+hyperlipidemia+stroke_who_text_13",
+            "source_id": "coronary artery disease+heart failure+hyperlipidemia+stroke",
+            "source_title": "Prevention of cardiovascular disease: guidelines for assessment and management of total cardiovascular risk",
+            "excerpt": "allow treatment to be targeted accord- ing to simple predictions of absolute cardiovascular risk."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "who-037",
+      "question": "How does the WHO tuberculosis module define pre-XDR-TB?",
+      "answerability": "answerable",
+      "reference": "TB caused by strains meeting MDR/RR-TB criteria that are also resistant to any fluoroquinolone.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "who",
+            "topic": "tuberculosis",
+            "chunk_id": "tuberculosis_who_text_8",
+            "source_id": "tuberculosis",
+            "source_title": "WHO consolidated guidelines on tuberculosis: Module 4 Treatment",
+            "excerpt": "TB caused by Mycobacterium tuberculosis (M. tuberculosis) strains that fulfil the definition of MDR/RR-TB and that are also resistant to any fluoroquinolone."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "who-038",
+      "question": "How does WHO distinguish the strength of strong versus conditional recommendations in the tuberculosis treatment module?",
+      "answerability": "answerable",
+      "reference": "For strong recommendations the group is confident desirable effects outweigh undesirable effects; for conditional ones the group considers that they probably outweigh them.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "who",
+            "topic": "tuberculosis",
+            "chunk_id": "tuberculosis_who_text_18",
+            "source_id": "tuberculosis",
+            "source_title": "WHO consolidated guidelines on tuberculosis: Module 4 Treatment",
+            "excerpt": "For strong recommendations, the GDG is confident that the desirable effects of adherence to the recommendation outweigh the undesirable effects. For conditional recommendations, the GDG considers that the desirable effects probably outweigh the undesirable effects."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "who-039",
+      "question": "Which laboratory method does the WHO background document on typhoid fever describe as the mainstay of diagnosis rather than a suggestive antibody response?",
+      "answerability": "answerable",
+      "reference": "Blood culture.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "who",
+            "topic": "typhoid",
+            "chunk_id": "typhoid_who_text_18",
+            "source_id": "typhoid",
+            "source_title": "Background document: the diagnosis, treatment and prevention of typhoid fever",
+            "excerpt": "detection of a specific antibody response is suggestive of typhoid fever but not definitive. Blood culture is the mainstay of the diagnosis of this disease."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "who-040",
+      "question": "According to WHO's typhoid background document, where do typhoid organisms reach after ingestion in contaminated food or water?",
+      "answerability": "answerable",
+      "reference": "They pass through the pylorus and reach the small intestine.",
+      "gold_evidence_groups": [
+        [
+          {
+            "source": "who",
+            "topic": "typhoid",
+            "chunk_id": "typhoid_who_text_8",
+            "source_id": "typhoid",
+            "source_title": "Background document: the diagnosis, treatment and prevention of typhoid fever",
+            "excerpt": "After ingestion in food or water, typhoid organisms pass through the pylorus and reach the small intestine."
+          }
+        ]
+      ]
+    }
+  ]
+}

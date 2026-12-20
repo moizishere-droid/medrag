@@ -26,7 +26,7 @@ RAW_WHO_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."
 WHO_TABLE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "data", "tables", "who"))
 CHUNK_OUTPUT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "data", "processed", "chunks"))
 
-# WHO topics with a real guideline (24 of 36 - see docs/phase04_report.md),
+# WHO topics with a real guideline (24 of 36 - see docs/phases/phase04_report.md),
 # grouped by underlying shared document (matching run_who_ingestion.py's
 # TOPIC_DOCS groupings) - each group is chunked ONCE via chunk_who_guideline,
 # then the identical resulting chunks are saved under every topic file in

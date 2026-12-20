@@ -2,6 +2,7 @@ import streamlit as st
 import requests
 import os
 import time
+import logging
 import uuid
 import sys
 from pathlib import Path
@@ -18,6 +19,11 @@ from chat_stream import read_chat_response, ChatStreamError
 API_URL = os.environ.get("MEDRAG_API_URL", "http://127.0.0.1:8000").rstrip("/")
 BROWSER_API_URL = os.environ.get("MEDRAG_BROWSER_API_URL", os.environ.get("MEDRAG_API_URL", "http://localhost:8000")).rstrip("/")
 auth_bridge = components.declare_component("medrag_auth", path=str(Path(__file__).parent / "auth_bridge"))
+logger = logging.getLogger("medrag.frontend")
+if not logger.handlers:
+    logger.addHandler(logging.StreamHandler())
+    logger.setLevel(logging.INFO)
+    logger.propagate = False
 
 st.set_page_config(page_title="MedRAG · Research workspace", page_icon="✦", layout="wide", initial_sidebar_state="auto")
 apply_theme()
@@ -56,7 +62,7 @@ except (requests.exceptions.RequestException, KeyError) as exc:
 
 def clear_login():
     st.session_state.pop("public_status_cache", None)
-    keys = {"access_token", "username", "current_session_id", "messages", "last_uploaded_key", "pending_question", "pending_files", "selected_session_id", "topic_titles", "session_titles", "last_known_sessions", "sessions_load_failed"}
+    keys = {"access_token", "username", "current_session_id", "messages", "last_uploaded_key", "pending_question", "pending_files", "selected_session_id", "topic_titles", "session_titles", "last_known_sessions", "sessions_load_failed", "last_document_list", "source_figure_cache"}
     keys.update(key for key in st.session_state if key.startswith("pdf_upload:"))
     for key in keys:
         st.session_state.pop(key, None)
@@ -78,9 +84,21 @@ if pending := st.session_state.get("auth_action"):
         st.session_state.pop("auth_action", None)
         if result.get("error"):
             st.session_state.auth_feedback = {
-                "title": "Unable to sign out" if pending["action"] == "logout" else "Unable to sign in" if pending["action"] == "login" else "Unable to create account",
+                "title": "Unable to sign out" if pending["action"] == "logout" else "Unable to sign in" if pending["action"] == "login" else "Unable to resend confirmation" if pending["action"] == "resend" else "Unable to create account",
                 "message": result["error"], "success": False,
             }
+            st.rerun()
+        elif pending["action"] in {"register", "resend"}:
+            if not result.get("verification_required"):
+                st.session_state.auth_feedback = {"title": "Confirmation unavailable", "message": "Please try again.", "success": False}
+            else:
+                st.query_params.clear()
+                st.query_params["page"] = "login"
+                st.session_state.auth_feedback = {
+                    "title": "Check your email",
+                    "message": "We sent a confirmation link. Open your email and select Confirm email before logging in. Check your spam folder if needed.",
+                    "success": True, "button": "Back to login",
+                }
             st.rerun()
         else:
             clear_login()
@@ -96,7 +114,7 @@ if pending := st.session_state.get("auth_action"):
                 st.session_state.access_token = token
                 st.session_state.ignore_cookie = False
                 st.session_state.auth_feedback = {
-                    "title": "Account created" if pending["action"] == "register" else "Welcome back",
+                    "title": "Welcome back",
                     "message": "You are signed in. Your research workspace is ready.", "success": True,
                 }
             st.rerun()
@@ -215,7 +233,18 @@ if st.sidebar.button("＋ New conversation", use_container_width=True):
     except requests.exceptions.RequestException as e:
         st.sidebar.error(f"Session creation failed: {e}")
 
-sessions = load_sessions()
+# Submitting into the already-selected chat must not wait on unrelated sidebar
+# reads. Use only the previous successful, browser-session-local snapshot;
+# normal renders (including refresh, session switch and post-send) load fresh.
+pending = st.session_state.get("pending_question") or {}
+previous_sessions = st.session_state.get("last_known_sessions", [])
+fast_turn = bool(
+    workspace_view == "chat" and pending.get("session_id") is not None
+    and pending["session_id"] == st.session_state.current_session_id
+    and not st.session_state.get("sessions_load_failed")
+    and any(s["session_id"] == pending["session_id"] for s in previous_sessions)
+)
+sessions = previous_sessions if fast_turn else load_sessions()
 if sessions:
     # Stable IDs prevent renamed/reordered session dictionaries from resetting
     # the widget and loading an empty history during a chat-input submission.
@@ -264,15 +293,22 @@ st.sidebar.divider()
 # Uploaded evidence remains scoped to the selected conversation.
 if st.session_state.current_session_id is not None:
     try:
-        uploaded_response = api_get(f"{API_URL}/sessions/{st.session_state.current_session_id}/documents", timeout=5)
-        uploaded_response.raise_for_status()
-        uploaded_documents = uploaded_response.json().get("documents", [])
+        current_sid = st.session_state.current_session_id
+        previous_documents = st.session_state.get("last_document_list", {})
+        if fast_turn and previous_documents.get("session_id") == current_sid:
+            uploaded_documents = previous_documents["documents"]
+        else:
+            uploaded_response = api_get(f"{API_URL}/sessions/{current_sid}/documents", timeout=5)
+            uploaded_response.raise_for_status()
+            uploaded_documents = uploaded_response.json().get("documents", [])
+            st.session_state.last_document_list = {"session_id": current_sid, "documents": uploaded_documents}
         if uploaded_documents:
             st.sidebar.caption("PDFs already indexed in this chat")
             for document in uploaded_documents:
                 st.sidebar.text(f"{document['filename']} ({document['chunk_count']} chunks)")
             st.sidebar.caption("These files remain available after refresh or sign-out when you return to this chat.")
     except requests.exceptions.RequestException:
+        st.session_state.pop("last_document_list", None)
         st.sidebar.warning("The indexed PDF list is temporarily unavailable. This does not mean your files were deleted.")
 
 # --- main area ---
@@ -297,7 +333,7 @@ with st.container(key="research_chat"):
         files = [] if isinstance(submitted, str) else submitted.files
         if prompt or files:
             sid = st.session_state.current_session_id
-            st.session_state.pending_question = {"session_id": sid, "message": prompt}
+            st.session_state.pending_question = {"session_id": sid, "message": prompt, "submitted_at": time.perf_counter()}
             st.session_state.pending_files = [
                 {"name": file.name, "bytes": file.getvalue(), "id": file.file_id} for file in files
             ]
@@ -349,10 +385,24 @@ with st.container(key="research_chat"):
                     try:
                         # Fetch through the authenticated API; Streamlit sends
                         # image bytes to the browser, never the bearer token.
-                        response = api_get(f"{API_URL}/media/who/{filename}", timeout=5, retry_reads=False)
-                        response.raise_for_status()
-                        st.image(response.content, caption=caption)
+                        # Only reuse already-rendered curated WHO media during
+                        # a submission rerun. Never cache private upload content
+                        # or reuse bytes across browser sessions/accounts.
+                        cache = st.session_state.setdefault("source_figure_cache", {})
+                        if fast_turn and filename in cache:
+                            content = cache[filename]
+                        else:
+                            response = api_get(f"{API_URL}/media/who/{filename}", timeout=5, retry_reads=False)
+                            response.raise_for_status()
+                            content = response.content
+                            if len(content) <= 2 * 1024 * 1024:
+                                cache.pop(filename, None)
+                                cache[filename] = content
+                                while len(cache) > 8 or sum(map(len, cache.values())) > 8 * 1024 * 1024:
+                                    cache.pop(next(iter(cache)))
+                        st.image(content, caption=caption)
                     except requests.exceptions.RequestException:
+                        st.session_state.get("source_figure_cache", {}).pop(filename, None)
                         st.warning("This source figure is temporarily unavailable. The answer and citations are still available.")
 
     # render existing messages
@@ -441,10 +491,15 @@ with st.container(key="research_chat"):
             answer_view = st.empty()
             progress.caption("Searching your sources…")
             partial = []
+            submitted_at = pending.get("submitted_at", time.perf_counter())
+            first_delta = [False]
             def show_stream_event(event):
                 if event["type"] == "delta":
                     partial.append(event["text"])
                     answer_view.markdown("".join(partial) + " ▌")
+                    if not first_delta[0] and event["text"].strip():
+                        first_delta[0] = True
+                        logger.info("Frontend first text rendered in %.3f seconds from submission callback", time.perf_counter() - submitted_at)
                 elif event["type"] == "reset":
                     partial.clear()
                     answer_view.empty()
@@ -466,6 +521,7 @@ with st.container(key="research_chat"):
                 resp.raise_for_status()
                 data = read_chat_response(resp, show_stream_event)
                 answer_view.markdown(data["answer"])
+                logger.info("Frontend answer complete in %.3f seconds from submission callback", time.perf_counter() - submitted_at)
                 st.session_state.messages.append(
                     {
                         "role": "assistant",

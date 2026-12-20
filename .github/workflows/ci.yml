@@ -1,4 +1,4 @@
-name: MedRAG CI
+name: MedRAG CI/CD
 
 on:
   push:
@@ -10,7 +10,8 @@ permissions:
 
 concurrency:
   group: medrag-ci-${{ github.ref }}
-  cancel-in-progress: true
+  # Never interrupt a main-branch deployment when a new commit arrives.
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
   tests:
@@ -26,7 +27,9 @@ jobs:
         with:
           node-version: '22'
       - name: Browser authentication bridge tests
-        run: node --test tests/frontend/auth_bridge.test.cjs
+        run: node --test tests/frontend/*.test.cjs
+      - name: Validate source-linked RAG evaluation dataset (offline)
+        run: python3 backend/scripts/run_quality_evaluation.py
       - name: Prepare disposable reports directory
         run: mkdir -p "$MEDRAG_CI_REPORTS" && chmod 777 "$MEDRAG_CI_REPORTS"
       - name: Build test environment
@@ -58,3 +61,56 @@ jobs:
       - name: Remove disposable stack
         if: always()
         run: docker compose -f deploy/compose.ci.yml down -v --remove-orphans
+
+  deploy:
+    name: Deploy verified revision to Modal
+    needs: tests
+    if: >-
+      needs.tests.result == 'success' &&
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'push' || github.event_name == 'workflow_dispatch') &&
+      vars.ENABLE_MODAL_DEPLOY == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    environment:
+      name: production
+      url: https://moizishere-droid--medrag.modal.run/
+    concurrency:
+      group: medrag-modal-production
+      cancel-in-progress: false
+    steps:
+      - name: Checkout the tested revision
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install deployment and smoke-check dependencies
+        run: python -m pip install -r deploy/requirements-modal.txt requests==2.34.2
+      - name: Deploy existing production application
+        env:
+          MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+          MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+        run: |
+          if [[ -z "$MODAL_TOKEN_ID" || -z "$MODAL_TOKEN_SECRET" ]]; then
+            echo "Configure both Modal deployment secrets before enabling CD."
+            exit 1
+          fi
+          modal deploy --env main --tag "${GITHUB_SHA:0:12}" deploy/modal_app.py
+      - name: Verify public health and authorization
+        env:
+          MEDRAG_PUBLIC_URL: https://moizishere-droid--medrag.modal.run
+        run: |
+          # The hosted startup page may precede model/database readiness.
+          for attempt in $(seq 1 16); do
+            echo "Read-only smoke check attempt $attempt/16"
+            if python deploy/http_smoke.py "$MEDRAG_PUBLIC_URL"; then
+              exit 0
+            fi
+            if [[ "$attempt" -lt 16 ]]; then sleep 20; fi
+          done
+          echo "Deployment did not become healthy within the retry window; review Modal logs."
+          exit 1

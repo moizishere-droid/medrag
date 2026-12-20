@@ -65,19 +65,27 @@ def account_form(page):
             with st.form('login' if not signup else 'signup'):
                 st.title('Create your account' if signup else 'Welcome back')
                 st.caption('Start building your research workspace.' if signup else 'Log in to your MedRAG workspace.')
-                username = st.text_input('Username', max_chars=64, placeholder='Choose a username' if signup else 'Enter your username')
+                username = st.text_input('Username' if signup else 'Username or email', max_chars=64 if signup else 254,
+                                         placeholder='Choose a username' if signup else 'Enter your username or email')
+                email = st.text_input('Email address', max_chars=254, placeholder='you@example.com') if signup else None
+                if signup:
+                    st.caption('We will send a confirmation link to this email address.')
                 password = st.text_input('Password', type='password', max_chars=128, placeholder='At least 12 characters')
                 confirm = st.text_input('Confirm password', type='password', max_chars=128) if signup else password
                 submitted = st.form_submit_button('Please wait…' if busy else 'Create account →' if signup else 'Log in →', type='primary', use_container_width=True, disabled=busy)
-                if submitted:
+                resend = st.form_submit_button('Resend confirmation email', use_container_width=True, disabled=busy) if not signup else False
+                if submitted or resend:
                     if signup and password != confirm:
                         st.session_state.auth_feedback = {'title': 'Check your password', 'message': 'The passwords do not match.', 'success': False}
                         st.rerun()
-                    elif not username or not password:
-                        st.session_state.auth_feedback = {'title': 'Complete your details', 'message': 'Enter your username and password.', 'success': False}
+                    elif not username or not password or (signup and not email):
+                        st.session_state.auth_feedback = {'title': 'Complete your details', 'message': 'Enter your username, email and password.' if signup else 'Enter your username or email and password.', 'success': False}
                         st.rerun()
                     else:
-                        return {'action': 'register' if signup else 'login', 'credentials': {'username': username, 'password': password}}
+                        credentials = {'username': username, 'password': password}
+                        if signup:
+                            credentials['email'] = email
+                        return {'action': 'register' if signup else 'resend' if resend else 'login', 'credentials': credentials}
             if st.button('Already have an account? Log in' if signup else 'New to MedRAG? Create an account', type='tertiary', disabled=busy):
                 navigate('login' if signup else 'signup')
     footer()
@@ -95,7 +103,7 @@ def show_auth_feedback():
             st.success(feedback['message'])
         else:
             st.error(feedback['message'])
-        if st.button('Continue to workspace' if feedback['success'] else 'Try again', type='primary', use_container_width=True):
+        if st.button(feedback.get('button', 'Continue to workspace' if feedback['success'] else 'Try again'), type='primary', use_container_width=True):
             st.rerun()
 
     feedback_dialog()

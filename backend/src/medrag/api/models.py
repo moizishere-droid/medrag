@@ -7,8 +7,10 @@ FastAPI's auto-generated /docs UI.
 from typing import List, Optional
 from datetime import datetime
 from pydantic import BaseModel, Field, field_validator
+import re
 from uuid import UUID
 from medrag.generation.limits import MAX_QUESTION_CHARACTERS, MAX_TITLE_CHARACTERS
+from medrag.api.email_address import normalize_email
 
 
 class CreateSessionRequest(BaseModel):
@@ -16,13 +18,43 @@ class CreateSessionRequest(BaseModel):
 
 
 class Credentials(BaseModel):
+    # The existing JSON field is retained for client compatibility; it now
+    # accepts a username or an email for sign-in.
+    username: str = Field(min_length=3, max_length=254)
+    password: str = Field(min_length=12, max_length=128)
+
+    @field_validator("username")
+    @classmethod
+    def normalize_username(cls, value):
+        if "@" in value:
+            return normalize_email(value)
+        if not re.fullmatch(r"[A-Za-z0-9_.-]{3,64}", value):
+            raise ValueError("Enter a valid username or email.")
+        return value.lower()
+
+
+class RegistrationCredentials(BaseModel):
     username: str = Field(min_length=3, max_length=64, pattern=r"^[A-Za-z0-9_.-]+$")
+    email: str = Field(min_length=3, max_length=254)
     password: str = Field(min_length=12, max_length=128)
 
     @field_validator("username")
     @classmethod
     def normalize_username(cls, value):
         return value.lower()
+
+    @field_validator("email")
+    @classmethod
+    def validate_email(cls, value):
+        return normalize_email(value)
+
+
+class VerificationRequest(BaseModel):
+    token: str = Field(min_length=43, max_length=43, pattern=r"^[A-Za-z0-9_-]+$")
+
+
+class VerificationPending(BaseModel):
+    status: str = "verification_required"
 
 
 class TokenResponse(BaseModel):

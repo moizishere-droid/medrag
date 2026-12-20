@@ -10,7 +10,7 @@ function setup() {
   let handler;
   const context={URL,document:{referrer:'https://demo.example/chat'},
     window:{location:{origin:'https://demo.example'},parent,addEventListener:(type,fn)=>{handler=fn;}},
-    fetch:async(url,options)=>{calls.push({url,options});return {ok:true,json:async()=>({access_token:'synthetic-token'})};},setTimeout:fn=>fn()};
+    fetch:async(url,options)=>{calls.push({url,options});return {ok:true,json:async()=>url.endsWith('/register')||url.endsWith('/resend')?{status:'verification_required'}:{access_token:'synthetic-token'}};},setTimeout:fn=>fn()};
   vm.runInNewContext(script,context);
   return {calls,sent,parent,render:(args,extra={})=>handler({source:parent,origin:'https://demo.example',data:{type:'streamlit:render',args},...extra})};
 }
@@ -36,4 +36,19 @@ test('local development and logout remain supported',async()=>{
 });
 test('malformed parent messages are ignored',async()=>{
  const app=setup();await app.render(null);await app.render({});await app.render(login,{data:null});assert.equal(app.calls.length,0);
+});
+test('registration and resend return pending status, never an access token',async()=>{
+ const app=setup();
+ await app.render({...login,action:'register',credentials:{...login.credentials,email:'demo@example.com'}});
+ assert.equal(JSON.parse(app.calls[0].options.body).email,'demo@example.com');
+ assert.equal(app.sent.at(-1).data.value.verification_required,true);
+ assert.equal(app.sent.at(-1).data.value.access_token,undefined);
+ await app.render({...login,nonce:'n2',action:'resend'});
+ assert.equal(app.calls[1].url,'https://api.example/auth/resend');
+ assert.equal(app.sent.at(-1).data.value.verification_required,true);
+});
+test('registration requires email and login supports email identifiers',async()=>{
+ const app=setup();await app.render({...login,action:'register'});assert.equal(app.calls.length,0);
+ await app.render({...login,nonce:'n2',credentials:{...login.credentials,username:'demo@example.com'}});
+ assert.equal(app.calls.length,1);
 });

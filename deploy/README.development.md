@@ -73,7 +73,7 @@ python backend/scripts/run_qdrant_ingestion.py
 python backend/scripts/run_graph_ingestion.py
 ```
 
-Read the scripts and [Qdrant](../docs/phase09_report.md)/[graph](../docs/phase13_report.md) reports before running against existing databases. Do not use collection-reset options on databases containing uploads.
+Read the scripts and [Qdrant](../docs/phases/phase09_report.md)/[graph](../docs/phases/phase13_report.md) reports before running against existing databases. Do not use collection-reset options on databases containing uploads.
 
 To reproduce source/artifact preparation, follow the phase reports and notebooks. Entry points include:
 

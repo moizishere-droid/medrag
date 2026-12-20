@@ -127,6 +127,35 @@ def test_question_is_drawn_before_request_and_sources_are_grouped(monkeypatch):
     assert sum("diabetes.pdf" in m.value for m in app.markdown) == 1
 
 
+def test_pending_turn_reuses_only_same_chat_sidebar_snapshot(monkeypatch):
+    calls = []
+    def response(data):
+        return SimpleNamespace(status_code=200, json=lambda: data, raise_for_status=lambda: None)
+    monkeypatch.setattr("requests.get", lambda *a, **k: response({"required": False}))
+    def request(method, url, **kwargs):
+        calls.append((method, url))
+        if url.endswith("/sessions"):
+            return response({"sessions": [{"session_id": "a", "title": "Existing"}]})
+        if url.endswith("/documents"):
+            return response({"documents": []})
+        if url.endswith("/chat"):
+            # No redundant sidebar reads ahead of the real generation request.
+            assert calls == [("POST", url)]
+            return response({"answer": "Answer [1].", "citations": []})
+        return response({"messages": []})
+    monkeypatch.setattr("requests.request", request)
+    app = AppTest.from_file(str(Path(__file__).resolve().parents[2] / "frontend/streamlit_app.py"))
+    app.session_state.current_session_id = "a"
+    app.session_state.messages = []
+    app.run()
+    assert not app.exception
+    calls.clear()
+    app.chat_input[0].set_value("A question").run()
+    assert not app.exception
+    assert calls[0][0] == "POST" and calls[0][1].endswith("/chat")
+    assert any(url.endswith("/sessions") for _, url in calls[1:])
+
+
 def test_session_switch_loads_correct_history_and_scopes_upload_picker(monkeypatch):
     sessions = [{"session_id": sid, "title": "Same title", "created_at": "2026-10-06"} for sid in ("a", "b")]
     def response(data):

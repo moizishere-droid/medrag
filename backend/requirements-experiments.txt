@@ -1,4 +1,6 @@
 # Notebook, ingestion and test extras; installed on top of the API runtime.
+# Preserve scispaCy 0.5.4's SciPy < 1.11 requirement in the combined environment.
+scipy==1.10.1
 sqlalchemy==2.0.30
 open-clip-torch==3.3.0
 rank-bm25==0.2.2

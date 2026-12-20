@@ -66,8 +66,9 @@ def test_signup_password_mismatch_never_sends_credentials(monkeypatch):
     app.query_params["page"] = "signup"
     app.run()
     app.text_input[0].set_value("researcher")
-    app.text_input[1].set_value("twelve-characters")
-    app.text_input[2].set_value("different-password")
+    app.text_input[1].set_value("researcher@example.com")
+    app.text_input[2].set_value("twelve-characters")
+    app.text_input[3].set_value("different-password")
     next(b for b in app.button if b.label == "Create account →").click().run()
     assert not app.exception
     assert any("do not match" in e.value for e in app.error)

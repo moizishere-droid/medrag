@@ -67,10 +67,15 @@ class Backend(BaseHTTPRequestHandler):
 
     def do_POST(self):
         body = self.rfile.read(int(self.headers.get("Content-Length", 0)))
-        if self.path in {"/auth/login", "/auth/register"}:
+        if self.path in {"/auth/login", "/auth/register", "/auth/resend"}:
             time.sleep(.7)  # Exercise the in-flight page layout and disabled submit.
             if self.path == "/auth/login" and json.loads(body).get("password") == "wrong-password":
                 return self.reply({"detail": "Incorrect username or password."}, 401)
+            if self.path in {"/auth/register", "/auth/resend"}:
+                events.append(self.path)
+                if self.path == "/auth/register":
+                    assert json.loads(body)["email"] == "preview-user@example.com"
+                return self.reply({"status": "verification_required"}, 202)
             token = "test-" + uuid.uuid4().hex
             tokens.add(token)
             events.append(self.path)
@@ -142,18 +147,31 @@ def run():
                     page.set_viewport_size({"width": width, "height": 1000})
                     capture(screen + "-" + str(width))
             page.get_by_label("Username", exact=True).fill("preview-user")
+            page.get_by_label("Email address", exact=True).fill("preview-user@example.com")
             page.get_by_label("Password", exact=True).fill("synthetic-password")
             page.get_by_label("Confirm password", exact=True).fill("synthetic-password")
             page.get_by_role("button", name="Create account →", exact=True).click()
             expect(page.get_by_role("button", name="Please wait…", exact=True)).to_be_disabled()
             expect(page.locator('.st-key-navbar')).to_have_count(1)
+            expect(page.get_by_role("dialog")).to_be_visible()
+            expect(page.get_by_role("dialog").get_by_text("Check your email")).to_be_visible()
+            assert page.get_by_test_id("stChatInput").count() == 0
+            assert not any(c["name"] == "medrag_session" for c in context.cookies())
+            page.get_by_role("button", name="Back to login", exact=True).click()
+            expect(page.get_by_role("dialog")).to_have_count(0)
+            assert "/auth/register" in events
+            checks.append("signup-requires-email-confirmation")
+            # Simulate successful confirmation on the backend before login.
+            page.get_by_label("Username or email", exact=True).fill("preview-user@example.com")
+            page.get_by_label("Password", exact=True).fill("synthetic-password")
+            page.get_by_role("button", name="Log in →", exact=True).click()
             expect(page.get_by_test_id("stChatInput")).to_be_visible(timeout=15000)
             expect(page.get_by_role("dialog")).to_be_visible()
             page.get_by_role("button", name="Continue to workspace", exact=True).click()
             expect(page.get_by_role("dialog")).to_have_count(0)
             assert page.get_by_role("button", name="Overview", exact=True).count() == 0
             assert "/auth/register" in events
-            checks.append("signup-opens-workspace")
+            checks.append("confirmed-login-opens-workspace")
             cookie = next(c for c in context.cookies() if c["name"] == "medrag_session")
             assert cookie["httpOnly"]
             page.goto(BASE + f"?page=workspace&view=chat&chat={SECOND}")
@@ -204,7 +222,7 @@ def run():
             checks.append("signout-stays-signed-out-after-refresh")
             page.get_by_role("button", name="Log in", exact=True).click()
             expect(page.get_by_role("heading", name="Welcome back", exact=True)).to_be_visible()
-            page.get_by_label("Username", exact=True).fill("preview-user")
+            page.get_by_label("Username or email", exact=True).fill("preview-user")
             page.get_by_label("Password", exact=True).fill("wrong-password")
             page.get_by_role("button", name="Log in →", exact=True).click()
             expect(page.get_by_role("button", name="Please wait…", exact=True)).to_be_disabled()
