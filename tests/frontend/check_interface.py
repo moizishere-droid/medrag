@@ -13,11 +13,14 @@ import threading
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.request import urlopen
+from types import SimpleNamespace
 import uuid
 
 from playwright.sync_api import sync_playwright, expect
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "backend/src"))
+from medrag.api.email_verification import confirmation_page
 OUT = ROOT / "ci-reports" / "interface"
 API_PORT, UI_PORT = 18788, 18507
 BASE = f"http://localhost:{UI_PORT}"
@@ -25,6 +28,8 @@ FIRST, SECOND = str(uuid.uuid4()), str(uuid.uuid4())
 histories = {FIRST: [], SECOND: [{"role": "user", "content": "Saved second conversation"}]}
 documents = {FIRST: [], SECOND: []}
 tokens = set()
+pending_confirmations = set()
+CONFIRM_TOKEN = "a" * 43
 events = []
 
 
@@ -48,6 +53,12 @@ class Backend(BaseHTTPRequestHandler):
         self.reply({})
 
     def do_GET(self):
+        if self.path == "/auth/verify-email":
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.end_headers()
+            self.wfile.write(confirmation_page(SimpleNamespace(public_origin=BASE)).encode("utf-8"))
+            return
         if self.path == "/auth/config":
             return self.reply({"required": True})
         if self.path == "/health":
@@ -67,6 +78,15 @@ class Backend(BaseHTTPRequestHandler):
 
     def do_POST(self):
         body = self.rfile.read(int(self.headers.get("Content-Length", 0)))
+        if self.path == "/auth/verify-email":
+            confirmation_token = json.loads(body).get("token")
+            if confirmation_token not in pending_confirmations:
+                return self.reply({"detail": "Invalid confirmation link"}, 400)
+            pending_confirmations.remove(confirmation_token)
+            token = "test-" + uuid.uuid4().hex
+            tokens.add(token)
+            events.append(self.path)
+            return self.reply({"status": "verified"}, cookie=f"medrag_session={token}; HttpOnly; SameSite=Lax; Path=/; Max-Age=3600")
         if self.path in {"/auth/login", "/auth/register", "/auth/resend"}:
             time.sleep(.7)  # Exercise the in-flight page layout and disabled submit.
             if self.path == "/auth/login" and json.loads(body).get("password") == "wrong-password":
@@ -75,6 +95,7 @@ class Backend(BaseHTTPRequestHandler):
                 events.append(self.path)
                 if self.path == "/auth/register":
                     assert json.loads(body)["email"] == "preview-user@example.com"
+                    pending_confirmations.add(CONFIRM_TOKEN)
                 return self.reply({"status": "verification_required"}, 202)
             token = "test-" + uuid.uuid4().hex
             tokens.add(token)
@@ -146,10 +167,10 @@ def run():
                 for width in [320, 375, 768, 1024, 1440]:
                     page.set_viewport_size({"width": width, "height": 1000})
                     capture(screen + "-" + str(width))
-            page.get_by_label("Username", exact=True).fill("preview-user")
+            page.get_by_label("Name", exact=True).fill("Li")
             page.get_by_label("Email address", exact=True).fill("preview-user@example.com")
-            page.get_by_label("Password", exact=True).fill("synthetic-password")
-            page.get_by_label("Confirm password", exact=True).fill("synthetic-password")
+            page.get_by_label("Password", exact=True).fill("Synthetic12!")
+            page.get_by_label("Confirm password", exact=True).fill("Synthetic12!")
             page.get_by_role("button", name="Create account →", exact=True).click()
             expect(page.get_by_role("button", name="Please wait…", exact=True)).to_be_disabled()
             expect(page.locator('.st-key-navbar')).to_have_count(1)
@@ -161,13 +182,12 @@ def run():
             expect(page.get_by_role("dialog")).to_have_count(0)
             assert "/auth/register" in events
             checks.append("signup-requires-email-confirmation")
-            # Simulate successful confirmation on the backend before login.
-            page.get_by_label("Username or email", exact=True).fill("preview-user@example.com")
-            page.get_by_label("Password", exact=True).fill("synthetic-password")
-            page.get_by_role("button", name="Log in →", exact=True).click()
+            # Open the real generated confirmation page. No login form is submitted.
+            page.goto(f"http://localhost:{API_PORT}/auth/verify-email#token={CONFIRM_TOKEN}")
+            assert not any(c["name"] == "medrag_session" for c in context.cookies())
+            page.get_by_role("button", name="Confirm email", exact=True).click()
             expect(page.get_by_test_id("stChatInput")).to_be_visible(timeout=15000)
-            expect(page.get_by_role("dialog")).to_be_visible()
-            page.get_by_role("button", name="Continue to workspace", exact=True).click()
+            assert "/auth/verify-email" in events and "/auth/login" not in events
             expect(page.get_by_role("dialog")).to_have_count(0)
             assert page.get_by_role("button", name="Overview", exact=True).count() == 0
             assert "/auth/register" in events

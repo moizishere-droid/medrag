@@ -4,6 +4,7 @@ from pathlib import Path
 
 import streamlit as st
 
+from medrag.api.auth_rules import normalize_name, validate_signup_password, PASSWORD_REQUIREMENTS
 from medrag.topics import TOPICS, topic_label
 
 
@@ -65,12 +66,17 @@ def account_form(page):
             with st.form('login' if not signup else 'signup'):
                 st.title('Create your account' if signup else 'Welcome back')
                 st.caption('Start building your research workspace.' if signup else 'Log in to your MedRAG workspace.')
-                username = st.text_input('Username' if signup else 'Username or email', max_chars=64 if signup else 254,
-                                         placeholder='Choose a username' if signup else 'Enter your username or email')
+                username = st.text_input('Name' if signup else 'Username or email', max_chars=64 if signup else 254,
+                                         placeholder='Enter your name' if signup else 'Enter your username or email')
+                if signup:
+                    st.caption('Your name is your unique username for signing in.')
                 email = st.text_input('Email address', max_chars=254, placeholder='you@example.com') if signup else None
                 if signup:
                     st.caption('We will send a confirmation link to this email address.')
-                password = st.text_input('Password', type='password', max_chars=128, placeholder='At least 12 characters')
+                password = st.text_input('Password', type='password', max_chars=128,
+                                         placeholder='At least 12 characters' if signup else 'Enter your password')
+                if signup:
+                    st.caption(PASSWORD_REQUIREMENTS)
                 confirm = st.text_input('Confirm password', type='password', max_chars=128) if signup else password
                 submitted = st.form_submit_button('Please wait…' if busy else 'Create account →' if signup else 'Log in →', type='primary', use_container_width=True, disabled=busy)
                 resend = st.form_submit_button('Resend confirmation email', use_container_width=True, disabled=busy) if not signup else False
@@ -78,12 +84,18 @@ def account_form(page):
                     if signup and password != confirm:
                         st.session_state.auth_feedback = {'title': 'Check your password', 'message': 'The passwords do not match.', 'success': False}
                         st.rerun()
-                    elif not username or not password or (signup and not email):
-                        st.session_state.auth_feedback = {'title': 'Complete your details', 'message': 'Enter your username, email and password.' if signup else 'Enter your username or email and password.', 'success': False}
+                    elif not username.strip() or not password or (signup and not email):
+                        st.session_state.auth_feedback = {'title': 'Complete your details', 'message': 'Enter your name, email and password.' if signup else 'Enter your username or email and password.', 'success': False}
                         st.rerun()
                     else:
                         credentials = {'username': username, 'password': password}
                         if signup:
+                            try:
+                                normalize_name(username)
+                                validate_signup_password(password)
+                            except ValueError as exc:
+                                st.session_state.auth_feedback = {'title': 'Check your account details', 'message': str(exc), 'success': False}
+                                st.rerun()
                             credentials['email'] = email
                         return {'action': 'register' if signup else 'resend' if resend else 'login', 'credentials': credentials}
             if st.button('Already have an account? Log in' if signup else 'New to MedRAG? Create an account', type='tertiary', disabled=busy):

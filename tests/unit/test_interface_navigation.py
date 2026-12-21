@@ -75,6 +75,21 @@ def test_signup_password_mismatch_never_sends_credentials(monkeypatch):
     assert not calls
 
 
+def test_signup_weak_password_never_sends_credentials(monkeypatch):
+    calls = backend(monkeypatch, cookie=False)
+    app = AppTest.from_file(APP)
+    app.query_params["page"] = "signup"
+    app.run()
+    app.text_input[0].set_value("Li")
+    app.text_input[1].set_value("researcher@example.com")
+    app.text_input[2].set_value("longpassword12!")
+    app.text_input[3].set_value("longpassword12!")
+    next(b for b in app.button if b.label.startswith("Create account") and b.label != "Create account").click().run()
+    assert not app.exception
+    assert any("2 digits" in e.value and "uppercase" in e.value for e in app.error)
+    assert not calls
+
+
 def test_expired_cookie_returns_to_login_without_showing_private_chat(monkeypatch):
     backend(monkeypatch)
     monkeypatch.setattr("requests.request", lambda *a, **k: SimpleNamespace(status_code=401))

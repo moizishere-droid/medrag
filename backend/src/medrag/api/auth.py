@@ -70,25 +70,25 @@ def replace_verification_token(conn, user_id, hours):
 
 
 def confirm_email(conn, token):
-    """Atomically consume an unexpired token and activate its account."""
+    """Consume an unexpired token and return the account ID, or None."""
     token_hash = hashlib.sha256(token.encode()).hexdigest()
     with conn.cursor() as cur:
         cur.execute("SELECT user_id FROM email_verification_tokens WHERE token_hash = %s AND expires_at > now()", (token_hash,))
         row = cur.fetchone()
         if not row:
-            return False
+            return None
         user_id = row[0]
         # Resend and confirmation acquire the account lock before modifying
         # its token. Recheck the token after locking to handle concurrent resend.
         cur.execute("SELECT email_verified_at FROM accounts WHERE user_id = %s AND email IS NOT NULL FOR UPDATE", (user_id,))
         account = cur.fetchone()
         if not account or account[0] is not None:
-            return False
+            return None
         cur.execute("DELETE FROM email_verification_tokens WHERE token_hash = %s AND expires_at > now() RETURNING user_id", (token_hash,))
         if not cur.fetchone():
-            return False
+            return None
         cur.execute("UPDATE accounts SET email_verified_at = now() WHERE user_id = %s", (user_id,))
-    return True
+    return user_id
 
 
 def token_owner(conn, authorization):

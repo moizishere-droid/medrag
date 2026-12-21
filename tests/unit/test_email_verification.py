@@ -30,6 +30,8 @@ class EmailConfirmationTests(unittest.TestCase):
         self.assertFalse(configured(provider(smtp_password=None)))
         self.assertFalse(configured(provider(public_origin="http://remote.example.com")))
         self.assertFalse(configured(provider(email_verify_url="https://example.com/verify?token=bad")))
+        self.assertFalse(configured(provider(email_verify_url="https://other.example.com/verify")))
+        self.assertTrue(configured(provider(public_origin="http://localhost:8501", email_verify_url="http://localhost:8000/auth/verify-email")))
 
     def test_smtp_uses_starttls_and_sends_confirmation_button(self):
         token = "a" * 43
@@ -58,6 +60,8 @@ class EmailConfirmationTests(unittest.TestCase):
         self.assertIn('method: "POST"', page)
         self.assertIn("location.hash", page)
         self.assertIn("https://medrag.example.com/?page=login", page)
+        self.assertIn("https://medrag.example.com/?page=workspace", page)
+        self.assertIn("location.replace(button.dataset.workspaceUrl)", page)
 
 
 if __name__ == "__main__":

@@ -6,7 +6,7 @@ from pydantic import ValidationError
 from medrag.api.models import Credentials, RegistrationCredentials, VerificationRequest
 
 
-PASSWORD = "long-test-password"
+PASSWORD = "Long-test-password-12!"
 
 
 class AuthModelTests(unittest.TestCase):
@@ -20,7 +20,8 @@ class AuthModelTests(unittest.TestCase):
             {"username": "researcher"},
             {"username": "researcher", "email": "not-an-email"},
             {"username": "researcher@example.com", "email": "user@example.com"},
-            {"username": "bad user", "email": "user@example.com"},
+            {"username": "   ", "email": "user@example.com"},
+            {"username": "bad\nuser", "email": "user@example.com"},
         ):
             with self.subTest(fields=fields), self.assertRaises(ValidationError):
                 RegistrationCredentials(password=PASSWORD, **fields)
@@ -31,10 +32,25 @@ class AuthModelTests(unittest.TestCase):
         with self.assertRaises(ValidationError):
             Credentials(username="bad@email", password=PASSWORD)
 
+    def test_names_can_be_short_or_contain_spaces_and_unicode(self):
+        for name, normalized in (("A", "a"), ("Li", "li"), ("Abdul Moiz", "abdul moiz"), ("Élodie", "élodie"), (" 李 ", "李")):
+            with self.subTest(name=name):
+                self.assertEqual(RegistrationCredentials(username=name, email="user@example.com", password=PASSWORD).username, normalized)
+                self.assertEqual(Credentials(username=name, password="old").username, normalized)
+
     def test_password_limits_are_preserved(self):
         for password in ("short", "a" * 129):
             with self.subTest(password_length=len(password)), self.assertRaises(ValidationError):
                 RegistrationCredentials(username="researcher", email="user@example.com", password=password)
+
+    def test_new_password_requires_two_digits_uppercase_and_special_character(self):
+        for password in ("Longpassword1!", "longpassword12!", "Longpassword12", "Longpassword12 "):
+            with self.subTest(password=password), self.assertRaises(ValidationError):
+                RegistrationCredentials(username="A", email="user@example.com", password=password)
+        password = "Research12!a"  # Exactly 12 characters.
+        self.assertEqual(RegistrationCredentials(username="A", email="user@example.com", password=password).password, password)
+        # Existing logins and resends are not subject to the new signup policy.
+        self.assertEqual(Credentials(username="A", password="old-password").password, "old-password")
 
     def test_verification_token_validation(self):
         self.assertEqual(VerificationRequest(token="a" * 43).token, "a" * 43)

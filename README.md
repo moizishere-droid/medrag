@@ -15,7 +15,7 @@ MedRAG connects PubMed research, openFDA drug labels and WHO guidelines in a sea
 - **Multilingual conversations:** answers follow the current question's language, with saved chat history and contextual follow-up support.
 - **Source visualization:** original references, excerpts, available WHO tables and figures, and generated comparison tables.
 - **Private research workspace:** user-specific conversations and PDF uploads restricted to the chat where they were indexed.
-- **Verified authentication:** unique usernames and case-insensitive unique emails, email confirmation, username/email login and legacy account compatibility.
+- **Verified authentication:** flexible unique names, case-insensitive unique emails, strong passwords for new accounts, automatic sign-in after email confirmation, username/email login and legacy account compatibility.
 - **Engineering and delivery:** Docker packaging, isolated integration tests, coverage gates, GitHub Actions CI/CD with opt-in Modal deployment, and a live hosted demo.
 
 Chat accepts text questions and PDFs. Image extraction and CLIP embeddings are implemented in the data pipeline, but image-question answering is not implemented.

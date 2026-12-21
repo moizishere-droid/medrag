@@ -15,6 +15,7 @@ pytestmark = pytest.mark.integration
 @pytest.fixture
 def private_api(pg_conn, make_pool, monkeypatch):
     monkeypatch.setattr(main.settings, "auth_required", True)
+    monkeypatch.setattr(main.settings, "auth_cookie_secure", False)
     monkeypatch.setattr(main.app.state, "pg_pool", make_pool(maxconn=4), raising=False)
     with pg_conn.cursor() as cur:
         cur.execute("DELETE FROM request_limits")
@@ -33,10 +34,10 @@ def register(client):
     response = client.post("/auth/register", json={"username": username, "email": email, "password": password})
     assert response.status_code == 202
     assert "access_token" not in response.json() and "set-cookie" not in response.headers
-    assert client.post("/auth/verify-email", json={"token": client.verification_tokens[email]}).status_code == 200
-    login = client.post("/auth/login", json={"username": username, "password": password})
-    assert login.status_code == 200
-    token = login.json()["access_token"]
+    verified = client.post("/auth/verify-email", json={"token": client.verification_tokens[email]})
+    assert verified.status_code == 200 and verified.json() == {"status": "verified"}
+    token = client.cookies.get("medrag_session")
+    assert token and client.get("/sessions").status_code == 200
     client.cookies.clear()  # these existing tests exercise explicit bearer auth
     return SimpleNamespace(username=username, email=email, password=password, token=token, headers={"Authorization": f"Bearer {token}"})
 
@@ -63,8 +64,17 @@ def test_registration_requires_unique_valid_email_and_confirmation(private_api):
     with conn.cursor() as cur:
         cur.execute("SELECT email_verified_at FROM accounts WHERE username = %s", (name,))
         assert cur.fetchone()[0] is None
-    assert client.post("/auth/verify-email", json={"token": token}).status_code == 200
-    assert client.post("/auth/verify-email", json={"token": token}).status_code == 400
+    confirmed = client.post("/auth/verify-email", json={"token": token})
+    assert confirmed.status_code == 200
+    assert confirmed.json() == {"status": "verified"}
+    assert confirmed.headers["cache-control"] == "no-store"
+    assert "HttpOnly" in confirmed.headers["set-cookie"] and "SameSite=lax" in confirmed.headers["set-cookie"]
+    assert client.get("/sessions").json() == {"sessions": []}
+    # The same link cannot authenticate a new browser after being consumed.
+    replay_browser = TestClient(main.app)
+    replay = replay_browser.post("/auth/verify-email", json={"token": token})
+    assert replay.status_code == 400 and "set-cookie" not in replay.headers
+    assert replay_browser.get("/sessions").status_code == 401
     assert client.post("/auth/login", json={"username": email.upper(), "password": payload["password"]}).status_code == 200
 
 
@@ -77,12 +87,54 @@ def test_expired_link_resend_and_previous_link_invalidated(private_api):
     first = client.verification_tokens[email]
     with conn.cursor() as cur:
         cur.execute("UPDATE email_verification_tokens SET expires_at = now() - interval '1 second' WHERE user_id = (SELECT user_id FROM accounts WHERE username = %s)", (name,))
-    assert client.post("/auth/verify-email", json={"token": first}).status_code == 400
+    expired = client.post("/auth/verify-email", json={"token": first})
+    assert expired.status_code == 400 and "set-cookie" not in expired.headers
     assert client.post("/auth/resend", json={"username": name, "password": password}).status_code == 202
     second = client.verification_tokens[email]
     assert first != second
     assert client.post("/auth/verify-email", json={"token": first}).status_code == 400
     assert client.post("/auth/verify-email", json={"token": second}).status_code == 200
+    assert client.get("/sessions").status_code == 200
+
+
+def test_short_name_and_strong_password_policy_with_automatic_secure_login(private_api, monkeypatch):
+    client, _ = private_api
+    # A short, natural Unicode name with a space, also unique across test runs.
+    name = "É " + uuid.uuid4().hex[:4]
+    email = uuid.uuid4().hex + "@example.com"
+    payload = {"username": name, "email": email, "password": "Research12!a"}
+    for weak in ("short1!A", "Longpassword1!", "longpassword12!", "Longpassword12"):
+        rejected = client.post("/auth/register", json={**payload, "password": weak})
+        assert rejected.status_code == 422 and weak not in rejected.text
+    assert client.post("/auth/register", json=payload).status_code == 202
+    monkeypatch.setattr(main.settings, "auth_cookie_secure", True)
+    # The confirmation may be opened in a different HTTPS browser.
+    browser = TestClient(main.app, base_url="https://testserver")
+    response = browser.post("/auth/verify-email", json={"token": client.verification_tokens[email]})
+    assert response.status_code == 200 and "Secure" in response.headers["set-cookie"]
+    assert browser.get("/sessions").status_code == 200
+    assert client.get("/sessions").status_code == 401  # no session issued to the original unconfirmed browser
+    assert browser.post("/auth/logout").status_code == 200
+    assert browser.post("/auth/login", json={"username": name.upper(), "password": payload["password"]}).status_code == 200
+
+
+def test_failed_auto_login_rolls_back_confirmation(private_api, monkeypatch):
+    client, conn = private_api
+    name = "rollback_" + uuid.uuid4().hex[:12]
+    email = name + "@example.com"
+    assert client.post("/auth/register", json={"username": name, "email": email, "password": "Long-test-password-123!"}).status_code == 202
+    token = client.verification_tokens[email]
+    with monkeypatch.context() as patch:
+        def unavailable(*args):
+            raise RuntimeError("Synthetic session issuance failure")
+        patch.setattr(main.auth, "issue_token", unavailable)
+        with pytest.raises(RuntimeError, match="Synthetic session issuance failure"):
+            client.post("/auth/verify-email", json={"token": token})
+    with conn.cursor() as cur:
+        cur.execute("SELECT email_verified_at FROM accounts WHERE username = %s", (name,))
+        assert cur.fetchone()[0] is None
+    assert client.get("/sessions").status_code == 401
+    assert client.post("/auth/verify-email", json={"token": token}).status_code == 200
 
 
 def test_failed_delivery_rolls_back_pending_account(private_api, monkeypatch):
@@ -100,7 +152,7 @@ def test_failed_delivery_rolls_back_pending_account(private_api, monkeypatch):
 def test_legacy_account_preserves_existing_chat(private_api):
     client, conn = private_api
     name = "legacy_" + uuid.uuid4().hex[:12]
-    password = "Long-test-password-123!"
+    password = "legacy-password"  # Old passwords remain valid without new complexity rules.
     with conn.cursor() as cur:
         cur.execute("INSERT INTO accounts (username,password_hash) VALUES (%s,%s) RETURNING user_id",
                     (name, main.auth.password_hash(password)))

@@ -62,6 +62,8 @@ import openai
 from psycopg2 import OperationalError, InterfaceError
 from psycopg2.pool import PoolError
 from fastapi import FastAPI, HTTPException, Request, Response, UploadFile, File, Depends
+from fastapi.exceptions import RequestValidationError
+from fastapi.exception_handlers import request_validation_exception_handler
 from psycopg2.errors import UniqueViolation
 from medrag.api import auth, email_verification
 from medrag.api.streaming import chat_stream_response
@@ -199,6 +201,15 @@ async def lifespan(app: FastAPI):
 app = FastAPI(title="MedRAG API", lifespan=lifespan)
 
 
+@app.exception_handler(RequestValidationError)
+async def validation_error(request, exc):
+    # Pydantic's default error objects may echo input values, including
+    # rejected passwords or confirmation tokens. Never return those values.
+    if request.url.path.rstrip("/").endswith(("/auth/register", "/auth/login", "/auth/resend", "/auth/verify-email")):
+        return JSONResponse(status_code=422, content={"detail": "Invalid account details. Check the entered values and try again."})
+    return await request_validation_exception_handler(request, exc)
+
+
 @app.exception_handler(AnswerLanguageError)
 async def answer_language_error(request, exc):
     return JSONResponse(status_code=502, content={"detail": str(exc)})
@@ -307,12 +318,18 @@ def verification_page():
 
 
 @app.post("/auth/verify-email")
-def verify_email(payload: VerificationRequest, request: Request):
+def verify_email(payload: VerificationRequest, request: Request, response: Response):
     with get_conn(request.app) as conn:
         auth.rate_limit(conn, f"verify:{request.client.host if request.client else 'unknown'}", 20)
         with transaction(conn):
-            if not auth.confirm_email(conn, payload.token):
+            user_id = auth.confirm_email(conn, payload.token)
+            if user_id is None:
                 raise HTTPException(status_code=400, detail="This confirmation link is invalid, expired or already used. Log in if already confirmed, or request a new email.")
+            # Activation and session issuance commit together. A replay cannot
+            # obtain another login token after the confirmation was consumed.
+            token = auth.issue_token(conn, user_id, settings.auth_token_hours)
+    auth.set_session_cookie(response, token, settings.auth_token_hours, settings.auth_cookie_secure)
+    response.headers["Cache-Control"] = "no-store"
     return {"status": "verified"}
 
 

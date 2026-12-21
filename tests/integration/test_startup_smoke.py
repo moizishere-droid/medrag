@@ -18,6 +18,7 @@ def test_real_startup_health_and_authenticated_session(pg_conn, monkeypatch):
     assert dbname == "medrag_chat_test"
     monkeypatch.setattr(settings, "postgres_db", dbname)
     monkeypatch.setattr(settings, "auth_required", True)
+    monkeypatch.setattr(settings, "auth_cookie_secure", False)
     tokens = []
     monkeypatch.setattr(main.email_verification, "configured", lambda settings: True)
     monkeypatch.setattr(main.email_verification, "send_confirmation",
@@ -32,13 +33,10 @@ def test_real_startup_health_and_authenticated_session(pg_conn, monkeypatch):
         response = client.post("/auth/register", json={"username": username, "email": username + "@example.com", "password": password})
         assert response.status_code == 202
         assert client.post("/auth/verify-email", json={"token": tokens[-1]}).status_code == 200
-        response = client.post("/auth/login", json={"username": username, "password": password})
-        assert response.status_code == 200
-        headers = {"Authorization": f"Bearer {response.json()['access_token']}"}
-        created = client.post("/sessions", json={"title": "Startup smoke"}, headers=headers)
+        created = client.post("/sessions", json={"title": "Startup smoke"})
         assert created.status_code == 200
         sid = created.json()["session_id"]
-        assert client.get(f"/sessions/{sid}", headers=headers).json()["messages"] == []
+        assert client.get(f"/sessions/{sid}").json()["messages"] == []
 
 
 def test_onnx_reranker_matches_torch_for_mixed_lengths(tmp_path):

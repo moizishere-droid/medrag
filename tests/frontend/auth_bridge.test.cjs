@@ -39,8 +39,9 @@ test('malformed parent messages are ignored',async()=>{
 });
 test('registration and resend return pending status, never an access token',async()=>{
  const app=setup();
- await app.render({...login,action:'register',credentials:{...login.credentials,email:'demo@example.com'}});
+ await app.render({...login,action:'register',credentials:{username:'Li',password:'Research12!a',email:'demo@example.com'}});
  assert.equal(JSON.parse(app.calls[0].options.body).email,'demo@example.com');
+ assert.equal(JSON.parse(app.calls[0].options.body).username,'Li');
  assert.equal(app.sent.at(-1).data.value.verification_required,true);
  assert.equal(app.sent.at(-1).data.value.access_token,undefined);
  await app.render({...login,nonce:'n2',action:'resend'});

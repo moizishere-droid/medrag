@@ -31,7 +31,9 @@ window.addEventListener("message", async event => {
     });
     const data = await result.json();
     if (!result.ok) {
-      const error = typeof data.detail === "string" ? data.detail : "Use a valid username/email and a password of 12-128 characters.";
+      const error = result.status !== 422 && typeof data.detail === "string" ? data.detail : args.action === "register"
+        ? "Enter a unique name and valid email. Use a password of 12-128 characters with at least 2 digits, 1 special character, and 1 uppercase letter."
+        : "Enter a valid username or email and your password.";
       send("streamlit:setComponentValue", {value: {error}, dataType: "json"});
       return;
     }

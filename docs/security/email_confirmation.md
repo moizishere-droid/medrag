@@ -1,12 +1,18 @@
 # Email confirmation setup
 
-New MedRAG users must register with a unique username, a unique email address
-and the existing 12–128 character password. After submission, MedRAG sends an
+New MedRAG users must register with a unique name, a unique email address
+and a 12-128 character password containing at least two digits, one special
+character and one uppercase letter. Names can be short, contain spaces and
+use international characters; they are trimmed and case-normalized. Blank
+names, control characters, `@` (reserved for email login) and names longer
+than 64 characters are rejected. After submission, MedRAG sends an
 email containing a **Confirm email** button. The link opens a confirmation page
 where the user explicitly confirms; this avoids ordinary email-security
-link previews automatically activating accounts. Afterwards, the user signs in
-with a username or confirmed email. Existing username-only accounts and their
-chat histories remain intact.
+link previews automatically activating accounts. Successful confirmation
+atomically issues a new session cookie and redirects the user to their
+workspace in the browser where they confirmed, without a separate login.
+Future logins use the username or verified email and existing password;
+existing accounts and chat histories remain intact.
 
 ## Configure a real SMTP provider
 
@@ -33,6 +39,8 @@ For direct (non-proxied) development, use
 `MEDRAG_EMAIL_VERIFY_URL=http://localhost:8000/auth/verify-email` and
 set `MEDRAG_PUBLIC_ORIGIN` to the local frontend origin. Local and portable
 Compose forward the SMTP settings and derive the proxied public origin.
+The confirmation URL must share the public frontend hostname and scheme
+so its host-only session cookie can restore login; local ports may differ.
 
 Do not set SMTP secrets until you have a provider and permission to use its
 sender. Confirm outbound SMTP connectivity and delivery on the actual host;
@@ -45,6 +53,13 @@ this change alone is not proof of successful delivery.
 - Historical accounts have a null email, so their existing sessions and
   username logins remain valid. No chats are deleted or reassigned.
 - A new user receives no session token or cookie until verification.
+- Successful verification and session issuance occur in one database
+  transaction. The login token is stored in an HttpOnly, SameSite=Lax cookie
+  (Secure in HTTPS hosting), not in the confirmation URL or JSON response.
+  Anyone holding an unused confirmation link can activate and sign into that
+  account, so links should not be forwarded or shared.
+- Strong-password checks apply only to new registrations; existing login
+  and resend password verification remains compatible with older passwords.
 - Confirmation tokens are single-use, expire after 24 hours by default and
   are replaced upon resend. Opening the link alone does not activate an account.
 - Resend requires the correct username/email and password and is rate-limited.
@@ -58,7 +73,8 @@ this change alone is not proof of successful delivery.
 1. Configure SMTP settings privately for a local test or staging deployment.
 2. Register with a mailbox you own, check that login is blocked, and verify
    the actual confirmation email arrives.
-3. Click the email link and confirm in the browser; sign in with email and username.
+3. Click the email link and confirm in the browser; check that the workspace
+   opens automatically, then check sign-out and subsequent email/name logins.
 4. Verify that duplicate names/addresses, expired tokens, and used tokens are rejected.
 5. Verify an existing username-only account can still open its own chats and
    another user cannot read them.

@@ -7,10 +7,10 @@ FastAPI's auto-generated /docs UI.
 from typing import List, Optional
 from datetime import datetime
 from pydantic import BaseModel, Field, field_validator
-import re
 from uuid import UUID
 from medrag.generation.limits import MAX_QUESTION_CHARACTERS, MAX_TITLE_CHARACTERS
 from medrag.api.email_address import normalize_email
+from medrag.api.auth_rules import normalize_name, validate_signup_password
 
 
 class CreateSessionRequest(BaseModel):
@@ -20,28 +20,32 @@ class CreateSessionRequest(BaseModel):
 class Credentials(BaseModel):
     # The existing JSON field is retained for client compatibility; it now
     # accepts a username or an email for sign-in.
-    username: str = Field(min_length=3, max_length=254)
-    password: str = Field(min_length=12, max_length=128)
+    username: str = Field(min_length=1, max_length=254)
+    # Do not apply the new registration policy to an existing password.
+    password: str = Field(min_length=1, max_length=128)
 
     @field_validator("username")
     @classmethod
     def normalize_username(cls, value):
         if "@" in value:
             return normalize_email(value)
-        if not re.fullmatch(r"[A-Za-z0-9_.-]{3,64}", value):
-            raise ValueError("Enter a valid username or email.")
-        return value.lower()
+        return normalize_name(value)
 
 
 class RegistrationCredentials(BaseModel):
-    username: str = Field(min_length=3, max_length=64, pattern=r"^[A-Za-z0-9_.-]+$")
+    username: str = Field(min_length=1, max_length=64)
     email: str = Field(min_length=3, max_length=254)
     password: str = Field(min_length=12, max_length=128)
 
     @field_validator("username")
     @classmethod
     def normalize_username(cls, value):
-        return value.lower()
+        return normalize_name(value)
+
+    @field_validator("password")
+    @classmethod
+    def strong_password(cls, value):
+        return validate_signup_password(value)
 
     @field_validator("email")
     @classmethod

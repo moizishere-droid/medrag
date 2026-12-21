@@ -96,7 +96,7 @@ if pending := st.session_state.get("auth_action"):
                 st.query_params["page"] = "login"
                 st.session_state.auth_feedback = {
                     "title": "Check your email",
-                    "message": "We sent a confirmation link. Open your email and select Confirm email before logging in. Check your spam folder if needed.",
+                    "message": "We sent a confirmation link. Open your email and select Confirm email to sign in automatically in that browser. Check your spam folder if needed.",
                     "success": True, "button": "Back to login",
                 }
             st.rerun()

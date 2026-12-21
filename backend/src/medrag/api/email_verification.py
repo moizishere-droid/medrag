@@ -20,7 +20,13 @@ def _valid_web_url(url, *, origin=False):
 
 def confirmation_url(settings):
     origin = _valid_web_url(settings.public_origin, origin=True)
-    return _valid_web_url(settings.email_verify_url or origin + "/api/auth/verify-email")
+    url = _valid_web_url(settings.email_verify_url or origin + "/api/auth/verify-email")
+    # Auto-login uses a host-only cookie. Different ports are valid for local
+    # development, but a different scheme/hostname cannot restore that cookie.
+    public, verify = urlsplit(origin), urlsplit(url)
+    if (public.scheme, public.hostname) != (verify.scheme, verify.hostname):
+        raise ValueError("Confirmation must use the same host and scheme as MedRAG.")
+    return url
 
 
 def configured(settings):
@@ -45,13 +51,13 @@ def send_confirmation(settings, recipient, token):
     message["From"] = settings.smtp_from_email
     message["To"] = recipient
     message.set_content(
-        f"Confirm your MedRAG email by opening this link and selecting Confirm email:\n\n"
+        f"Confirm your MedRAG email by opening this link and selecting Confirm email. You will be signed in automatically:\n\n"
         f"{link}\n\nThis link expires in {ttl} hours. If you did not sign up, ignore this message."
     )
     message.add_alternative(
         f"""<!doctype html><html><body style="font-family:Arial,sans-serif;color:#19263b">
         <h2>Confirm your MedRAG email</h2>
-        <p>Verify your email to activate your private research workspace.</p>
+        <p>Verify your email to activate your account and sign in automatically to your private research workspace.</p>
         <p><a href="{escape(link, quote=True)}" style="display:inline-block;background:#3457a8;color:white;
         padding:14px 22px;border-radius:8px;text-decoration:none;font-weight:bold">Confirm email</a></p>
         <p>This link expires in {ttl} hours. If you did not sign up, ignore this message.</p>
@@ -73,6 +79,7 @@ def send_confirmation(settings, recipient, token):
 def confirmation_page(settings):
     """An explicit confirmation click prevents automated GET/prefetch activation."""
     login_url = escape(_valid_web_url(settings.public_origin, origin=True) + "/?page=login", quote=True)
+    workspace_url = escape(_valid_web_url(settings.public_origin, origin=True) + "/?page=workspace", quote=True)
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="referrer" content="no-referrer"><title>Confirm email · MedRAG</title>
@@ -83,8 +90,8 @@ def confirmation_page(settings):
     button:disabled{{opacity:.5;cursor:default}} a{{color:#b6c7ff}} .brand{{font-weight:700;letter-spacing:.12em}}
     </style></head><body><main>
     <span class="brand">+ MEDRAG</span><h1>Confirm your email</h1>
-    <p id="status" role="status">Confirm this email address to activate your account.</p>
-    <button id="confirm" type="button">Confirm email</button>
+    <p id="status" role="status">Confirm your email to activate your account and sign in automatically. Only continue if you requested this email.</p>
+    <button id="confirm" type="button" data-workspace-url="{workspace_url}">Confirm email</button>
     <p><a href="{login_url}">Go to login</a></p>
     </main><script>
     const token = new URLSearchParams(location.hash.slice(1)).get("token");
@@ -100,13 +107,14 @@ def confirmation_page(settings):
       status.textContent = "Confirming your email…";
       try {{
         const response = await fetch(location.pathname, {{
-          method: "POST", headers: {{"Content-Type": "application/json"}},
+          method: "POST", credentials: "same-origin", headers: {{"Content-Type": "application/json"}},
           body: JSON.stringify({{token}})
         }});
-        if (response.ok) {{
-          status.textContent = "Email confirmed! You can now log in to MedRAG.";
+        const data = await response.json();
+        if (response.ok && data.status === "verified") {{
+          status.textContent = "Email confirmed! Opening your MedRAG workspace.";
+          location.replace(button.dataset.workspaceUrl);
         }} else {{
-          const data = await response.json();
           status.textContent = typeof data.detail === "string" ? data.detail : "Confirmation failed. Request a new email.";
           button.disabled = false;
         }}
